@@ -1,8 +1,18 @@
 # What to Read
 
-This guide explains what the Lean 4 formalization proves, what each external input structure assumes, where the Lean proof takes a different algebraic route from the printed proof, and how the repository was independently checked.
+This guide explains what the Lean 4 formalization proves, how the standalone Palomar comparison (`RegistryChallenge.lean`, `RegistrySolution.lean`, `comparator.json`, `formalization.yaml`) relates to the full 23-declaration companion library (`QuantumThermalization/`), what each external input structure assumes, where the Lean proof takes a different algebraic route from the printed proof, and how the repository was independently checked.
 
-## 1. Scope of Verified Claims (23 Mapped Declarations)
+## 0. Standalone Palomar Comparison (`RegistryChallenge.lean` / `RegistrySolution.lean`)
+
+The Palomar Comparator configuration (`lean/comparator.json`) compares three headline theorems in the standalone Mathlib-only module `RegistryChallenge.lean` (zero local imports, three deliberate comparison placeholders) against `RegistrySolution.lean` (private library import, zero open proofs, standard axioms `propext`, `Classical.choice`, `Quot.sound` only):
+
+1. **`QuantumThermalizationRegistry.thm_1_1_equivalence_and_preparation`** — Theorem 1.1: four-way equivalence of exponential boundary insensitivity (`HasExpScreening`), uniform `L²` LSI (`HasUniformL2LSI`), uniform tensor-power `L²` LSI (`HasUniformTensorL2LSI`), uniform MLSI (`HasUniformMLSI`), and logarithmic trace-norm mixing (`HasLogTraceMixing`) on any restriction-closed `SystemFamily d q r₀ J`; under any of these equivalent conditions, a doubled-lattice circuit of arbitrary ball unitaries of polylogarithmic depth and radii prepares the canonical Gibbs purification from on-site Bell pairs (`HasPolylogPurificationPrep`; no elementary gate synthesis bound).
+2. **`QuantumThermalizationRegistry.thm_7_2_uniform_tensor_l2_lsi_and_mlsi`** — Theorem 7.2: uniform tensor-power `L²` LSI (one constant before volume `|Λ|` and copy count `m ≥ 1`, valid for arbitrary entangled inputs) and uniform MLSI under `HasExpScreening`.
+3. **`QuantumThermalizationRegistry.thm_3_3_first_transport_unitary`** — Theorem 3.3: stretched-exponentially local first-transport doubled unitary frames (`IsFirstTransport`) for induced and one-defect partial-insertion Hamiltonians under `HasExpScreening`.
+
+All three theorems take the cited external-literature input bundles explicitly (`(RD, LR, FA, QI, SF, CDL)` for Theorems 1.1 and 7.2; `(LR, FA, QI, SF, CDL)` for Theorem 3.3). Lean does not construct inhabitants of these six external input bundles here; the comparison establishes the conditional mathematical deductions on concrete spin algebras, evolutions, entropies, and circuits rather than certifying a joint Lean construction of all six inputs on a physical class. `SystemFamily` syntactically permits an empty membership predicate; nonempty families include `singleInteractionFamily` over all finite nonempty regions of any bounded finite-range interaction.
+
+## 1. Scope of Companion Library Claims (23 Mapped Declarations)
 
 All 23 declarations in `QuantumThermalization/Paper/Statements.lean` (indexed in `CLAIM_MAP.tsv`) are type-checked in Lean 4 using only Lean's three standard kernel axioms (`propext`, `Classical.choice`, `Quot.sound`), with zero `sorry`, `admit`, or custom `axiom` declarations:
 
@@ -33,7 +43,7 @@ All 23 declarations in `QuantumThermalization/Paper/Statements.lean` (indexed in
   - `thm_7_2_uniform_tensor_l2_lsi_and_mlsi` — outside inputs `(RD, LR, FA, QI, SF, CDL)` + theorem premise `HasExpScreening`
   - `thm_1_1_equivalence_and_preparation` — outside inputs `(RD, LR, FA, QI, SF, CDL)`
 
-- **Separate companion theorem in `Proofs/PaperResults.lean` (outside the 23 comparator targets):**
+- **Separate companion theorem in `Proofs/PaperResults.lean` (outside the 23 mapped declarations of public `v2`):**
   - `QuantumThermalization.proof_prop_4_2_all_large_exponents` (`Proofs/PaperResults.lean:277`) proves Proposition 4.2 Part (2) for every real exponent `p₀ > d + 1`, discharging its internal premises (`Theorem 3.3` and `Lemma 4.1`) and remaining conditional on `HasExpScreening Fam` and the five outside input bundles `(LR, FA, QI, SF, CDL)`.
 
 ## 2. External Input Structures and Their Literature Sources
@@ -55,7 +65,7 @@ All external assumptions are isolated in six structures in `QuantumThermalizatio
 5. `SpectralFlowInputs` (`SF`, lines 226–261): finite-dimensional spectral-flow factorization and norm bounds following Rouzé–Stilck França v2 Lemma 3.1 and Proposition 3.2, eqs. (3.2)–(3.10) at their inverse temperature `β = 2` (including the sign convention for reversed time), together with ordinary variation of constants (Duhamel) for the perturbation comparison. Locality and uniformity in unbounded exterior Hamiltonians `K` are proved in `Proofs/Lemma22.lean`.
 6. `CitedCKGAndCDL` (`CDL`, lines 282–433): exact cited results from Chen–Kastoryano–Gilyén (`arXiv:2311.09207v2`, CKG) and Chen–Ding–Lu (`arXiv:2610.31571v2`, CDL):
    - General Lindblad semigroup state preservation (single and `m`-copy) and unital complete contractivity of subset sums of site Heisenberg Lindbladians — kept distinct from sitewise Gaussian CKG stationarity, KMS detailed balance, and annihilator vanishing, which are proved unconditionally in `Proofs/SitewiseWiring.lean`.
-   - `[CKG Theorem I.1; CDL Lemma 3.1]`: Dirichlet-form identity `Re ⟨Y, A[D] Y⟩ = ckgDirichlet D Y`.
+   - `[CDL Lemma 3.1]`: Dirichlet-form parent identity `Re ⟨Y, A[D] Y⟩ = ckgDirichlet D Y` (with the Gaussian CKG sampler definition and detailed-balance construction from `[CKG Theorem I.1]`).
    - `[CDL Lemma 2.1, (2.10)–(2.12)]`: `L²` LSI implies sandwiched Rényi-2 contraction on single-copy and `m`-copy systems.
    - `[CDL Theorem 3.3, pp. 25–26]`: proof-based general tensor-power channel theorem converting uniform `m`-copy sandwiched Rényi-2 contraction (with state-preserving powers, product action, and common contraction factor `a ∈ (0, 1]` across all `m ≥ 1`) into single-copy relative-entropy contraction at factor `a` (applied in `Proofs/Theorem72.lean:1053–1062` inside `hasUniformMLSI_of_hasUniformTensorL2LSI`).
    - `[CDL Appendix C: Lemmas C.2/(C.4)/(C.9), C.3/(C.12)–(C.15)/(C.32), C.5, C.6]`: modular potential, instantaneous Lindblad pair decomposition, path derivative, and single-pair filter bounds.
@@ -78,7 +88,8 @@ All external assumptions are isolated in six structures in `QuantumThermalizatio
 
 ## 4. Verification Summary
 
-- **Independent checker runs on the shipped `lean/` and `comparator/` sources (frozen statements verified by `lean/FROZEN_STATEMENTS_SHA256SUMS`):**
+- **Public `v2` companion-library verification history (23 mapped declarations in `QuantumThermalization.Paper.Statements`, frozen against `b29027e7`):**
+  The following independent checker runs verified the underlying `QuantumThermalization/` library shipped in public `v2` (commit `b29027e7`), which is reused verbatim here; the standalone three-target Palomar comparison (`RegistryChallenge.lean` vs. `RegistrySolution.lean`, `lean/comparator.json`) is verified separately via `lake comparator` (`README.md`).
   - **Cold build & axiom audit:** clean build from empty on Lean `v4.35.0` passed; `scripts/audit.py` verified all 23 mapped rows in `AUDIT.md` (SHA-256 `64d71fd2`), and an independent joint probe verified 86 declarations (the 23 mapped rows plus 63 additional names including `proof_prop_4_2_all_large_exponents`), all using exclusively `[propext, Classical.choice, Quot.sound]`.
   - **Native per-module kernel replay:** both native `leanchecker -v` and native `leanchecker-paranoid -v` accepted all 52 declaring modules under `QuantumThermalization/` (`QuantumThermalization.lean` root declares no constants; all 159 module data files matched).
   - **Full `leanexport` verification (`3,600` distinct safe project names plus dependencies; `61,582` records; `701,848,928` bytes; SHA-256 `10b7c2f9...`; 3 `unsafe` compiler helpers excluded) — all seven checker runs passed:**
@@ -91,6 +102,6 @@ All external assumptions are isolated in six structures in `QuantumThermalizatio
     7. Standalone NanoDa `0.4.32` (binary SHA-256 `9b5b5be4...`; `63,780` declarations by its inductive convention; 0 type errors, printer warning on axiom-list display)
   - **`lake comparator` (all 23 locked targets):** all three modes passed all 23 targets — standard mode (`--config=comparator.json`), paranoid mode (`--config=comparator.json --paranoid`), and standalone `nanoda 0.4.32` mode (`--config=external.json`, verified `0.4.32` executable `9b5b5be4...`).
 - **Replay scope note:** Both `leanchecker` and `leanexport` exclude `unsafe`/`partial` compiler helpers (3 helpers here) by design; safe theorem declarations cannot depend on them, and all safe proofs are checked.
-- For comparator settings (including `external.json` for standalone `nanoda 0.4.32`), see `../comparator/README.md`.
+- For reproducible verification commands and `lake comparator` usage on the standalone Palomar comparison, see [README.md](README.md) and [comparator.json](comparator.json).
 
 Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see LICENSE.

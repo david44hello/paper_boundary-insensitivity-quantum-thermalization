@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "QuantumThermalizationRegistry.thm_1_1_equivalence_and_preparation",
+    "QuantumThermalizationRegistry.thm_7_2_uniform_tensor_l2_lsi_and_mlsi",
+    "QuantumThermalizationRegistry.thm_3_3_first_transport_unitary"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

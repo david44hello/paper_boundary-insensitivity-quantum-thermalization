@@ -1,0 +1,308 @@
+version: v0.4
+project:
+  name: >-
+    Boundary insensitivity, logarithmic-time quantum thermalization, tensor-power
+    L² LSI, and first-transport frames for the Gaussian CKG sampler
+  description: >-
+    Lean 4 formalization of the main theorems of Boundary Insensitivity Unlocks
+    Logarithmic-Time Quantum Thermalization at One Temperature in Every Dimension
+    for the Gaussian Chen–Kastoryano–Gilyén (CKG) quantum Gibbs sampler on
+    finite-range bounded-strength spin systems on Z^d (d ≥ 1, q ≥ 1 qubits per
+    site, fixed positive inverse temperature absorbed into the interaction).
+    Across any restriction-closed family of finite nonempty spin systems, the
+    three compared theorems establish: (1) Theorem 1.1
+    (thm_1_1_equivalence_and_preparation): complete equivalence of uniform
+    exponential boundary insensitivity (screening under arbitrary exterior
+    Hermitian Hamiltonians), uniform L² logarithmic Sobolev inequality, uniform
+    tensor-power L² LSI across all independent copies, uniform modified
+    logarithmic Sobolev inequality in entropy contraction form, and uniform
+    O(log(2n/ε)) trace-norm mixing; under any of these equivalent conditions, a
+    doubled-lattice circuit of arbitrary ball unitaries of polylogarithmic depth
+    and ball radii prepares the canonical Gibbs purification from on-site Bell
+    pairs (no elementary gate synthesis bound); (2) Theorem 7.2 (thm_7_2_uniform_tensor_l2_lsi_and_mlsi):
+    uniform tensor-power L² LSI with one constant before volume and copy count
+    (allowing arbitrary entangled inputs) and uniform MLSI under screening; and
+    (3) Theorem 3.3 (thm_3_3_first_transport_unitary): stretched-exponentially
+    local first-transport doubled unitary frames for induced and one-defect
+    partial-insertion Hamiltonians under screening. All three theorems are
+    explicitly conditional on cited external-literature input bundles—all six
+    for Theorems 1.1 and 7.2, and five (omitting RankDoublingInputs) for
+    Theorem 3.3—comprising Daleckii–Krein Fréchet trace derivatives, two 1D
+    hyperbolic Fourier identities, eight finite-dimensional quantum information
+    and Cauchy strip inequalities, Lieb–Robinson / Duhamel / Picard–Lindelöf /
+    contraction-iteration propagation, finite-dimensional Hastings–Wen spectral
+    flow, and cited CKG/Lindblad and Chen–Ding–Lu Lemma 2.1, Lemma 3.1,
+    proof-based Theorem 3.3, and Appendix C bounds. Although LiebRobinsonInputs
+    includes contraction iteration once a uniform quarter-error mixing time is
+    reached, no input bundle supplies that threshold time, the desired
+    logarithmic mixing bound, any target equivalence, or a transport frame. Lean does not construct inhabitants of those six cited
+    input bundles here; this comparison establishes the conditional mathematical
+    deductions on actual spin algebras, evolutions, entropies, and circuits, and
+    does not certify a joint Lean construction of all six inputs on a physical
+    class. The SystemFamily structure syntactically permits empty membership;
+    nonempty families include singleInteractionFamily over all finite nonempty
+    regions of any bounded finite-range interaction.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - quant-ph
+  - math-ph
+  - cond-mat.stat-mech
+  msc2020:
+  - 82C10
+  - 82B10
+  - 81S22
+  - 81P68
+sources:
+- title: >-
+    Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One
+    Temperature in Every Dimension
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25444862
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25444862
+  relationship: formalizes
+  note: >-
+    Concept DOI; exact edition formalized is version v2
+    (https://doi.org/10.5281/zenodo.25467573, mathematical content unchanged from
+    v1 https://doi.org/10.5281/zenodo.25444863). This Palomar comparison covers
+    Theorem 1.1 (main equivalence and canonical purification preparation),
+    Theorem 7.2 (uniform tensor-power L² LSI and MLSI), and Theorem 3.3
+    (first-transport doubled unitary frame). All 15 numbered paper results are
+    formalized in the accompanying QuantumThermalization library.
+- title: An efficient and exact noncommutative quantum Gibbs sampler
+  authors:
+  - Chi-Fang Chen
+  - Michael J. Kastoryano
+  - András Gilyén
+  id: arXiv:2311.09207v2
+  type: paper
+  location: https://arxiv.org/abs/2311.09207v2
+  relationship: other
+  note: >-
+    Cited external input in CitedCKGAndCDL (Theorem I.1): defines the Gaussian
+    CKG Lindbladian with KMS detailed balance and Gibbs stationarity; state
+    preservation on single and m-copy systems and unital complete contractivity
+    of subset sums of site Heisenberg Lindbladians follow from its Lindblad
+    form. Sitewise stationarity, KMS detailed balance, and annihilator vanishing
+    are proved unconditionally in QuantumThermalization.Proofs.SitewiseWiring.
+    The parent Dirichlet-form identity Re ⟨Y, A[D] Y⟩ = ckgDirichlet D Y is
+    credited to Chen–Ding–Lu Lemma 3.1 below.
+- title: Size-independent Logarithmic Sobolev Inequalities for Quantum Gibbs Samplers
+  authors:
+  - Hongrui Chen
+  - Zhiyan Ding
+  - Jianfeng Lu
+  id: arXiv:2610.31571v2
+  type: paper
+  location: https://arxiv.org/abs/2610.31571v2
+  relationship: other
+  note: >-
+    Cited external input in CitedCKGAndCDL: Lemma 2.1 (eqs. (2.10)–(2.12)) single-
+    and m-copy sandwiched Rényi-2 contraction from L² LSI; Lemma 3.1 parent
+    Dirichlet identity; proof-based Theorem 3.3 (pp. 25–26) converting uniform
+    m-copy Rényi-2 contraction with state-preserving tensor powers into
+    single-copy relative-entropy contraction; and Appendix C Lemmas
+    C.2/(C.4)/(C.9), C.3/(C.12)–(C.15)/(C.32), C.5, and C.6 for the modular
+    potential, Lindblad pair decomposition, path derivative, and single-pair
+    entropy-derivative bounds.
+- title: Rapid mixing of Gibbs samplers via quantum Dobrushin–Shlosman conditions
+  authors:
+  - Cambyse Rouzé
+  - Daniel Stilck França
+  id: arXiv:2610.03578v2
+  type: paper
+  location: https://arxiv.org/abs/2610.03578v2
+  relationship: other
+  note: >-
+    Cited external input in SpectralFlowInputs: finite-dimensional (non-lattice)
+    Hastings–Wen imaginary-time matrix ODE factorization e^{-(M₀ + sV)} = O_s
+    e^{-M₀} O_s*, operator norm bounds, embedOp functoriality, and Duhamel
+    perturbation comparison following v2 Lemma 3.1 and Proposition 3.2,
+    eqs. (3.2)–(3.10) at β = 2. Lattice locality and uniformity in arbitrary
+    exterior Hamiltonians K are proved inside the Lean library.
+- title: The finite group velocity of quantum spin systems
+  authors:
+  - Elliott H. Lieb
+  - Derek W. Robinson
+  id: 10.1007/BF01645779
+  type: paper
+  location: https://doi.org/10.1007/BF01645779
+  relationship: other
+  note: >-
+    Cited external input in LiebRobinsonInputs: standard finite-range Hamiltonian
+    Lieb–Robinson commutator bound (unperturbed induced Hamiltonian), paired with
+    standard uniform Duhamel semigroup propagation, finite-dimensional
+    Picard–Lindelöf unitary ODE propagation, and contraction-semigroup
+    trace-mixing iteration.
+- title: Matrix Analysis
+  authors:
+  - Rajendra Bhatia
+  id: 10.1007/978-1-4612-0653-8
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-0653-8
+  relationship: other
+  note: >-
+    Cited textbook matrix-analysis inputs in RankDoublingInputs (Daleckii–Krein
+    first and second Fréchet trace derivatives of u² log u²) and
+    QuantumInfoInputs (Klein trace-exponential monotonicity, Löwner–Heinz
+    operator monotonicity of log, polar-factor near-unitary proximity, and
+    Bhatia–Kittaneh Hilbert–Schmidt Lipschitz bound for |·|). ClassicalFourierInputs
+    records the standard 1D Fourier integrals for tanh(a/4) and sech(a/4), and
+    QuantumInfoInputs also includes the standard Cauchy csc² strip integral bound.
+- title: Quantum Information Theory
+  authors:
+  - Mark M. Wilde
+  id: 10.1017/9781316809976
+  type: book
+  location: https://doi.org/10.1017/9781316809976
+  relationship: other
+  note: >-
+    Cited finite-dimensional quantum information inequalities in
+    QuantumInfoInputs (2nd ed., Cambridge University Press, 2017): quantum
+    Pinsker inequality, Fannes–Audenaert entropy continuity (K. M. R. Audenaert,
+    J. Phys. A 40 (2007), DOI 10.1088/1751-8113/40/28/S18), and Araki–Lieb
+    subsystem entropy bound (H. Araki and E. H. Lieb, Commun. Math. Phys. 18
+    (1970), DOI 10.1007/BF01646092).
+- title: Gibbs sampling and thermalization on open cubes
+  authors:
+  - Open Mathematical Physics for Quantum Thermalization
+  type: paper
+  location: >-
+    https://github.com/xiaotai-yang/open-math-physics/blob/b49f4f67b1a681792a1dde6a949689e30caa9ec6/equivalences/gibbs-two-tables-proofs.pdf
+  relationship: background
+  note: >-
+    Prior research draft (December 2026) establishing an analogous equivalence
+    between boundary insensitivity and MLSI on open cubes for shifted-Metropolis
+    CKG. Disclosed for literature context; no result from this draft is used as
+    an input, and no priority is claimed for overlapping conclusions.
+related_formalizations:
+- id: >-
+    https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/b29027e72eaf8734bd4b07b9f2bfa0bb6a971fd9
+  relationship: builds-on
+  note: >-
+    Reuses the verified QuantumThermalization Lean 4 proof library from public
+    release v2 (commit b29027e7, 23 mapped declarations covering all 15 numbered
+    paper results) verbatim without modification. This Palomar package adds a
+    pure Apache-2.0 snapshot with standalone Mathlib-only RegistryChallenge.lean,
+    private-import RegistrySolution.lean, and comparator.json comparing the three
+    main theorems (Theorems 1.1, 7.2, and 3.3).
+status:
+  completeness: conditional
+  scope: >-
+    Three declarations in RegistryChallenge are compared against RegistrySolution:
+    thm_1_1_equivalence_and_preparation (Theorem 1.1),
+    thm_7_2_uniform_tensor_l2_lsi_and_mlsi (Theorem 7.2), and
+    thm_3_3_first_transport_unitary (Theorem 3.3). RegistryChallenge contains
+    three intentional comparison placeholders discharged in RegistrySolution and
+    the QuantumThermalization library with zero open proofs and only Lean's three
+    standard axioms (propext, Classical.choice, Quot.sound). All three compared
+    theorems are explicitly conditional on cited external input bundles:
+    (RD, LR, FA, QI, SF, CDL) for Theorems 1.1 and 7.2, and (LR, FA, QI, SF, CDL)
+    for Theorem 3.3, with HasExpScreening as an explicit paper hypothesis in
+    Theorems 7.2 and 3.3. The remaining 20 mapped declarations of the companion
+    library (including 9 unconditional Mathlib results such as Lemma 3.1 and the
+    concrete zeroInteraction witness and 11 intermediate conditional
+    lemmas/propositions), together with the additional unmapped full-exponent
+    companion proof_prop_4_2_all_large_exponents, are built in the supporting
+    library outside this Comparator configuration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Google Gemini and OpenAI Codex developed the
+      QuantumThermalization proof library, and Google Gemini packaged the
+      standalone RegistryChallenge and RegistrySolution comparison. Separate
+      OpenAI Codex sessions independently verified the build, kernel replay,
+      Comparator runs, and mathematical statement alignment against the published
+      manuscript, with zero authoring overlap for the independent reader and
+      verifier. No human line-by-line review of the Lean code is claimed.
+fidelity:
+  divergences: >-
+    1. Six cited external-literature input structures (RankDoublingInputs,
+    ClassicalFourierInputs, QuantumInfoInputs, LiebRobinsonInputs,
+    SpectralFlowInputs, CitedCKGAndCDL) are passed explicitly as theorem
+    parameters rather than proved from Mathlib; no joint Lean construction of
+    these six structures is certified here. 2. SystemFamily syntactically permits
+    an empty membership predicate; non-vacuous application requires instantiating
+    a nonempty restriction-closed family such as singleInteractionFamily on a
+    bounded finite-range interaction over all finite nonempty regions. 3. In
+    Theorem 1.1, canonical purification preparation bounds circuit depth and ball
+    radii by C log^k(2n/ε) using arbitrary doubled-lattice ball unitaries, with
+    no elementary gate synthesis bound (matching the paper's explicit caveat).
+    4. In Theorem 7.2, the Lean proof of the second-transport purification
+    tangent uses an exact hyperbolic spectral-multiplier decomposition
+    (Proofs/Theorem72.lean) instead of the paper's Gaussian-filtered commutator
+    route, yielding the identical theorem statement. 5. Proposition 4.2, intermediate
+    lemmas, and the unconditional mathematical engines live in the supporting
+    library and are not individually listed in comparator.json.
+review:
+  status: agent-reviewed
+  reviewers:
+  - OpenAI Codex
+  notes: >-
+    Independent OpenAI Codex sessions with zero proof-authoring or packaging
+    role checked the supporting library against the manuscript, independently
+    re-ran clean builds, kernel replays, and Comparator verification, and
+    assessed the standalone Palomar comparison statements, hypotheses,
+    omissions, and applicability against the published manuscript.
+alignment:
+  namespace: QuantumThermalizationRegistry
+  statements:
+  - source: >-
+      Theorem 1.1 (Main Equivalence and Canonical Purification Preparation): for
+      any restriction-closed family Fam of finite nonempty bounded finite-range
+      spin systems on Z^d (d ≥ 1; each interaction has q ≥ 1 qubits per site,
+      range r₀, strength J ≥ 0, fixed positive inverse temperature absorbed into
+      D_Z; Fam.mem syntactically permits empty membership), given the six
+      explicit external input structures (RD, LR, FA, QI, SF, CDL):
+      (i) HasExpScreening Fam (exponential insensitivity of Gibbs marginals to
+      arbitrary exterior Hermitian Hamiltonians K), (ii) HasUniformL2LSI Fam,
+      HasUniformTensorL2LSI Fam (uniform L² LSI across all m ≥ 1 independent
+      copies including entangled inputs), (iii) HasUniformMLSI Fam (entropy
+      contraction form for all states and t ≥ 0), and (iv) HasLogTraceMixing Fam
+      (trace-norm error ≤ ε for 0 < ε < 1 and t ≥ C log(2n/ε)) are all equivalent;
+      moreover HasExpScreening Fam implies HasPolylogPurificationPrep Fam
+      (doubled-lattice ball-unitary circuit preparing √σ from on-site Bell pairs
+      within Hilbert–Schmidt error ε with depth and max ball radius ≤ C log^k(2n/ε),
+      with no elementary gate synthesis bound).
+    lean: QuantumThermalizationRegistry.thm_1_1_equivalence_and_preparation
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.2 (Uniform Tensor-Power L² LSI and MLSI): under HasExpScreening
+      Fam and the six explicit external input structures (RD, LR, FA, QI, SF, CDL)
+      on any restriction-closed family Fam (d ≥ 1; each interaction has q ≥ 1,
+      J ≥ 0), the Gaussian
+      CKG sampler satisfies HasUniformTensorL2LSI Fam (one positive constant C
+      quantified before copy count m ≥ 1, system (I, Λ), and arbitrary Hermitian
+      unit-Hilbert–Schmidt Y including entangled inputs) and HasUniformMLSI Fam.
+    lean: QuantumThermalizationRegistry.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 3.3 (First-Transport Doubled Unitary Frame): under HasExpScreening
+      Fam and the five explicit external input structures (LR, FA, QI, SF, CDL)
+      on any restriction-closed family Fam (d ≥ 1; each interaction has q ≥ 1,
+      J ≥ 0), there exist
+      uniform constants C > 0, c > 0, and 0 < θ ≤ 1 such that for every (I, Λ) in
+      Fam, every site y ∈ Λ, and every partial insertion parameter s ∈ [0, 1]
+      (including full induced Hamiltonians at s = 1), there exist mutually inverse
+      Hermiticity-preserving doubled unitaries (U, Uinv) with U mapping
+      bellState Λ to gibbsPurif (partialInsertionHam I Λ y s) (and Uinv mapping
+      gibbsPurif back to bellState Λ) with stretched-exponential conjugation
+      locality in both directions.
+    lean: QuantumThermalizationRegistry.thm_3_3_first_transport_unitary
+    module: RegistryChallenge
+    status: proved
