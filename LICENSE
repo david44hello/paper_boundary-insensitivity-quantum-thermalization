@@ -1,0 +1,11 @@
+Dual Licensing Notice
+=====================
+
+1. Manuscript and LaTeX source (`paper/`):
+   Copyright (C) Dave Goel 2026. All rights reserved.
+
+2. Lean 4 formalization companion (`lean/`, `comparator/`) and repository metadata/documentation:
+   Copyright (C) Dave Goel 2026.
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use these files except in compliance with the License.
+   See LICENSE-APACHE for the full text of the Apache License, Version 2.0.

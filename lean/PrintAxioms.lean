@@ -1,0 +1,28 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import QuantumThermalization
+
+#check @QuantumThermalization.thm_1_1_equivalence_and_preparation
+#print axioms QuantumThermalization.thm_1_1_equivalence_and_preparation
+
+#check @QuantumThermalization.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+#print axioms QuantumThermalization.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+
+#check @QuantumThermalization.lem_7_1_regional_relaxation_and_poisson
+#print axioms QuantumThermalization.lem_7_1_regional_relaxation_and_poisson
+
+#check @QuantumThermalization.prop_6_3_preliminary_polylog_lsi
+#print axioms QuantumThermalization.prop_6_3_preliminary_polylog_lsi
+
+#check @QuantumThermalization.prop_4_2_excitation_comparison
+#print axioms QuantumThermalization.prop_4_2_excitation_comparison
+
+#check @QuantumThermalization.thm_3_3_first_transport_unitary
+#print axioms QuantumThermalization.thm_3_3_first_transport_unitary
+
+#check @QuantumThermalization.lem_3_2_local_infinitesimal_lift
+#print axioms QuantumThermalization.lem_3_2_local_infinitesimal_lift
+
+#check @QuantumThermalization.concrete_interaction_nonempty
+#print axioms QuantumThermalization.concrete_interaction_nonempty

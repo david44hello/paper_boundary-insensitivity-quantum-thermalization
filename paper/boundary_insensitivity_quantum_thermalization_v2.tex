@@ -3,7 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem}
 \usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xurl}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
 \usepackage{bookmark}
 
 \setlength{\emergencystretch}{2em}
@@ -54,12 +57,13 @@
 \raggedbottom
 
 \maketitle
-
+\thispagestyle{empty}
+\enlargethispage{24pt}
 \begin{center}
 \vspace{-1.2\baselineskip}
 \footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25444863}{First version: December 20, 2026}.\footnotemark[1]\quad This version: December 20, 2026.
 \end{center}
-\vspace{0.5\baselineskip}
+\vspace{0.3\baselineskip}
 
 \begin{abstract}
 We characterize rapid mixing of the Gaussian Chen--Kastoryano--Gily\'en
@@ -78,14 +82,10 @@ independent proof tests local equilibrium with a regularized logarithm,
 constructs localized unitary changes of the purification one site at a
 time, and controls entropy by splitting in the resulting excitation basis
 to obtain the local relaxation needed to remove a preliminary
-polylogarithmic loss via a second entropy transport.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+polylogarithmic loss via a second entropy transport. These results are verified in Lean.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt,partopsep=0pt]
-\item \textbf{2026-12-20, 09:04 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v1}).
-\item \textbf{2026-12-20, 09:04 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25444863}{doi:10.5281/zenodo.25444863} (latest version at \href{https://doi.org/10.5281/zenodo.25444862}{doi:10.5281/zenodo.25444862}).
-\end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/main/timestamps}{timestamp proofs} on GitHub):\begin{itemize}[leftmargin=1.05em,topsep=1pt,itemsep=0.5pt,parsep=0pt,partopsep=0pt]\raggedright\item \textbf{2026-12-20, 08:58 UTC} --- v1 (GitHub): \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v1}\item \textbf{2026-12-20, 09:04 UTC} --- v1 (Zenodo): \href{https://doi.org/10.5281/zenodo.25444863}{doi:10.5281/zenodo.25444863}\item \textbf{2026-12-21, 00:48 UTC} --- v2 (Zenodo draft reserved; Lean~4 formalization added, math unchanged): \href{https://doi.org/10.5281/zenodo.25467573}{doi:10.5281/zenodo.25467573} (latest version at \href{https://doi.org/10.5281/zenodo.25444862}{doi:10.5281/zenodo.25444862} ) and \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2}\end{itemize}}
+\footnotetext[2]{These results are verified in Lean 4 given the stated hypotheses described next, checked with lake comparator using nanoda 0.4.32. Lean source: \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2/lean} Details: The proofs use matrix trace derivative formulas, two Fourier identities, quantum information and complex analysis inequalities, propagation and evolution estimates, and finite-dimensional spectral flow formulas. They also use properties of the Gaussian sampler from Chen, Kastoryano and Gily\'en, Theorem~I.1, and results of Chen, Ding and Lu, Lemmas~2.1 and~3.1, the argument for Theorem~3.3 and Appendix~C. All 15 numbered results are covered. The full exponent range in Proposition~4.2 is checked separately from the 23 comparator targets.}
 \footnotetext[3]{Polished version of paper forthcoming.}
 
 \section{Screening and thermalization}
@@ -1683,7 +1683,7 @@ $\sqrt{\sigma}$. This proves the last assertion.
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \begin{thebibliography}{9}
 \bibitem{CDL} H. Chen, Z. Ding and J. Lu,
