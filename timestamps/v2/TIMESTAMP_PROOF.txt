@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-21 01:12:52 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 6141220b374e0bc191e54e08805dce7d5ae234327f6ef1401f730fb53b2c2a11
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-21 01:12:46 UTC (signed by DigiCert, serial 0x6F6652C973ECA8B0332AB5A710E0E5B3; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-21 01:12 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981000 at 2026-12-21 01:20:49 UTC (block hash 00000000000000000000da6603cdb93f3df64a6f64b6ad46f33cbe93bc743d10; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -94,8 +94,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 6141220b374e0bc191e54e08805dce7d5ae234327f6ef1401f730fb53b2c2a11) at 2026-12-21 01:12:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): boundary_insensitivity_quantum_thermalization_v2.pdf.tsr certifies boundary_insensitivity_quantum_thermalization_v2.pdf (SHA-256 06897113f34a0925c1d88c6d2ee1e1097a6aaad0564333eb75e8b41ef2efed83) at 2026-12-21 01:12:46 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6141220b374e0bc191e54e08805dce7d5ae234327f6ef1401f730fb53b2c2a11) — Pending Bitcoin confirmation — submitted 2026-12-21 01:12 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): boundary_insensitivity_quantum_thermalization_v2.pdf.ots certifies boundary_insensitivity_quantum_thermalization_v2.pdf (SHA-256 06897113f34a0925c1d88c6d2ee1e1097a6aaad0564333eb75e8b41ef2efed83) — Pending Bitcoin confirmation — submitted 2026-12-21 01:12 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 6141220b374e0bc191e54e08805dce7d5ae234327f6ef1401f730fb53b2c2a11) — Confirmed in Bitcoin block #981000 at 2026-12-21 01:20:49 UTC (block 00000000000000000000da6603cdb93f3df64a6f64b6ad46f33cbe93bc743d10).
+- OpenTimestamps (.ots): boundary_insensitivity_quantum_thermalization_v2.pdf.ots certifies boundary_insensitivity_quantum_thermalization_v2.pdf (SHA-256 06897113f34a0925c1d88c6d2ee1e1097a6aaad0564333eb75e8b41ef2efed83) — Confirmed in Bitcoin block #981000 at 2026-12-21 01:20:49 UTC (block 00000000000000000000da6603cdb93f3df64a6f64b6ad46f33cbe93bc743d10).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
