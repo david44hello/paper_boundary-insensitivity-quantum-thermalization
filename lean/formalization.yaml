@@ -1,0 +1,157 @@
+version: v0.4
+project:
+  name: >-
+    Boundary insensitivity, logarithmic Sobolev inequalities and logarithmic-time
+    thermalization of quantum spin systems
+  description: >-
+    Three compared theorems on the Gaussian Gibbs sampler of Chen, Kastoryano and Gilyén for
+    bounded finite-range interactions of qubits on the lattice Z^d, d >= 1, at one fixed
+    positive temperature, which is absorbed into the interaction. The interactions need not
+    commute. The regions, Gibbs states, partial traces, the generator of the sampler and its
+    evolution are defined concretely with finite matrices. A family of finite nonempty regions
+    is given that is closed under restriction, and all constants are uniform over it.
+    (1) Theorem 1.1. The following are equivalent: boundary insensitivity, which says that a
+    change of the Hamiltonian at distance r from a region X, by a Hermitian operator of any size,
+    changes the state on X by at most C |X|^a exp(-c r) in trace norm, with C, c > 0 and a >= 0;
+    the L² logarithmic Sobolev inequality;
+    the same inequality with one constant on all independent copies; the modified logarithmic
+    Sobolev inequality as exponential decay of relative entropy; and trace distance at most ε
+    to the Gibbs state on n sites after time C log(2n/ε). Boundary insensitivity also gives
+    for every 0 < ε < 1 circuits of ball unitaries on the doubled lattice, with depth and radius
+    at most C (log(2n/ε))^k, that prepare the canonical purification of the Gibbs state from
+    on-site Bell pairs up to an error ε in the Hilbert–Schmidt norm. The circuits use arbitrary unitaries on balls and are not counted in elementary gates.
+    (2) Theorem 7.2. Boundary insensitivity gives the L² inequality on all numbers of
+    independent copies, also for entangled inputs, and the modified inequality. (3) Theorem 3.3.
+    Boundary insensitivity gives doubled unitaries with stretched-exponential locality in both
+    directions that carry the Bell state to the purified Gibbs state, also when the terms at one
+    site are only partly switched on. No theorem assumes a result from the literature.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [quant-ph, math-ph, cond-mat.stat-mech]
+  msc2020: [82C10, 82B10, 81S22, 81P68]
+sources:
+- title: >-
+    Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One
+    Temperature in Every Dimension
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25444862
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25444862
+  relationship: formalizes
+  note: >-
+    Preprint, December 2026. The formalization follows version 4
+    (https://doi.org/10.5281/zenodo.25523851). The compared theorems are Theorems 1.1, 3.3
+    and 7.2. The library proves all 15 numbered results.
+- title: An efficient and exact noncommutative quantum Gibbs sampler
+  authors: [Chi-Fang Chen, Michael J. Kastoryano, András Gilyén]
+  id: arXiv:2311.09207v2
+  type: paper
+  location: https://arxiv.org/abs/2311.09207v2
+  relationship: background
+  note: >-
+    Defines the sampler. The library proves the properties of its evolution that the proofs
+    use: it preserves states and the Gibbs state, and it satisfies detailed balance.
+- title: Size-independent Logarithmic Sobolev Inequalities for Quantum Gibbs Samplers
+  authors: [Hongrui Chen, Zhiyan Ding, Jianfeng Lu]
+  id: arXiv:2610.31571v2
+  type: paper
+  location: https://arxiv.org/abs/2610.31571v2
+  relationship: background
+  note: >-
+    The entropy transport of the paper builds on this work. The library proves the parts that
+    it uses, namely Lemma 2.1, Theorem 3.3 and estimates of Appendix C. They are not hypotheses.
+- title: Rapid mixing of Gibbs samplers via quantum Dobrushin–Shlosman conditions
+  authors: [Cambyse Rouzé, Daniel Stilck França]
+  id: arXiv:2610.03578v2
+  type: paper
+  location: https://arxiv.org/abs/2610.03578v2
+  relationship: background
+  note: >-
+    Source of the spectral flow used for Lemma 2.2 of the paper. The library proves the
+    formulas that it needs.
+- title: The finite group velocity of quantum spin systems
+  authors: [Elliott H. Lieb, Derek W. Robinson]
+  id: 10.1007/BF01645779
+  type: paper
+  location: https://doi.org/10.1007/BF01645779
+  relationship: background
+  note: >-
+    Commun. Math. Phys. 28 (1972), 251-257. The library proves the propagation bounds that it
+    uses, for the Hamiltonian and for the dissipative evolution.
+- title: Gibbs sampling and thermalization on open cubes
+  authors: [Open Mathematical Physics for Quantum Thermalization]
+  type: paper
+  location: >-
+    https://github.com/xiaotai-yang/open-math-physics/blob/b49f4f67b1a681792a1dde6a949689e30caa9ec6/equivalences/gibbs-two-tables-proofs.pdf
+  relationship: background
+  note: >-
+    Earlier research draft (December 2026) with an analogous equivalence between boundary
+    insensitivity and the modified logarithmic Sobolev inequality on open cubes, for a related
+    sampler. No result from this draft is used.
+related_formalizations:
+- id: >-
+    https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/b29027e72eaf8734bd4b07b9f2bfa0bb6a971fd9
+  relationship: builds-on
+  note: >-
+    The Lean files published with version 2 of the paper. They prove 14 of the 15 numbered
+    results from explicit hypotheses, among them steps that the paper argues itself. The
+    present library keeps the definitions and these proofs, and it proves every one of the
+    former hypotheses.
+status:
+  completeness: complete
+  scope: >-
+    The three compared theorems are the main theorem of the paper (Theorem 1.1) and the two
+    theorems on which it rests (Theorems 3.3 and 7.2). Boundary insensitivity is a hypothesis
+    of Theorems 3.3 and 7.2, as in the paper. The library also proves the other twelve numbered
+    results, which are not compared here. CLAIM_MAP.tsv lists them.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    Theorems 3.3 and 7.2 are compared as in version 4 of the paper. Theorem 1.1 differs from the
+    printed text in one place: the list of equivalent conditions also contains the L² inequality
+    on all independent copies. A family of regions is a predicate that is closed under restriction. The empty family is allowed, and singleInteractionFamily gives the
+    family of all finite nonempty regions of one interaction. Several proofs differ from the
+    printed ones. The tangent of the purification is split with exact hyperbolic functions
+    instead of a Gaussian filter. The propagation bound for the dissipative evolution uses
+    exponentially weighted commutators with Pauli matrices. The entropy change on a subsystem is
+    bounded with the partial trace instead of subadditivity. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: QuantumThermalizationRegistry
+  statements:
+  - source: >-
+      Theorem 1.1, the equivalence of boundary insensitivity, the L² logarithmic Sobolev
+      inequality (also on all independent copies), the modified logarithmic Sobolev inequality
+      and trace-norm mixing in time C log(2n/ε), and, under boundary insensitivity, the
+      preparation of the canonical purification up to an error ε by circuits of ball unitaries.
+    lean: QuantumThermalizationRegistry.thm_1_1_equivalence_and_preparation
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 7.2, under boundary insensitivity: the L² logarithmic Sobolev inequality with one
+      constant for every number m >= 1 of independent copies, and the modified logarithmic
+      Sobolev inequality.
+    lean: QuantumThermalizationRegistry.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+    module: RegistryChallenge
+    status: proved
+  - source: >-
+      Theorem 3.3, under boundary insensitivity: doubled unitaries from the Bell state to the
+      purified Gibbs state with stretched-exponential locality in both directions, for full
+      Hamiltonians and for Hamiltonians with one site partly inserted.
+    lean: QuantumThermalizationRegistry.thm_3_3_first_transport_unitary
+    module: RegistryChallenge
+    status: proved
