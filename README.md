@@ -2,9 +2,9 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Release:** `v4` (December 22, 2026, 11:40 UTC). First version December 20, 2026, 09:04 UTC.  
-**Preprint (`v4`, 26 pages):** [boundary_insensitivity_quantum_thermalization_v4.pdf](paper/boundary_insensitivity_quantum_thermalization_v4.pdf) · [boundary_insensitivity_quantum_thermalization_v4.tex](paper/boundary_insensitivity_quantum_thermalization_v4.tex)  
-**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25444862 (`v4`: https://doi.org/10.5281/zenodo.25523851 ; `v3`: https://doi.org/10.5281/zenodo.25516167 ; `v2`: https://doi.org/10.5281/zenodo.25467573 ; `v1`: https://doi.org/10.5281/zenodo.25444863 )  
+**Release:** `v5` (December 22, 2026, 23:50 UTC). First version December 20, 2026, 09:04 UTC.  
+**Preprint (`v5`, 26 pages):** [boundary_insensitivity_quantum_thermalization_v5.pdf](paper/boundary_insensitivity_quantum_thermalization_v5.pdf) · [boundary_insensitivity_quantum_thermalization_v5.tex](paper/boundary_insensitivity_quantum_thermalization_v5.tex)  
+**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25444862 (`v5`: https://doi.org/10.5281/zenodo.25546740 ; `v4`: https://doi.org/10.5281/zenodo.25523851 ; `v3`: https://doi.org/10.5281/zenodo.25516167 ; `v2`: https://doi.org/10.5281/zenodo.25467573 ; `v1`: https://doi.org/10.5281/zenodo.25444863 )  
 **MathPreprints:** https://mathpreprints.org/PKDFR.ISLOW · **Hexagon:** https://hexagonmath.org/2612.05196  
 **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/main/timestamps)
 
@@ -14,17 +14,17 @@ How fast does a quantum spin system relax to its Gibbs state, and can we tell fr
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v4/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-21-000073 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000073&version=1 registers 3 selected statements, Theorems 1.1, 3.3, and 7.2, in an earlier form with explicit hypotheses, on tag https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2.01/lean ). All 24 checked statements (16 for the 15 numbered results, namely Theorems 1.1, 3.3, and 7.2, Lemmas 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.1, 6.2, and 7.1, and Propositions 4.2 (two statements) and 6.3, and 8 supporting statements) are proved unconditionally using only Lean's three standard axioms. No known result and no step of this paper is assumed. Exponential screening is a hypothesis only where the text uses it.
+Lean 4 source: https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v5/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-21-000073 v2 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000073&version=2 registers 3 selected statements, Theorems 1.1, 3.3, and 7.2, on tag https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v4.01/lean ). All 24 checked statements (16 for the 15 numbered results, namely Theorems 1.1, 3.3, and 7.2, Lemmas 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.1, 6.2, and 7.1, and Propositions 4.2 (two statements) and 6.3, and 8 supporting statements) are proved unconditionally using only Lean's three standard axioms. No known result and no step of this paper is assumed. Exponential screening is a hypothesis only where the text uses it.
 
 ## Repository Contents
 
-- `paper/boundary_insensitivity_quantum_thermalization_v4.pdf` — Preprint (`v4`, 26 pages; MD5 `b0cad3a10cb333a24f2c1aed932f6d62`)
-- `paper/boundary_insensitivity_quantum_thermalization_v4.tex` — Standalone LaTeX source (`v4`; MD5 `72c6b724e08d97014d9673f17f836be7`)
+- `paper/boundary_insensitivity_quantum_thermalization_v5.pdf` — Preprint (`v5`, 26 pages; MD5 `b4f21beadfc85fe8995d8d9bac14e4f1`)
+- `paper/boundary_insensitivity_quantum_thermalization_v5.tex` — Standalone LaTeX source (`v5`; MD5 `9a454946746e2f191621c76478d5e561`)
 - `lean/` — Lean 4 (`v4.35.0`) formalization (`24` checked statements); start with [`lean/README.md`](lean/README.md)
 - `comparator/` — `lake comparator` challenge and configuration (`nanoda` 0.4.32); see [`comparator/README.md`](comparator/README.md)
 - `timestamps/` — Cryptographic timestamp proofs (`RFC 3161` and `OpenTimestamps`)
 - `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v4` release files
+- `SHA256SUMS` — SHA-256 checksums for the `v5` release files
 
 ## Rights
 
