@@ -1909,8 +1909,7 @@ lemma adMat_pauliWordOp_supported_Bplus {d q r₀ : ℕ} {J : ℝ} (I : Interact
   have hnorm_bd : opNorm (adMat (inducedHam I Λ) U) ≤ 2 * (B.card : ℝ) * J := by
     rw [hU_eq]
     have h1 := opNorm_adMat_iter_embedOp_le I Λ hB UB 1
-    -- Even better: `adMat_embedOp_decomp` directly gives `2 * B.card * J * opNorm UB ≤ 2 * B.card * J`!
-    -- Wait: let's just sum the nonzero terms in `Bplus` directly!
+    -- Sum over the nonzero interaction terms that meet `B`.
     let Zs : Finset (Finset (Site d)) :=
       Λ.powerset.filter (fun Z => ¬Disjoint Z B ∧ I.term Z ≠ 0)
     have hsub : Zs ⊆ Λ.powerset := Finset.filter_subset _ _

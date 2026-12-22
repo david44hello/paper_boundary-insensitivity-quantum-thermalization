@@ -31,13 +31,13 @@ Every compared theorem is proved from Lean's three standard axioms (`propext`, `
 | Lemma 7.1 | `lem_7_1_regional_relaxation_and_poisson` | screening |
 | Theorem 7.2 | `thm_7_2_uniform_tensor_l2_lsi_and_mlsi` | screening |
 
-"The setting" is a family of pairs of an interaction and a finite region (`SystemFamily`). Every interaction lives on `ℤ^d` with `q` qubits per site and has range at most `r₀` and strength at most `J`. With a pair, the family contains the same interaction on every smaller nonempty region. One interaction on all finite nonempty regions is the special case `singleInteractionFamily`. The constants depend on these data and, where screening is assumed, on its constants. They do not depend on the region.
+"The setting" is a family of pairs of an interaction and a finite region (`SystemFamily`). Every interaction lives on `ℤ^d` with `q` qubits per site and has range at most `r₀` and strength at most `J`. With a pair, the family contains the same interaction on every smaller nonempty region. One interaction on all finite nonempty regions is the special case `singleInteractionFamily`. The constants depend on these data, on the parameters that a statement fixes before them (such as the frame constants `C_u`, `c_u`, `θ_u`, an exponent, or `r_V` and `J_V`) and, where screening is assumed, on its constants. They do not depend on the region.
 
 The last sentence of Lemma 2.2, on Hamiltonians with one site partly inserted, follows from `lem_2_2_one_insertion` with `r_V = r₀`, `J_V = J`, `V` the sum of the interaction terms at `y` on the ball (`incidentTerms`) and `-(1 - s)` in place of `s`.
 
 `prop_4_2_excitation_comparison` gives the local action bound for one exponent `p₀`. `prop_4_2_every_large_exponent` gives it for every `p₀ > d + 1`.
 
-Eight further theorems belong to the compared list. Seven of them (`core_…`) are general facts that the proofs use, such as lattice counting, the scalar algebra of the sampler, the matrix Powers–Størmer inequality and detailed balance for every single coupling. `concrete_interaction_nonempty` shows that interactions exist for all `d`, `r₀`, `q ≥ 1` and `J ≥ 0`.
+Eight further theorems belong to the compared list. Seven of them (`core_…`) are general facts that the proofs use, such as lattice counting, the scalar algebra of the sampler, the matrix Powers–Størmer inequality and detailed balance for every single Hermitian coupling and a Hermitian Hamiltonian. `concrete_interaction_nonempty` shows that interactions exist for all `d`, `r₀`, `q ≥ 1` and `J ≥ 0`.
 
 ## Facts that the paper cites or uses without proof
 
@@ -46,8 +46,8 @@ They are proved in this library.
 | Fact | Where |
 | --- | --- |
 | Fourier integrals of `tanh` and `sech` | `Proofs/HyperbolicFourier.lean` |
-| First and second derivative of trace functions | `Proofs/MatrixFunctionDeriv.lean` |
-| Pinsker's inequality, continuity of the entropy | `Proofs/EntropyInequalities.lean` |
+| First derivative of `Tr f(Y + tZ)` for `f(u) = u² log u²`, and the second derivative at invertible `Y` | `Proofs/MatrixFunctionDeriv.lean` |
+| Pinsker's inequality, a bound `‖ρ₁ - ρ₂‖₁ q n log 2 + 2 log 2` for the entropy difference of two states on `n` sites | `Proofs/EntropyInequalities.lean` |
 | Operator monotone logarithm, monotone `Tr exp`, polar factor, entropy change on a subsystem | `Proofs/SubsystemEntropy.lean` |
 | Lipschitz bound for absolute values | `Proofs/AbsValueLipschitz.lean` |
 | The strip integral in Lemma 2.1 | `Proofs/StripIntegral.lean` |
@@ -68,7 +68,7 @@ Chen, Ding and Lu is arXiv:2610.31571v2.
 
 ## The sampler as an integral
 
-The definitions give the sampler in an eigenbasis of the Hamiltonian `D`. The paper prints integrals. The library proves that they agree: `alphaConj_adFunc_ckgFilter_eq_integral` and `ckgJumpHeisMap_eq_integral` (`Proofs/CKGIntegralRep.lean`) give the integrals for the filtered Pauli matrices and for the jump part of the generator, and `negQuarter_conj_ckgLStarCoupling` with `parentOp_quad_eq` (`Proofs/RenyiDecay.lean`) gives the energy form (1.2) for each Pauli matrix.
+The definitions give the sampler in an eigenbasis of the Hamiltonian `D`. The paper prints integrals. The library proves that they agree: `alphaConj_adFunc_ckgFilter_eq_integral` and `ckgJumpHeisMap_eq_integral` (`Proofs/CKGIntegralRep.lean`) give the integrals for the filtered Pauli matrices and for the jump part of the Heisenberg generator, and `negQuarter_conj_ckgLStarCoupling` with `parentOp_quad_eq` (`Proofs/RenyiDecay.lean`) gives the energy form (1.2) for each Pauli matrix.
 
 ## Where the Lean proof takes another route
 

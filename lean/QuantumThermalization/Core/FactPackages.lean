@@ -21,7 +21,7 @@ open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
 /-! ### Derivatives of trace functions -/
 
-/-- First and second derivative of trace functions for `f(u) = u² log u²`. -/
+/-- First derivative of trace functions for `f(u) = u² log u²`, and the second one at invertible points. -/
 structure TraceDerivativeFacts where
   /-- First Fréchet trace derivative of `t ↦ Re Tr(f(Y + t Z₁))` at `t = 0` for all
   Hermitian `Y, Z₁` (valid even when `Y` is singular). -/

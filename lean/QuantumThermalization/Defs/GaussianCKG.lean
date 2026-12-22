@@ -87,8 +87,8 @@ def singleInteractionFamily {d q r₀ : ℕ} {J : ℝ} (hd : 1 ≤ d) (I : Inter
 
 /-- Admissible enlarged neighborhood `B⁺ ⊆ Λ` for Lemma 2.1: contains `B`, contains the
 support of every nonzero interaction term in `Λ` meeting `B`, and lies inside the
-`r₀`-neighborhood `interactionClosure Λ B r₀`. This covers both the exact union of
-incident supports and `interactionClosure Λ B r₀`. -/
+`r₀`-neighborhood `interactionClosure Λ B r₀`. For `B ⊆ Λ` this covers both the exact union of
+`B` and the incident supports, and `interactionClosure Λ B r₀`. -/
 def IsAdmissibleBPlus {d q r₀ : ℕ} {J : ℝ} (I : Interaction d q r₀ J)
     (Λ B Bplus : Finset (Site d)) : Prop :=
   B ⊆ Bplus ∧ Bplus ⊆ Λ ∧ Bplus ⊆ interactionClosure Λ B r₀ ∧
@@ -498,8 +498,9 @@ noncomputable def hwFilter {n : Type*} [Fintype n] [DecidableEq n]
 noncomputable def logDivDiff (a b : ℝ) : ℝ :=
   if a = b then a⁻¹ else (Real.log a - Real.log b) / (a - b)
 
-/-- Concrete Fréchet derivative `D(log)_σ(H)` of the matrix logarithm at a Hermitian matrix `σ`
-in direction `H`, expressed in an eigenbasis of `σ`. -/
+/-- The formula for the Fréchet derivative `D(log)_σ(H)` of the matrix logarithm in direction `H`, in
+an eigenbasis of `σ`. It is the derivative for positive definite `σ` and Hermitian `H`. The definition
+allows every Hermitian `σ`. -/
 noncomputable def logFrechetDeriv {n : Type*} [Fintype n] [DecidableEq n]
     (σ H : Matrix n n ℂ) : Matrix n n ℂ :=
   if hσ : σ.IsHermitian then

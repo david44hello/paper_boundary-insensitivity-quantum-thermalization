@@ -16,8 +16,8 @@ and defines:
 1. Scalar entropy `u ↦ u² log(u²)` and its divided difference for the rank-doubling lemma
    (with diagonal second derivative `f''(x) = 2 log(x²) + 6` for `x ≠ 0`).
 2. Commuting orthogonal excitation-projection spaces on a finite lattice region `Λ`,
-   supporting the unconditional excitation-comparison, local action–energy, and
-   binary-tree orthogonal entropy-splitting theorems.
+   supporting the excitation-comparison, local action–energy, and binary-tree orthogonal
+   entropy-splitting theorems, whose hypotheses are written in their statements.
 -/
 
 @[expose] public section
@@ -71,10 +71,10 @@ namespace CommutingExcitationSpace
 
 variable {d : ℕ} {Λ : Finset (Site d)} (E : CommutingExcitationSpace d Λ)
 
-/-- Squared Hilbert–Schmidt norm `‖x‖₂² = ⟨x, x⟩`. -/
+/-- Squared norm `‖x‖₂² = ⟨x, x⟩` of the inner product (Hilbert–Schmidt in the application). -/
 def normSq (x : E.V) : ℝ := E.inner x x
 
-/-- Hilbert–Schmidt norm `‖x‖₂ = √⟨x, x⟩`. -/
+/-- Norm `‖x‖₂ = √⟨x, x⟩` of the inner product (Hilbert–Schmidt in the application). -/
 noncomputable def norm (x : E.V) : ℝ := Real.sqrt (E.inner x x)
 
 /-- Complementary excitation projection `Q_i = I - P_i`. -/

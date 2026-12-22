@@ -600,12 +600,8 @@ lemma ckgBLin_ball_cut_pure {d q r₀ : ℕ} {J : ℝ} :
     have hgauss1 : ∫ t : ℝ, Real.exp (-t ^ 2) = Real.sqrt Real.pi := by
       simpa using integral_gaussian (1 : ℝ)
     -- Bound tail `∫_{|t| > T_cut} 2 exp(-t^2) dt ≤ 2 * exp(-T_cut) * ∫ exp(-t^2 + |t|)?`
-    -- Even cleaner: for `|t| > T_cut ≥ 0`, if `T_cut ≥ 1` then `t^2 ≥ T_cut + t^2 / 2`? No,
-    -- for ANY `T_cut ≥ 0` and `|t| > T_cut`, `t^2 ≥ |t| * T_cut`? Better:
-    -- `t^2 = (|t| - 1)^2 / 2 + ...` — SIMPLEST: `2 * t^2 ≥ t^2 + T_cut^2`, OR even simpler:
-    -- `t^2 / 2 + T_cut - 1/2 ≤ t^2` ALWAYS since `(t - 1)^2 ≥ 0`? Wait: for `|t| > T_cut`:
-    -- `( |t| - 1 )^2 ≥ 0 → |t|^2 ≥ 2 |t| - 1`, so `|t|^2 / 2 ≥ |t| - 1/2 ≥ T_cut - 1/2`!
-    -- HENCE `t^2 = t^2 / 2 + t^2 / 2 ≥ t^2 / 2 + T_cut - 1/2`, SO `exp(-t^2) ≤ exp(1/2) * exp(-T_cut) * exp(-t^2 / 2)`!!
+    -- For `|t| > T_cut`: `(|t| - 1)^2 ≥ 0` gives `t^2 / 2 ≥ |t| - 1/2 ≥ T_cut - 1/2`, so
+    -- `exp(-t^2) ≤ exp(1/2) * exp(-T_cut) * exp(-t^2 / 2)`.
     have htail2 : ∫ t : ℝ, Set.indicator { t : ℝ | T_cut < |t| } (fun s => 2 * Real.exp (-s ^ 2)) t ≤
         6 * Real.sqrt Real.pi * Real.exp (-c_cut1 * (R : ℝ)) := by
       have hpt2 : ∀ t : ℝ, Set.indicator { t : ℝ | T_cut < |t| } (fun s => 2 * Real.exp (-s ^ 2)) t ≤

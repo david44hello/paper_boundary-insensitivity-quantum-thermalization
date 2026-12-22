@@ -75,7 +75,8 @@ def mergeConfig {d q : ℕ} {X Λ : Finset (Site d)}
     if hi : i.1 ∈ X then a ⟨i.1, hi⟩
     else c ⟨i.1, Finset.mem_sdiff.mpr ⟨i.2, hi⟩⟩
 
-/-- Partial trace `Tr_{Λ \ X} : Op d q Λ → Op d q X`. -/
+/-- For `X ⊆ Λ` this is the partial trace `Tr_{Λ \ X} : Op d q Λ → Op d q X`. The definition does not
+require `X ⊆ Λ`. -/
 def partialTrace {d q : ℕ} {X Λ : Finset (Site d)} (M : Op d q Λ) : Op d q X :=
   Matrix.of fun a b =>
     ∑ c : Config d q (Λ \ X), M (mergeConfig a c) (mergeConfig b c)
@@ -112,12 +113,14 @@ identically equal to the normalized single-site twirl `twirlOpLin {x}`. -/
 noncomputable def bellProj {d q : ℕ} {Λ : Finset (Site d)} (x : Site d) : SuperOp d q Λ :=
   twirlOpLin ({x} : Finset (Site d))
 
-/-- Transported local vacuum projection `P_x = U P_x^0 U⁻¹` in the frame of `(U, Uinv)`. -/
+/-- Transported local vacuum projection `P_x = U P_x^0 Uinv` in the frame of `(U, Uinv)`. It is a
+projection when `Uinv` is the inverse of `U`, which the definition does not require. -/
 noncomputable def transportedP {d q : ℕ} {Λ : Finset (Site d)}
     (U Uinv : SuperOp d q Λ) (x : Site d) : SuperOp d q Λ :=
   U.comp ((bellProj x).comp Uinv)
 
-/-- Transported local excitation projection `Q_x = I - U P_x^0 U⁻¹` in the frame of `(U, Uinv)`. -/
+/-- Transported local excitation projection `Q_x = I - U P_x^0 Uinv` in the frame of `(U, Uinv)`. It is
+a projection when `Uinv` is the inverse of `U`, which the definition does not require. -/
 noncomputable def transportedQ {d q : ℕ} {Λ : Finset (Site d)}
     (U Uinv : SuperOp d q Λ) (x : Site d) : SuperOp d q Λ :=
   LinearMap.id - transportedP U Uinv x
@@ -259,12 +262,15 @@ noncomputable def gibbsPurif {n : Type*} [Fintype n] [DecidableEq n]
     (D : Matrix n n ℂ) : Matrix n n ℂ :=
   cfc Real.sqrt (gibbsState D)
 
-/-- Quantum relative entropy `D_rel(ρ ‖ σ) = Re Tr(ρ (log ρ - log σ))` (natural log). -/
+/-- `Re Tr(ρ (log ρ - log σ))` with the natural logarithm and `log 0 = 0`. For a state `ρ` and a
+positive definite state `σ` this is the quantum relative entropy `D_rel(ρ ‖ σ)`. If the support of `ρ`
+is not inside the support of `σ`, the usual value `+∞` is not represented. -/
 noncomputable def relEnt {n : Type*} [Fintype n] [DecidableEq n]
     (ρ σ : Matrix n n ℂ) : ℝ :=
   Complex.re (ρ * (matLog ρ - matLog σ)).trace
 
-/-- Homogeneous `L²` entropy `F_σ(X) = Tr(X² (log(X² / Tr X²) - log σ))` with `F_σ(0) = 0`. -/
+/-- Homogeneous `L²` entropy with `F_σ(0) = 0`. For Hermitian `X ≠ 0` it is
+`F_σ(X) = Re Tr(X² (log(X² / Tr X²) - log σ))`. -/
 noncomputable def homEnt {n : Type*} [Fintype n] [DecidableEq n]
     (σ X : Matrix n n ℂ) : ℝ :=
   if hsNorm X = 0 then 0
@@ -272,7 +278,9 @@ noncomputable def homEnt {n : Type*} [Fintype n] [DecidableEq n]
     let normSq : ℂ := ((hsNorm X) ^ 2 : ℝ)
     Complex.re ((X * X) * (matLog (normSq⁻¹ • (X * X)) - matLog σ)).trace
 
-/-- Sandwiched Rényi-2 divergence `D̃₂(ρ ‖ σ) = log ‖σ^{-1/4} ρ σ^{-1/4}‖₂²`. -/
+/-- `log ‖σ^{-1/4} ρ σ^{-1/4}‖₂²`, with `0^{-1/4} = 0` and `log 0 = 0`. For a state `ρ` and a positive
+definite state `σ` this is the sandwiched Rényi-2 divergence `D̃₂(ρ ‖ σ)`. If the support of `ρ` is not
+inside the support of `σ`, the usual value `+∞` is not represented. -/
 noncomputable def renyi2 {n : Type*} [Fintype n] [DecidableEq n]
     (ρ σ : Matrix n n ℂ) : ℝ :=
   let sNegQuarter := cfc (fun t : ℝ => t ^ (-1 / 4 : ℝ)) σ
@@ -304,7 +312,8 @@ noncomputable def bellState {d q : ℕ} (Λ : Finset (Site d)) : Op d q Λ :=
 /-- A first-transport doubled unitary frame `(U, Uinv)` for Hamiltonian `D` with
 stretched-exponential locality constants `(C, c, θ)`: `U` and `Uinv` are doubled unitaries that
 preserve Hermiticity and are inverse to each other, `U` maps `bellState Λ` to `gibbsPurif D`, and
-the conjugations in both directions obey stretched-exponential locality. -/
+the conjugations in both directions obey the bounds below. For `c > 0` and `θ > 0` this is
+stretched-exponential locality. The definition does not require these signs. -/
 def IsFirstTransport {d q : ℕ} {Λ : Finset (Site d)} (D : Op d q Λ)
     (C c θ : ℝ) (U Uinv : SuperOp d q Λ) : Prop :=
   IsDoubledUnitary U ∧ IsDoubledUnitary Uinv ∧

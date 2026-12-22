@@ -726,7 +726,7 @@ lemma ckgLHeisSite_disjoint_eq_zero {d q : ℕ} (FA : HyperbolicFourierFacts)
     rw [embedOp_one, Matrix.one_mul, ← embedOp_trans hT_sub Finset.sdiff_subset]
   rw [hO_eq]
   obtain ⟨Φ₀, hΦ₀⟩ := superOpSupportedIn_ckgLHeisSite FA hS hMS hxS
-  -- Actually `superOpSupportedIn_ckgLHeisSite` has witness `ckgLHeisSite M_S hxS`, so prove directly:
+  -- The witness of `superOpSupportedIn_ckgLHeisSite` is `ckgLHeisSite M_S hxS`.
   have hact := hΦ₀ 1 (embedOp hT_sub O)
   have hΦ₀_1 : embedOp hS (Φ₀ 1) = 0 := by
     have h1 := hΦ₀ 1 1

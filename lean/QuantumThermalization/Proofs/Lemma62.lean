@@ -357,7 +357,6 @@ private lemma hsNorm_apply_le_superOpHSNorm [Nonempty n]
 /-- **Schatten 1–2–2 Cauchy–Schwarz inequality:** `trNorm (A * B) ≤ hsNorm A * hsNorm B`. -/
 lemma trNorm_mul_le_hsNorm_mul_hsNorm (A B : Matrix n n ℂ) :
     trNorm (A * B) ≤ hsNorm A * hsNorm B := by
-  -- Use polar isometry `V` for `S = A * B` with `opNorm V ≤ 1` and `trNorm S = Re Tr(V * A * B)`.
   let S : Matrix n n ℂ := A * B
   have hpsd : (Sᴴ * S).PosSemidef := Matrix.posSemidef_conjTranspose_mul_self S
   have hH : (Sᴴ * S).IsHermitian := hpsd.isHermitian
@@ -365,11 +364,8 @@ lemma trNorm_mul_le_hsNorm_mul_hsNorm (A B : Matrix n n ℂ) :
   let s : n → ℝ := fun i => Real.sqrt (hH.eigenvalues i)
   let w : n → EuclideanSpace ℂ n := fun i =>
     if s i = 0 then 0 else ((s i)⁻¹ : ℂ) • Matrix.toEuclideanLin S (b i)
-  -- Easier direct route: `trNorm (A * B) = ∑_i ‖S b_i‖ = ∑_i √(⟨A (B b_i), A (B b_i)⟩)`!
-  -- Actually `∑_i ‖A (B b_i)‖ ≤ ∑_i ...` no, wait:
-  -- For ANY orthonormal basis `b`, `∑_i ‖S b_i‖ = ∑_i ⟨w_i, A (B b_i)⟩ = ∑_i ⟨Aᴴ w_i, B b_i⟩`!
-  -- By Cauchy-Schwarz: `≤ √(∑_i ‖Aᴴ w_i‖²) * √(∑_i ‖B b_i‖²) ≤ hsNorm Aᴴ * hsNorm B = hsNorm A * hsNorm B`!!
-  -- WHOA! 10 LINES, ZERO PARTIAL ISOMETRY MATRIX `V` NEEDED!!
+  -- `trNorm (A * B) = ∑_i ‖S b_i‖ = ∑_i ⟨w_i, A (B b_i)⟩ = ∑_i ⟨Aᴴ w_i, B b_i⟩`.
+  -- By Cauchy-Schwarz this is at most `√(∑_i ‖Aᴴ w_i‖²) * √(∑_i ‖B b_i‖²) ≤ hsNorm A * hsNorm B`.
   have hw_inner : ∀ i j : n,
       inner ℂ (w i) (w j) = if i = j ∧ s i ≠ 0 then 1 else 0 := by
     intro i j

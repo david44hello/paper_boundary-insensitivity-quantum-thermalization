@@ -34,7 +34,7 @@ namespace QuantumThermalization
 
 open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
-/-- First and second derivative of trace functions. -/
+/-- First derivative of trace functions, and the second one at invertible points. -/
 theorem traceDerivativeFacts : TraceDerivativeFacts := rankDoublingInputs_proved
 
 /-- The Fourier integrals of the hyperbolic tangent and secant. -/

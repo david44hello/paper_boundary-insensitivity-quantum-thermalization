@@ -16,7 +16,7 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
 /-!
-# Pinsker's inequality and the continuity of the entropy
+# Pinsker's inequality and a bound for the entropy difference
 
 Both proofs work with the overlap matrix `O` of the eigenbases of two Hermitian matrices, whose
 entries give the doubly stochastic weights `|O_ij|²`.
@@ -26,7 +26,7 @@ entries give the doubly stochastic weights `|O_ij|²`.
    `|O_ij|² 3 (p_j - s_i)² / (2 (p_j + 2 s_i))`, and `|O_ij|² (p_j - s_i)²` is the squared modulus of
    an entry of `ρ - σ` between the two eigenbases. The Cauchy–Schwarz inequality with the weights
    `2 (p_j + 2 s_i) / 3`, whose total is `2`, gives `‖ρ - σ‖₁² ≤ 2 D(ρ ‖ σ)`.
-2. Continuity. Let `r` be the diagonal of `ρ₂` in the eigenbasis of `ρ₁`, and `p` the eigenvalues
+2. Entropy difference. Let `r` be the diagonal of `ρ₂` in the eigenbasis of `ρ₁`, and `p` the eigenvalues
    of `ρ₁`. Concavity gives `S(ρ₂) ≤ H(r)`, and `∑ |r_i - p_i| ≤ ‖ρ₂ - ρ₁‖₁`. An elementary bound on
    `-r log r + p log p` gives `S(ρ₂) - S(ρ₁) ≤ ‖ρ₂ - ρ₁‖₁ log D + 1` in dimension `D`.
 -/
@@ -465,7 +465,7 @@ private lemma relEnt_gibbsState_zero [Nonempty n] {ρ : Matrix n n ℂ} (hρ : I
 
 end Matrices
 
-/-- Fannes–Audenaert finite-dimensional entropy continuity. -/
+/-- A bound for the entropy difference of two states, with the additive constant `2 log 2`. -/
 theorem fannes_audenaert_proved {d q : ℕ} : ∀ (Λ : Finset (Site d)) (ρ₁ ρ₂ : Op d q Λ),
     IsState ρ₁ → IsState ρ₂ →
       let δ := trNorm (ρ₁ - ρ₂) / 2

@@ -955,9 +955,8 @@ lemma alphaConj_ball_cut_pure {d q r₀ : ℕ} {J : ℝ} :
   have hv_pos : 0 < v_lr := by dsimp only [v_lr]; positivity
   obtain ⟨S_lat, hS_lat_pos, hS_lat⟩ := proof_core_lattice_and_coloring.2.2.2.2.2 d
   -- Elementary bound: `∀ u ≥ 0, (1 + u)^(d + 2) * exp(-c_lr * u) ≤ C_poly`
-  -- Wait: for `a = c_lr > 0` and `k = d + 2`, `(1 + u)^k * exp(-c_lr * u) ≤ (k / c_lr)^k * exp(c_lr) * exp(0)`?
-  -- Even simpler: `exp(c_lr * u / k) ≥ c_lr * u / k`, so `(c_lr * u / k)^k ≤ exp(c_lr * u)`,
-  -- and `(1 + u)^k ≤ 2^k (1 + u^k) ≤ 2^k (1 + (k / c_lr)^k) * exp(c_lr * u)`!
+  -- With `k = d + 2`: `exp(c_lr * u / k) ≥ c_lr * u / k`, so `(c_lr * u / k)^k ≤ exp(c_lr * u)`,
+  -- and `(1 + u)^k ≤ 2^k (1 + u^k) ≤ 2^k (1 + (k / c_lr)^k) * exp(c_lr * u)`.
   let k : ℕ := d + 2
   let C_poly : ℝ := (2 : ℝ) ^ k * (1 + ((k : ℝ) / c_lr) ^ k)
   have hC_poly_pos : 0 < C_poly := by positivity

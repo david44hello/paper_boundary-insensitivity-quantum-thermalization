@@ -20,9 +20,9 @@ import QuantumThermalization.Proofs.ProvedFacts
 
 Locked theorem signatures on concrete `Op d q Λ = Matrix (Config d q Λ) (Config d q Λ) ℂ`
 covering:
-- 7 unconditional pure-Mathlib mathematical engines (lattice geometry & colorings,
-  Gaussian CKG algebra, logarithm replacement & full noncommuting matrix Powers–Størmer &
-  Rényi-2 Jensen/trace/effect bounds, rank doubling & local-log scale optimization,
+- 7 pure-Mathlib mathematical engines without assumed results (lattice geometry & colorings,
+  Gaussian CKG algebra, logarithm replacement, a finite-sum Jensen inequality & the matrix
+  Powers–Størmer inequality, rank doubling & local-log scale optimization,
   sparse ordered products & multiscale dyadic lift, excitation-comparison/binary-tree
   entropy-splitting/LLN limit engines, and sitewise CKG stationarity, KMS detailed
   balance & annihilator vanishing);
@@ -44,7 +44,8 @@ open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
 /-- Pure-Mathlib Engine 1: Lattice geometry on `ℤ^d`, `l1Dist` metric, `setDist` minimum,
 ball volume `|B_x(r)| ≤ (2r + 1)^d`, neighborhood volume `|S_r| ≤ |S|(2r + 1)^d`,
-residue coloring modulo `M` (`l1Dist ≥ M`, `≤ M^d` classes), and uniform decay sum
+residue coloring modulo `M ≥ 1` (`l1Dist ≥ M` for distinct sites of one class, `≤ M^d` classes),
+and uniform decay sum
 `∑_{x ∈ Λ} (1 + l1Dist x y)^{-(d + 2)} ≤ S_lat`. -/
 theorem core_lattice_and_coloring :
     (∀ (d : ℕ) (x y z : Site d),
@@ -67,7 +68,8 @@ theorem core_lattice_and_coloring :
 
 /-- Pure-Mathlib Engine 2 (§1.1, §2, §7.2): Gaussian CKG scalar/integral identities
 (overlap shift `I_{-k,-l} = e^{(k+l)/2} I_{k,l}`, hyperbolic detailed balance,
-mixed-term identity, filter shift (2.4), noncommuting `sinhc` tangent (7.3),
+mixed-term identity, filter shift (2.4), the scalar divided-difference form of the noncommuting
+`sinhc` tangent (7.3) for `u ≠ u'`,
 Sylvester identity `(1/2)(e^{-u/2} + e^{-u'/2}) sech((u - u')/4) = e^{-(u + u')/4}`,
 and modular identity `e^{±a} sech(a) = 1 ± tanh(a)`). -/
 theorem core_gaussian_ckg_algebra :
@@ -100,8 +102,10 @@ theorem core_gaussian_ckg_algebra :
   proof_core_gaussian_ckg_algebra
 
 /-- Pure-Mathlib Engine 3 (§5, §7.1, §7.3): scalar estimates for the logarithm replacement (5.1),
-also for finite sums with positive weights, a Jensen inequality for the Rényi-2 divergence, and the
-matrix Powers–Størmer inequality `‖√p - √t‖₂² ≤ ‖p - t‖₁` for noncommuting matrices. -/
+also for finite sums with weights `≥ 0` and bounded weighted sums of `p/t` and `t/p`, a finite-sum
+Jensen inequality with weights of total `1` that is used for the Rényi-2 divergence, and the matrix
+Powers–Størmer inequality `‖√p - √t‖₂² ≤ ‖p - t‖₁` for positive semidefinite `p` and `t`, commuting
+or not. -/
 theorem core_log_replacement_powers_stormer_and_renyi :
     (∀ (L s : ℝ), 0 ≤ L → |s| ≤ L → |s| ≤ (2 + L) * |1 - Real.exp (-s / 2)|) ∧
     (∀ (L s : ℝ), 2 ≤ L → L ≤ |s| →
@@ -193,10 +197,13 @@ theorem core_sparse_product_and_multiscale_lift :
   proof_core_sparse_product_and_multiscale_lift
 
 /-- Pure-Mathlib Engine 6 (§4, §6, §7.3): On any `CommutingExcitationSpace d Λ`:
-(1) `ballExc` identities (eq. (4.4)); (2) two-scale radius excitation comparison `N ≤ C A`
-(Prop 4.2); (3) local action–energy inequality (eq. (4.3) / CDL Condition 6.3);
-(4) binary-tree orthogonal entropy splitting (Prop 6.3 & Thm 7.2 base case);
-(5) typical-projection asymptotic limit `D_out ≤ a D_in` (§7.3). -/
+(1) `ballExc` identities (eq. (4.4)). Under the hypotheses written in the statement:
+(2) `N ≤ C A` for nonnegative site energies with a low-energy probe bound and a tail bound
+(Prop 4.2); (3) the local action–energy inequality (eq. (4.3) / CDL Condition 6.3) from `N ≤ C E`, a
+ball-excitation bound with exponent `p₀ > d + 1` for each operator and a second-moment bound for the
+weights at each center; (4) the binary-tree entropy bound from the rank-doubling, gradient and
+terminal-sector bounds (Prop 6.3 & Thm 7.2 base case); (5) `D_out ≤ a D_in` from the
+typical-projection inequality for every `ε > 0` and all large `m` (§7.3). -/
 theorem core_excitation_comparison_and_entropy_splitting :
     (∀ (d : ℕ) (Λ : Finset (Site d)) (E : CommutingExcitationSpace d Λ) (s : ℕ) (v : E.V),
       (∀ x ∈ Λ, E.Q x (E.ballExc x s v) = E.Q x v) ∧
@@ -326,7 +333,7 @@ theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ} :
 
 /-- **Lemma 2.1** (Local logarithm test): uniformly over all `I : Interaction d q r₀ J`,
 every admissible neighborhood `Bplus` (`IsAdmissibleBPlus I Λ B Bplus`, covering both the
-exact union of incident supports and `interactionClosure Λ B r₀`), every `L ≥ L₀ ≥ 1` with
+exact union of `B` and the incident supports, and `interactionClosure Λ B r₀`), every `L ≥ L₀ ≥ 1` with
 `1 ≤ |B| ≤ c₀ L`, and any unit Hilbert–Schmidt `Y : Op d q Λ` (including non-Hermitian `Y`)
 with `E_B(Y) ≤ exp(-L^6)`,
 the regularized state `ρ` satisfies (2.2) `‖(T - T_B(T)) ρ‖₁ ≤ e^{-cL}` and (2.3) there
@@ -538,7 +545,8 @@ theorem lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
 tensor copies and measure-integrated families), for a family with screening
 (`HasExpScreening Fam`):
 (1) `N ≤ C A` on all `m ≥ 1` independent copies (including entangled `Y : TensorOp m d q Λ`)
-    for the exact transported projections `transportedQ U Uinv`;
+    for the exact transported projections `transportedQ U Uinv` of every frame with
+    `IsFirstTransport D C_u c_u θ_u U Uinv`, where `C` depends on `(C_u, c_u, θ_u)`;
 (2) for one fixed `p₀ > d + 1`, let `T_l` be a family of maps that kill `Ω`, each with a copy
     and a center in `Λ`. For every copy and center let the set of its indices `l` be measurable,
     and let the squared quasi-local norm with exponent `p₀` be integrable on it with integral at
@@ -582,9 +590,12 @@ theorem prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
   proof_prop_4_2_excitation_comparison Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
     (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
-/-- **Proposition 4.2**, second part, for every exponent `p₀ > d + 1`: a measure-integrated family of
-maps that kill the Gibbs vector, with quasi-local norms of exponent `p₀` bounded in square mean at
-each centre, is bounded by the energy, uniformly in the region and the number of copies. -/
+/-- **Proposition 4.2**, second part, for a family with screening and every exponent
+`p₀ > d + 1`: let the maps `T_l`, each with a copy and a center in `Λ`, kill the Gibbs vector. For
+every copy and center let the set of its indices be measurable, and let the squared quasi-local norm
+with exponent `p₀` be integrable on it with integral at most `Msq`. Then
+`∫ ‖T_l Y‖₂² dμ ≤ C Msq E^{(m)}(Y)` for every `Y` for which the left side is integrable. The constant
+`C` does not depend on the region or the number of copies. -/
 theorem prop_4_2_every_large_exponent {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (p₀ : ℝ), ((d + 1 : ℕ) : ℝ) < p₀ →
@@ -613,7 +624,8 @@ theorem prop_4_2_every_large_exponent {d q r₀ : ℕ} {J : ℝ}
   proof_prop_4_2_all_large_exponents Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
     (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
-/-- **Lemma 5.1** (Local entropy gradient near a local vacuum): for every first-transport
+/-- **Lemma 5.1** (Local entropy gradient near a local vacuum): for a family with screening
+(`HasExpScreening Fam`), with `C` and `k` that depend on `(C_u, c_u, θ_u)`, for every first-transport
 frame `(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv` and Hermitian `X` with
 `transportedP U Uinv i X = X` and `‖X‖₂ = 1`,
 `‖transportedQ U Uinv i G(X)‖₂ ≤ C(1 + ℓ)^k (∑_{j ∈ B_i(r)} ‖transportedQ U Uinv j X‖₂²)^{1/2} + C n^{-10}`
@@ -654,7 +666,9 @@ theorem lem_6_1_rank_doubling :
         homEnt σ X + dF + homEnt σ Z₁ + (2 + Real.log 2) * (hsNorm Z₁) ^ 2 :=
   proof_lem_6_1_rank_doubling traceDerivativeFacts
 
-/-- **Lemma 6.2** (Entropy in a terminal sector): for every first-transport frame `(U, Uinv)`
+/-- **Lemma 6.2** (Entropy in a terminal sector): for a family with screening
+(`HasExpScreening Fam`), with `C` and `k` that depend on `(C_u, c_u, θ_u)`, for every frame
+`(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv`
 and unit Hermitian `V` with `transportedQ U Uinv i V = V` on `i ∈ S` and
 `transportedP U Uinv i V = V` on `i ∈ Λ \ S` (allowing arbitrary entanglement on `S`,
 including `S = ∅`), `F_σ(V) ≤ C |S| (1 + log(2n))^k`. -/
@@ -679,7 +693,8 @@ theorem lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
 partial insertion, every Hermitian `Y` satisfies BOTH:
 (1) the intermediate excitation-number bound
     `F_σ(Y) ≤ C (1 + log(2n))^k ∑_{x ∈ Λ} ‖transportedQ U Uinv x Y‖₂²` and
-    `∑_{x ∈ Λ} ‖transportedQ U Uinv x Y‖₂² ≤ C E(Y)` for every first-transport frame `(U, Uinv)`;
+    `∑_{x ∈ Λ} ‖transportedQ U Uinv x Y‖₂² ≤ C E(Y)` for every frame `(U, Uinv)` with
+    `IsFirstTransport D C_u c_u θ_u U Uinv`, where `C` and `k` depend on `(C_u, c_u, θ_u)`;
 (2) the direct preliminary polylogarithmic `L²` LSI
     `F_σ(Y) ≤ C' (1 + log(2n))^k' E(Y)`. -/
 theorem prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
