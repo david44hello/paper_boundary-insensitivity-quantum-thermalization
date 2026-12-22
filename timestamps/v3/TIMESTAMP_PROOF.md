@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-22 07:30:42 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `b7887ecaa3c8cfd2e1abda1012929f18f70aa7f2f270c4f17bc7672863ecfa6d`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-22 07:30:36 UTC** (signed by DigiCert, serial `0xD3976CF8E1C1A9E9438D18D46CB153C9`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-22 07:30 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981148 at 2026-12-22 08:45:20 UTC** (block hash `0000000000000000000149272081ebdf1cfa87d74fc87c239035beae04617b00`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -91,8 +91,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `b7887ecaa3c8cfd2e1abda1012929f18f70aa7f2f270c4f17bc7672863ecfa6d`) at **`2026-12-22 07:30:36 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `boundary_insensitivity_quantum_thermalization_v3.pdf.tsr` certifies `boundary_insensitivity_quantum_thermalization_v3.pdf` (SHA-256 `25367c7f7a5e66d3ff34583edcad04312a946c353ffafb49b3e13f9dec3882bd`) at **`2026-12-22 07:30:36 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b7887ecaa3c8cfd2e1abda1012929f18f70aa7f2f270c4f17bc7672863ecfa6d`) — **Pending Bitcoin confirmation — submitted 2026-12-22 07:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `boundary_insensitivity_quantum_thermalization_v3.pdf.ots` certifies `boundary_insensitivity_quantum_thermalization_v3.pdf` (SHA-256 `25367c7f7a5e66d3ff34583edcad04312a946c353ffafb49b3e13f9dec3882bd`) — **Pending Bitcoin confirmation — submitted 2026-12-22 07:30 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `b7887ecaa3c8cfd2e1abda1012929f18f70aa7f2f270c4f17bc7672863ecfa6d`) — **Confirmed in Bitcoin block #981148 at `2026-12-22 08:45:20 UTC`** (block `0000000000000000000149272081ebdf1cfa87d74fc87c239035beae04617b00`).
+- **OpenTimestamps (`.ots`):** `boundary_insensitivity_quantum_thermalization_v3.pdf.ots` certifies `boundary_insensitivity_quantum_thermalization_v3.pdf` (SHA-256 `25367c7f7a5e66d3ff34583edcad04312a946c353ffafb49b3e13f9dec3882bd`) — **Confirmed in Bitcoin block #981148 at `2026-12-22 08:45:20 UTC`** (block `0000000000000000000149272081ebdf1cfa87d74fc87c239035beae04617b00`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25516167
