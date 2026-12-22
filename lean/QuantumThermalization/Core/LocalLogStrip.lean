@@ -4,7 +4,7 @@ module
 public import Mathlib.Analysis.MeanInequalities
 public import QuantumThermalization.Core.LocalLogFilter
 public import QuantumThermalization.Core.RankDoublingCore
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.Calculus.MeanValue
@@ -2139,7 +2139,7 @@ lemma trNorm_reindex_ulift.{u} {n : Type} [Fintype n] [DecidableEq n] (M : Matri
       ((mul_le_mul_of_nonneg_right hV'_norm (trNorm_nonneg _)).trans (one_mul _).le)
 
 /-- `ULift` bridge for `QI.complex_strip_csc2_integral` on `Type 0` matrices. -/
-lemma strip_csc2_type0 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma strip_csc2_type0 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n]
     (G G' : ℂ → Matrix n n ℂ) (M x : ℝ)
     (hM : 0 < M) (hx0 : 0 < x) (hx1 : x < 1 / 2)
@@ -2248,7 +2248,7 @@ lemma cfc_reindex_ulift.{u} {n : Type} [Fintype n] [DecidableEq n]
   exact Polynomial.aeval_algHom_apply liftAlg M (P.map (algebraMap ℝ ℂ))
 
 /-- `ULift` bridge for `QI.klein_trace_exp_mono` on `Type 0` matrices. -/
-lemma klein_type0 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma klein_type0 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n] (A B : Matrix n n ℂ)
     (hA : A.IsHermitian) (hB : B.IsHermitian) (hAB : A ≤ B) :
     Complex.re (matExp A).trace ≤ Complex.re (matExp B).trace := by
@@ -2281,7 +2281,7 @@ lemma klein_type0 {d q : ℕ} (QI : QuantumInfoInputs d q)
   rwa [htr_exp A hA, htr_exp B hB] at h
 
 /-- `ULift` bridge for `QI.quantum_pinsker` on `Type 0` matrices. -/
-lemma pinsker_type0 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma pinsker_type0 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n] (ρ σ : Matrix n n ℂ)
     (hρ : IsState ρ) (hσ_pos : σ.PosDef) (hσ_tr : σ.trace = 1) :
     (trNorm (ρ - σ)) ^ 2 ≤ 2 * relEnt ρ σ := by

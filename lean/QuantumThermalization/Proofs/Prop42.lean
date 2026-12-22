@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -1748,8 +1748,8 @@ private lemma ckg_tail_bound_on_space {d q r₀ : ℕ} {J : ℝ}
 requiring only `hLem41`, `LR`, `FA`, `CDL`. -/
 theorem prop_4_2_single_copy_from_lem_4_1 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hLem41 : ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧
@@ -2403,8 +2403,8 @@ private lemma tensorDirichlet_eq_sum_slices {m d q : ℕ} {Λ : Finset (Site d)}
 (including arbitrary entangled complex `Y : TensorOp m d q Λ`), requiring ONLY `hLem41`. -/
 theorem prop_4_2_part1_from_lem_4_1 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hLem41 : ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧
@@ -2933,8 +2933,8 @@ for EVERY fixed real `p > d + 1`, there exists `C > 0` (independent of `m ≥ 1`
 the measure-integrated CDL Condition 6.3 bound eq. (4.3) holds at exponent `p`. -/
 theorem prop_4_2_all_large_exponents {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hThm33 : ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -3191,9 +3191,9 @@ Theorem 3.3 (`hThm33`), Lemma 4.1 (`hLem41`), and Lemma 1.2 (`LR, FA, CDL`), mat
 exact locked signature of `prop_4_2_excitation_comparison` in `Paper/Statements.lean`. -/
 theorem prop_4_2_excitation_comparison_from_lem_4_1 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (_QI : QuantumInfoInputs d q) (_SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (_hScreen : HasExpScreening Fam)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (_QI : MatrixInequalityFacts d q) (_SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (_hScreen : HasExpScreening Fam)
     (hThm33 : ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -3283,9 +3283,9 @@ theorem prop_4_2_excitation_comparison_from_lem_4_1 {d q r₀ : ℕ} {J : ℝ}
 /-- Convenience wrapper deriving `hThm33` from `hLem32` via `thm_3_3_first_transport_unitary_from_lem_3_2`. -/
 theorem prop_4_2_excitation_comparison_from_lem_3_2_and_lem_4_1 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam)
     (hLem32 : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →

@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Core.SitewiseCKGMatrix
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
@@ -44,9 +44,9 @@ import Mathlib.Tactic.Ring
 # Proof of Theorem 7.2 (Uniform tensor-power L² LSI and MLSI)
 
 Proves `thm_7_2_uniform_tensor_l2_lsi_and_mlsi_from_inputs` yielding
-`HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam` from the locked statements of
-Proposition 4.2 (`hProp42`) and Lemma 7.1 (`hLem71`), together with the cited
-CKG/CDL inputs, Lieb–Robinson bounds, classical Fourier transforms, and rank doubling.
+`HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam` from the statements of
+Proposition 4.2 (`hProp42`) and Lemma 7.1 (`hLem71`), together with the packages of
+facts, which `Proofs/ProvedFacts.lean` proves.
 
 Structure:
 1. Tensor algebra (`prodMat`, `embedCopy`, `embedCopySuperOp`, `tensorHam`, `tensorLStar`)
@@ -727,7 +727,7 @@ lemma ckgR_op_tensorHam_embedCopy {m d q : ℕ} {Λ : Finset (Site d)} (c : Fin 
   rw [ckgJumpHeisMap_tensorHam_embedCopy c hD u 1, ← prodMat_one, embedCopySuperOp_apply_prodMat,
     embedCopy_eq_prodMat]
 
-lemma ckgHc_op_tensorHam_embedCopy (FA : ClassicalFourierInputs)
+lemma ckgHc_op_tensorHam_embedCopy (FA : HyperbolicFourierFacts)
     {m d q : ℕ} {Λ : Finset (Site d)} (c : Fin m)
     {D : Op d q Λ} (hD : D.IsHermitian) (u : Op d q Λ) :
     ckgHc_op (tensorHam (m := m) D) (embedCopy c u) = embedCopy c (ckgHc_op D u) := by
@@ -746,7 +746,7 @@ lemma ckgHc_op_tensorHam_embedCopy (FA : ClassicalFourierInputs)
   change _ = embedCopy c _
   rw [embedCopy_smul, embedCopy_sub, alphaConj_embedCopy, alphaConj_embedCopy]
 
-lemma ckgLHeisCoupling_tensorHam_embedCopy (FA : ClassicalFourierInputs)
+lemma ckgLHeisCoupling_tensorHam_embedCopy (FA : HyperbolicFourierFacts)
     {m d q : ℕ} {Λ : Finset (Site d)} (c : Fin m)
     {D : Op d q Λ} (hD : D.IsHermitian) (u : Op d q Λ) (O : TensorOp m d q Λ) :
     ckgLHeisCoupling (tensorHam (m := m) D) (embedCopy c u) O =
@@ -846,7 +846,7 @@ lemma trace_embedCopySuperOp_dual {m d q : ℕ} {Λ : Finset (Site d)} (c : Fin 
   dsimp only [e, Equiv.coe_fn_mk]
   rw [hL, hR]; exact hd
 
-lemma ckgLStarCoupling_tensorHam_embedCopy (FA : ClassicalFourierInputs)
+lemma ckgLStarCoupling_tensorHam_embedCopy (FA : HyperbolicFourierFacts)
     {m d q : ℕ} {Λ : Finset (Site d)} (c : Fin m)
     {D : Op d q Λ} (hD : D.IsHermitian) (u : Op d q Λ) (ρ : TensorOp m d q Λ) :
     ckgLStarCoupling (tensorHam (m := m) D) (embedCopy c u) ρ =
@@ -866,7 +866,7 @@ lemma ckgLStarCoupling_tensorHam_embedCopy (FA : ClassicalFourierInputs)
   have hnsq : (hsNorm Δ) ^ 2 = 0 := by rw [hsNorm_sq, h0', Complex.zero_re]
   exact sub_eq_zero.mp (hsNorm_eq_zero_iff_mat.mp (sq_eq_zero_iff.mp hnsq))
 
-lemma tensorLStar_eq_sum_embedCopySuperOp (FA : ClassicalFourierInputs)
+lemma tensorLStar_eq_sum_embedCopySuperOp (FA : HyperbolicFourierFacts)
     {m d q : ℕ} {Λ : Finset (Site d)} {D : Op d q Λ} (hD : D.IsHermitian) :
     tensorLStar (m := m) D = ∑ c : Fin m, embedCopySuperOp c (ckgLStar D) := by
   ext ρ
@@ -888,7 +888,7 @@ lemma tensorLStar_eq_sum_embedCopySuperOp (FA : ClassicalFourierInputs)
 
 /-- Tensor-power Schrödinger evolution acts as the tensor product of single-copy evolutions
 on product matrices `prodMat A`. -/
-theorem tensorEvolveState_prodMat (FA : ClassicalFourierInputs)
+theorem tensorEvolveState_prodMat (FA : HyperbolicFourierFacts)
     {m d q : ℕ} {Λ : Finset (Site d)} {D : Op d q Λ} (hD : D.IsHermitian)
     (t : ℝ) (A : Fin m → Op d q Λ) :
     tensorEvolveState (m := m) D t (prodMat A) =
@@ -1040,7 +1040,7 @@ theorem tensorEvolveState_prodMat (FA : ClassicalFourierInputs)
 (with rate `c = 2 / C₂`) via `CDL.cdl_lem_2_1_tensor` and `CDL.cdl_thm_3_3_tensor_renyi2_to_relent`. -/
 theorem hasUniformMLSI_of_hasUniformTensorL2LSI {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (FA : ClassicalFourierInputs) (CDL : CitedCKGAndCDL d q r₀ J)
+    (FA : HyperbolicFourierFacts) (CDL : SamplerFacts d q r₀ J)
     (hLSI : HasUniformTensorL2LSI Fam) :
     HasUniformMLSI Fam := by
   obtain ⟨C₂, hC₂, hlsi⟩ := hLSI
@@ -1191,7 +1191,7 @@ private lemma homEnt_smul_real_t72 {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Transfer Lemma 6.1 (rank doubling) from `Fin N` to any finite matrix space `Matrix n n ℂ`. -/
 private lemma rank_doubling_gen {n : Type*} [Fintype n] [DecidableEq n]
-    (RD : RankDoublingInputs) (σ X Z₁ : Matrix n n ℂ)
+    (RD : TraceDerivativeFacts) (σ X Z₁ : Matrix n n ℂ)
     (hσ : σ.PosDef) (hσ_tr : σ.trace = 1) (hX : X.IsHermitian) (hZ : Z₁.IsHermitian) :
     let dF := if hsNorm X = 0 then 0 else
       let Xhat := ((hsNorm X)⁻¹ : ℂ) • X
@@ -1963,7 +1963,7 @@ set_option maxHeartbeats 600000 in
 for any `m ≥ 1`, `d ≥ 1`, `Λ : Finset (Site d)`, and Hermitian unit-HS `Y₀ : TensorOp m d q Λ`,
 `relEnt (Y₀ * Y₀) (gibbsState 0) ≤ (q * log 2 + 2 * (2 + log 2)) * ∑ c, ∑ x ∈ Λ, ‖embedCopySuperOp c (bellQ x) Y₀‖₂²`. -/
 theorem base_case_zero_tensor_l2_lsi {m d q : ℕ} (hd : 1 ≤ d) (Λ : Finset (Site d))
-    (RD : RankDoublingInputs) (Y₀ : TensorOp m d q Λ)
+    (RD : TraceDerivativeFacts) (Y₀ : TensorOp m d q Λ)
     (hY₀ : Y₀.IsHermitian) (hY₀_norm : hsNorm Y₀ = 1) :
     relEnt (Y₀ * Y₀) (gibbsState (0 : TensorOp m d q Λ)) ≤
       ((q : ℝ) * Real.log 2 + 2 * (2 + Real.log 2)) *
@@ -6017,7 +6017,7 @@ lemma integrableOn_mul_inv_sinh_two_pi :
       _ = 4 * Real.exp (-Real.pi * t) := by rw [mul_comm (Real.exp _), mul_assoc, ← Real.exp_add]; congr 2; ring
 
 /-- Exact real-time integral representation of `sech(ad_D / 4)(A)` from `FA.sech_fourier_integral`. -/
-theorem adFunc_sech_eq_integral (FA : ClassicalFourierInputs)
+theorem adFunc_sech_eq_integral (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     adFunc D sechFn A =
       (2 : ℂ) • ∫ v : ℝ, (((Real.cosh (2 * Real.pi * v))⁻¹ : ℝ) : ℂ) •
@@ -6098,7 +6098,7 @@ theorem adFunc_sech_eq_integral (FA : ClassicalFourierInputs)
   rw [FA.sech_fourier_integral a]
   simp only [Complex.ofReal_mul, Complex.ofReal_ofNat]; ring
 
-lemma opNorm_adFunc_sech_le (FA : ClassicalFourierInputs)
+lemma opNorm_adFunc_sech_le (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     opNorm (adFunc D sechFn A) ≤ opNorm A := by
   rw [adFunc_sech_eq_integral FA hD A, opNorm_smul]
@@ -6133,7 +6133,7 @@ lemma opNorm_adFunc_sech_le (FA : ClassicalFourierInputs)
     _ = opNorm A := by rw [hval, one_mul]
 
 /-- Exact value `16 * ∫_{t > 0} t / sinh(2πt) dt = 1` obtained by taking `a → 0` in `FA.tanh_fourier_integral`. -/
-lemma sixteen_integral_t_div_sinh_eq_one (FA : ClassicalFourierInputs) :
+lemma sixteen_integral_t_div_sinh_eq_one (FA : HyperbolicFourierFacts) :
     16 * ∫ t in Set.Ioi (0 : ℝ), t * (Real.sinh (2 * Real.pi * t))⁻¹ = 1 := by
   let F : ℝ → ℝ → ℝ := fun a t => (Real.sin (a * t) / a) * (Real.sinh (2 * Real.pi * t))⁻¹
   have hlim : Filter.Tendsto (fun a : ℝ => ∫ t in Set.Ioi (0 : ℝ), F a t)
@@ -6210,7 +6210,7 @@ lemma sixteen_integral_t_div_sinh_eq_one (FA : ClassicalFourierInputs) :
   exact tendsto_nhds_unique h16 h16'
 
 /-- Exact real-time integral representation of `gEffFn(ad_D)(A)` from `FA.tanh_fourier_integral`. -/
-theorem adFunc_gEff_eq_integral (FA : ClassicalFourierInputs)
+theorem adFunc_gEff_eq_integral (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     adFunc D gEffFn A =
       (8 : ℂ) • ∫ t in Set.Ioi (0 : ℝ),
@@ -6348,7 +6348,7 @@ theorem adFunc_gEff_eq_integral (FA : ClassicalFourierInputs)
         ((Real.tanh (a / 4) / (a / 4) : ℝ) : ℂ) := by exact_mod_cast hval
     rw [← mul_assoc, hvalC]
 
-lemma opNorm_adFunc_gEff_le (FA : ClassicalFourierInputs)
+lemma opNorm_adFunc_gEff_le (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     opNorm (adFunc D gEffFn A) ≤ opNorm A := by
   rw [adFunc_gEff_eq_integral FA hD A, opNorm_smul]
@@ -6424,7 +6424,7 @@ lemma opNorm_adFunc_gEff_le (FA : ClassicalFourierInputs)
     _ = opNorm A := by rw [sixteen_integral_t_div_sinh_eq_one FA, one_mul]
 
 /-- Exact real-time integral representation of `wFn(ad_D)(A)` from `FA.sech_fourier_integral`. -/
-theorem adFunc_wFn_eq_integral (FA : ClassicalFourierInputs)
+theorem adFunc_wFn_eq_integral (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     adFunc D wFn A =
       (2 * Complex.I) • ∫ v in Set.Ioi (0 : ℝ),

@@ -5,7 +5,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import QuantumThermalization.Core.LocalLogMatrix
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.LatticeCore
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
@@ -18,7 +18,7 @@ import Mathlib.Tactic.Ring
 # Proof of Lemma 6.2 (Entropy in a terminal sector)
 
 Proves `proof_lem_6_2_terminal_sector_entropy` against the locked Gate 1 signature
-using only `QuantumInfoInputs` (`araki_lieb_subsystem`, `fannes_audenaert`,
+using only `MatrixInequalityFacts` (`araki_lieb_subsystem`, `fannes_audenaert`,
 `polar_factor_near_unitary`), `Core/LocalLogMatrix`, and `Proofs/LatticeCore`:
 1. Vectorization bridge `vecMat` between superoperators `SuperOp` and matrices on `n × n`,
    establishing `opNorm (vecMat Φ) = superOpHSNorm Φ` and `IsDoubledUnitary Φ ↔ IsUnitaryMat (vecMat Φ)`.
@@ -1941,7 +1941,7 @@ private lemma opNorm_reindex_ulift.{u} {n : Type} [Fintype n] [DecidableEq n] (A
     exact ContinuousLinearMap.le_opNorm
       (Matrix.toEuclideanLin (Matrix.reindex Equiv.ulift.symm Equiv.ulift.symm A)).toContinuousLinearMap v
 
-private lemma polar_factor_type0 {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma polar_factor_type0 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n] (A : Matrix n n ℂ) (ε : ℝ)
     (h1 : 0 ≤ ε) (h2 : ε < 1 / 2) (h3 : opNorm (Aᴴ * A - 1) ≤ ε) :
     ∃ U : Matrix n n ℂ, IsUnitaryMat U ∧ opNorm (A - U) ≤ ε := by
@@ -1998,7 +1998,7 @@ private lemma polar_factor_superOp_poly {n : Type} [Fintype n] [DecidableEq n] [
 (`3 * ε₀ < 1 / 2`), polar-factoring `Φ₀` yields a doubled unitary `W₀` on `S_r` with
 `superOpHSNorm (V_conj - liftSuperOp hSr W₀) ≤ 4 * ε₀`. -/
 private lemma polar_factor_liftSuperOp {d q : ℕ} {Λ S_r : Finset (Site d)} (hSr : S_r ⊆ Λ)
-    (QI : QuantumInfoInputs d q)
+    (QI : MatrixInequalityFacts d q)
     (V_conj Ψ₁ : SuperOp d q Λ) (Φ₀ : SuperOp d q S_r) {ε₀ : ℝ}
     (hV_conj_unit : IsDoubledUnitary V_conj) (hΨ₁_eq : Ψ₁ = liftSuperOp hSr Φ₀)
     (hΨ₁_err : superOpHSNorm (V_conj - Ψ₁) ≤ ε₀)
@@ -2214,7 +2214,7 @@ private lemma hsNorm_bellState {d q : ℕ} (S : Finset (Site d)) :
 /-- Proof of **Lemma 6.2** (Entropy in a terminal sector) against the locked Gate 1 signature. -/
 theorem lem_6_2_terminal_sector_entropy_proved {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (_hScreen : HasExpScreening Fam) :
+    (QI : MatrixInequalityFacts d q) (_hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →

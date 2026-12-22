@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.Theorem72
 public import QuantumThermalization.Proofs.Theorem72Assembly
 public import QuantumThermalization.Proofs.PauliTwirl
@@ -622,8 +622,8 @@ set_option maxHeartbeats 600000 in
 /-- Uniform stretched-exponential ball-cut bound for `[M_f, -A[D]]` on `A` using
 `f_r = seqTwirl (A \ ball A z (r/3)).toList f` and `A_r = ∑_{x ∈ ball A z (2r/3)} A_x[D_{B_x(r - 2r/3)}]`. -/
 theorem comm_symMulOp_ckgParent_loc_error {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (C_f c_f θ_f : ℝ) (hCf : 0 < C_f) (hcf : 0 < c_f) (hθf0 : 0 < θ_f) (hθf1 : θ_f ≤ 1) :
     ∃ C_c c_c : ℝ, 0 < C_c ∧ 0 < c_c ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d), z ∈ A →
@@ -1259,7 +1259,7 @@ theorem comm_symMulOp_ckgParent_loc_error {d q r₀ : ℕ} {J : ℝ}
 
 /-! #### 4. Main Section 6 Theorem: `second_transport_local_generator_exists` -/
 
-lemma adFunc_sech_embedOp (FA : ClassicalFourierInputs)
+lemma adFunc_sech_embedOp (FA : HyperbolicFourierFacts)
     {d q : ℕ} {A Λ : Finset (Site d)} (hA : A ⊆ Λ)
     {D_A : Op d q A} (hDA : D_A.IsHermitian) (P_A : Op d q A) :
     adFunc (embedOp hA D_A) sechFn (embedOp hA P_A) = embedOp hA (adFunc D_A sechFn P_A) := by
@@ -1294,8 +1294,8 @@ for `I_A := restrictInteraction I A`, supplying all hypotheses of `unitary_ode_p
 and CDL Appendix C (`cdl_lem_c6`, `cdl_lem_c2_c5`, `quasilocalNorm_leftMulOp_of_ball_approx`). -/
 theorem second_transport_local_generator_exists {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hLem71 :
       (∃ C c : ℝ, 0 < C ∧ 0 < c ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -1320,6 +1320,7 @@ theorem second_transport_local_generator_exists {d q r₀ : ℕ} {J : ℝ}
                     C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
                 MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
                 let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+                opNorm P ≤ C_p ∧
                 ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                   opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                     C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p))) :
@@ -1605,7 +1606,7 @@ theorem second_transport_local_generator_exists {d q r₀ : ℕ} {J : ℝ}
     have h7 := h71b I A hFamA z hz s hs z hz (X_eff s) (hXeff_tr0 s) (hXeff_Cx s hs)
       (fun r => by simpa [Real.rpow_one] using hXeff_tails s hs r)
     refine ⟨h7.1, fun R => ?_⟩
-    obtain ⟨PR, hPR⟩ := h7.2 R
+    obtain ⟨PR, hPR⟩ := h7.2.2 R
     exact ⟨PR, le_trans hPR (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)⟩
   have hPA_norm : ∀ s ∈ Set.Icc (0 : ℝ) 1, opNorm (P_A s) ≤ C_p := fun s hs =>
     le_trans (hPnorm_bd I A hFamA z hz s hs (X_eff s) (hXeff_tr0 s) (hXeff_Cx s hs)

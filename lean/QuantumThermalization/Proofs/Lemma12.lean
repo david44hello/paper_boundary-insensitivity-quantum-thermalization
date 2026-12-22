@@ -2,7 +2,7 @@
 module
 
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -24,8 +24,8 @@ import Mathlib.Tactic.Ring
 /-!
 # Proof of Lemma 1.2 (Local estimates for the Gaussian CKG sampler)
 
-Proves `lem_1_2_local_estimates_proved` from `LiebRobinsonInputs`, `ClassicalFourierInputs`,
-and `CitedCKGAndCDL`:
+Proves `lem_1_2_local_estimates_proved` from `PropagationFacts`, `HyperbolicFourierFacts`,
+and `SamplerFacts`:
 1. Annihilator `ckgBLin` integrability, uniform `L²(dμ)` norm bound, and exponential
    locality uniform in unbounded exterior Hermitian perturbations `K`;
 2. Sitewise Heisenberg generator `ckgLHeisSite` uniform CB-norm bound and exponential
@@ -260,7 +260,7 @@ private lemma ball_zero_eq_singleton {d : ℕ} {Λ : Finset (Site d)} {x : Site 
 
 /-- Single-site Pauli exterior-cut bound from `hamiltonian_lr_cut_proved LR 0`. -/
 private lemma singleSite_pauli_cut {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) :
     ∃ C_cut v_cut c_cut : ℝ, 0 < C_cut ∧ 0 < v_cut ∧ 0 < c_cut ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E) (u : Fin (4 ^ q)) (t : ℝ),
@@ -290,7 +290,7 @@ private lemma singleSite_pauli_cut {d q r₀ : ℕ} {J : ℝ}
 
 /-- Uniform and exponentially decaying estimates on `L(M, v, z) = α_{iv}(J_{x,u}(z))`. -/
 private lemma filter_L_estimates {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) :
     ∃ C_L v_L c_L C_lip1 C_lip2 : ℝ,
       0 < C_L ∧ 0 < v_L ∧ 0 < c_L ∧ 0 < C_lip1 ∧ 0 < C_lip2 ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
@@ -709,7 +709,7 @@ private lemma continuous_superOpHSNorm_lr {n : Type*} [Fintype n] [DecidableEq n
 /-- Part 1 of Lemma 1.2: `ckgBLin` integrability, uniform `L²(dμ)` norm bound, and
 exponential locality uniform in unbounded exterior Hermitian perturbations `K`. -/
 private lemma lemma12_part1 {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) :
     ∃ C₁ c₁ : ℝ, 0 < C₁ ∧ 0 < c₁ ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),
@@ -1216,7 +1216,7 @@ private lemma ckg_alphaR_eq {d q : ℕ} {Λ : Finset (Site d)}
   rw [hmul, hconj]
 
 private lemma ckg_Hc_unif_bound {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) (M Ux : Op d q Λ) (hM : M.IsHermitian) (hUx : opNorm Ux ≤ 1)
+    (FA : HyperbolicFourierFacts) (M Ux : Op d q Λ) (hM : M.IsHermitian) (hUx : opNorm Ux ≤ 1)
     (C_lip1 : ℝ) (hlip1 : 0 < C_lip1)
     (hMn : ∀ t z : ℝ,
       opNorm (alphaConj M (Complex.I * (t : ℂ))
@@ -1396,7 +1396,7 @@ private lemma ckg_Hc_unif_bound {d q : ℕ} {Λ : Finset (Site d)}
 
 set_option maxHeartbeats 600000 in
 private lemma ckg_Hc_diff_bound {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) (D DB Ux : Op d q Λ)
+    (FA : HyperbolicFourierFacts) (D DB Ux : Op d q Λ)
     (hD_herm : D.IsHermitian) (hDB_herm : DB.IsHermitian) (hUx : opNorm Ux ≤ 1)
     (C_L v_L c_L C_lip1 C_lip2 : ℝ)
     (hC_L : 0 < C_L) (hv_L : 0 < v_L) (hc_L : 0 < c_L) (hlip1 : 0 < C_lip1) (hlip2 : 0 < C_lip2)
@@ -2043,7 +2043,7 @@ private lemma ckg_anti_cb {d q : ℕ} {Λ : Finset (Site d)}
 set_option maxHeartbeats 600000 in
 /-- Part 2 of Lemma 1.2: `ckgLHeisSite` uniform CB-norm bound and exponential locality. -/
 private lemma lemma12_part2 {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) :
     ∃ C₂ c₂ : ℝ, 0 < C₂ ∧ 0 < c₂ ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),
@@ -2550,8 +2550,8 @@ private lemma lemma12_part2 {d q r₀ : ℕ} {J : ℝ}
 
 /-- **Proof of Lemma 1.2 (Local estimates for the Gaussian CKG sampler)**. -/
 theorem lem_1_2_local_estimates_proved {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       (∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),

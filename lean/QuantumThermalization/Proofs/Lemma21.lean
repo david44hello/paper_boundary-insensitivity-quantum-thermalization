@@ -1246,7 +1246,7 @@ private lemma alphaConj_matLog_imag_taylor_trNorm {n : Type*} [Fintype n] [Decid
 
 /-- Main per-Pauli-word commutator bound combining the `csc²` strip integral, FTC shift `x → 0`,
 replacement `X → U`, and 2nd-order imaginary-axis Taylor expansion of `F_U(i t)`. -/
-private lemma strip_commutator_trNorm_le {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma strip_commutator_trNorm_le {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n]
     {D ρ X U : Matrix n n ℂ} (hD : D.IsHermitian) (hρ_pos : ρ.PosDef) (hρ_tr : ρ.trace = 1)
     {h x M δ Vcut : ℝ} (hh : 0 < h) (hh1 : h ≤ 1) (hx0 : 0 < x) (hx1 : x < 1 / 2)
@@ -1683,10 +1683,10 @@ end StripEstimateAndTaylor
 
 section Assembly
 
-/-- **Lemma 2.1** (Local logarithm test, QI-only core): requires only `QuantumInfoInputs d q`,
+/-- **Lemma 2.1** (Local logarithm test, QI-only core): requires only `MatrixInequalityFacts d q`,
 so downstream proofs (such as Lemma 5.1) can invoke it without `LR`/`FA`/`CDL`. -/
 theorem local_logarithm_test_core {d q r₀ : ℕ} {J : ℝ}
-    (QI : QuantumInfoInputs d q) :
+    (QI : MatrixInequalityFacts d q) :
     ∃ c c₀ L₀ : ℝ, 0 < c ∧ 0 < c₀ ∧ 1 ≤ L₀ ∧
       ∀ (I : Interaction d q r₀ J) (Λ B Bplus : Finset (Site d)) (hB : B ⊆ Λ)
         (_hBp : IsAdmissibleBPlus I Λ B Bplus) (L : ℝ) (Y : Op d q Λ),
@@ -2019,8 +2019,8 @@ theorem local_logarithm_test_core {d q r₀ : ℕ} {J : ℝ}
 /-- **Lemma 2.1** (Local logarithm test): proved directly against the exact locked Gate 1
 signature from `Core/LocalLogStrip`, `Core/LocalLogMatrix`, and `Core/RankDoublingCore`. -/
 theorem proof_lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ}
-    (_LR : LiebRobinsonInputs d q r₀ J) (_FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (_CDL : CitedCKGAndCDL d q r₀ J) :
+    (_LR : PropagationFacts d q r₀ J) (_FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (_CDL : SamplerFacts d q r₀ J) :
     ∃ c c₀ L₀ : ℝ, 0 < c ∧ 0 < c₀ ∧ 1 ≤ L₀ ∧
       ∀ (I : Interaction d q r₀ J) (Λ B Bplus : Finset (Site d)) (hB : B ⊆ Λ)
         (_hBp : IsAdmissibleBPlus I Λ B Bplus) (L : ℝ) (Y : Op d q Λ),

@@ -7,31 +7,10 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import QuantumThermalization.Defs.GaussianCKG
 
 /-!
-# Explicitly cited external results and textbook matrix-analysis inputs
+# Six packages of facts for the main proofs
 
-Organized into 6 minimal per-theorem bundles so each paper result takes ONLY the external
-hypotheses it genuinely uses, with zero paper-specific deductions smuggled in:
-1. `RankDoublingInputs`: Daleckii–Krein first and second Fréchet trace-derivative formulas
-   for `f(u) = u² log u²` on finite-dimensional Hermitian matrices (the sole external
-   input for Lemma 6.1; Hermitian Eckart–Young is proved in pure Mathlib).
-2. `ClassicalFourierInputs`: the two classical 1D scalar Fourier transforms of `tanh(a/4)`
-   and `sech(a/4)` (zero matrices or paper deductions).
-3. `QuantumInfoInputs`: finite-dimensional quantum information inequalities (quantum
-   Pinsker, Klein monotonicity, Löwner–Heinz `log`, Fannes–Audenaert continuity,
-   Araki–Lieb subsystem entropy bound, polar-factor proximity, Bhatia–Kittaneh `|·|`
-   Hilbert–Schmidt Lipschitz) and the raw Cauchy residue `csc²` strip integral on
-   `0 ≤ Re w ≤ 1`.
-4. `LiebRobinsonInputs`: standard finite-range Hamiltonian Lieb–Robinson commutator bound
-   (no exterior `K`), uniform Duhamel propagation for contractive centered semigroups,
-   finite-dimensional Picard–Lindelöf unitary ODE propagation (with continuity), and
-   contraction-semigroup trace-mixing iteration.
-5. `SpectralFlowInputs`: pure finite-dimensional (non-lattice) real-time Hastings–Wen
-   matrix ODE factorization `O'(t) = -½ Φ_{M₀ + t V}(V) O(t)` and its Duhamel comparison.
-6. `CitedCKGAndCDL`: exact cited results from Chen–Kastoryano–Gilyén (`arXiv:2311.09207v2`,
-   CKG Theorem I.1) and Chen–Ding–Lu (`arXiv:2610.31571v2`, CDL Lemma 2.1, Lemma 3.1,
-   general tensor-channel Theorem 3.3, and instantaneous single-pair Appendix C Lemmas
-   C.2/(C.4)/(C.9), C.3/(C.12)–(C.15)/(C.32), C.5, C.6) using the concrete `pairEntDeriv`
-   functional of `GaussianCKG.lean`.
+Each package collects facts that the long proofs take as one argument. They are proved, field by
+field, in `Proofs/ProvedFacts.lean`. No theorem in `Paper/Statements.lean` has such an argument.
 -/
 
 @[expose] public section
@@ -40,12 +19,10 @@ namespace QuantumThermalization
 
 open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
-/-! ### Bundle 1: Finite-dimensional matrix calculus for rank doubling (Lemma 6.1) -/
+/-! ### Derivatives of trace functions -/
 
-/-- Exact textbook Daleckii–Krein Fréchet trace-derivative formulas for `f(u) = u² log u²`
-on finite-dimensional Hermitian matrices (the sole external calculus input for Lemma 6.1;
-Hermitian Eckart–Young is proved in pure Mathlib). -/
-structure RankDoublingInputs where
+/-- First and second derivative of trace functions for `f(u) = u² log u²`. -/
+structure TraceDerivativeFacts where
   /-- First Fréchet trace derivative of `t ↦ Re Tr(f(Y + t Z₁))` at `t = 0` for all
   Hermitian `Y, Z₁` (valid even when `Y` is singular). -/
   daleckii_krein_first_deriv : ∀ {m : ℕ} (Y Z₁ : Matrix (Fin m) (Fin m) ℂ),
@@ -65,11 +42,10 @@ structure RankDoublingInputs where
       (∑ j : Fin m, ∑ k : Fin m,
         ‖Zhat j k‖ ^ 2 * fEntDivDiff (y j) (y k)) 0
 
-/-! ### Bundle 2: Classical 1D scalar Fourier identities -/
+/-! ### Two Fourier integrals -/
 
-/-- Exact 1D scalar Fourier transform identities for `tanh(a/4)` and `sech(a/4)`
-(classical partial-fraction / rectangular contour integrals; zero matrices). -/
-structure ClassicalFourierInputs where
+/-- The Fourier integrals of `tanh (a/4)` and `sech (a/4)`. -/
+structure HyperbolicFourierFacts where
   /-- `tanh(a/4) = 4 ∫_0^∞ sin(a t) / sinh(2π t) dt`. -/
   tanh_fourier_integral : ∀ a : ℝ,
     Real.tanh (a / 4) =
@@ -79,11 +55,10 @@ structure ClassicalFourierInputs where
     (Real.cosh (a / 4))⁻¹ =
       2 * ∫ v : ℝ, (Real.cosh (2 * Real.pi * v))⁻¹ * Real.cos (a * v)
 
-/-! ### Bundle 3: Finite-dimensional quantum information and Cauchy strip integral -/
+/-! ### Matrix inequalities and the strip integral -/
 
-/-- Standard textbook finite-dimensional quantum information inequalities and the
-raw Cauchy residue `csc²` strip integral on `0 ≤ Re w ≤ 1`. -/
-structure QuantumInfoInputs (d q : ℕ) where
+/-- Entropy, trace and absolute-value inequalities for matrices and the strip integral. -/
+structure MatrixInequalityFacts (d q : ℕ) where
   /-- Quantum Pinsker inequality (`‖ρ - σ‖₁² ≤ 2 D_rel(ρ ‖ σ)`). -/
   quantum_pinsker : ∀ {n : Type*} [Fintype n] [DecidableEq n]
     (ρ σ : Matrix n n ℂ), IsState ρ → σ.PosDef → σ.trace = 1 →
@@ -130,12 +105,11 @@ structure QuantumInfoInputs (d q : ℕ) where
         trNorm (G (Complex.I * (v : ℂ)) - G (1 + Complex.I * (v : ℂ))) /
           (Real.sin (Real.pi * x) ^ 2 + Real.sinh (Real.pi * v) ^ 2)
 
-/-! ### Bundle 4: Lieb–Robinson propagation, Duhamel ODEs, and contraction mixing -/
+/-! ### Propagation bounds and unitary propagators -/
 
-/-- Standard finite-range Hamiltonian Lieb–Robinson commutator bound (no exterior `K`),
-uniform Duhamel propagation for contractive centered semigroups, finite-dimensional
-Picard–Lindelöf unitary ODE propagation, and contraction-semigroup trace-mixing iteration. -/
-structure LiebRobinsonInputs (d q r₀ : ℕ) (J : ℝ) where
+/-- Lieb–Robinson bound for the Hamiltonian, propagation bound for contraction semigroups and
+unitary propagators of local generators. -/
+structure PropagationFacts (d q r₀ : ℕ) (J : ℝ) where
   /-- Standard finite-range Hamiltonian Lieb–Robinson constants `(C_lr, v_lr, c_lr)`
   (depending only on `(d, q, r₀, J)`). -/
   C_lr : ℝ
@@ -175,11 +149,11 @@ structure LiebRobinsonInputs (d q r₀ : ℕ) (J : ℝ) where
           let Wy := embedOp (Finset.singleton_subset_iff.mpr hy) W
           opNorm (Oe * Wy - Wy * Oe) ≤
             C_p * opNorm O * ∑ z ∈ X, Real.exp (v_p * t - c_p * (l1Dist z y : ℝ))
-  /-- Finite-dimensional Picard–Lindelöf unitary ODE existence/uniqueness + Duhamel
-  localization on `SuperOp d q Λ`: for a continuous, skew-adjoint, Hermiticity-preserving
+  /-- Endpoint unitaries of a local generator on `SuperOp d q Λ`: for a continuous, skew-adjoint,
+  Hermiticity-preserving
   generator `G : ℝ → SuperOp d q Λ` on `[0, 1]` with `HasDerivAt Ω (G s (Ω s)) s` and
-  continuous skew-adjoint ball approximants `Gr`, the unique mutually inverse unitary
-  propagators `U, Uinv` satisfy `U (Ω 0) = Ω 1` and inherit the same ball error bound. -/
+  continuous skew-adjoint ball approximants `Gr`, there are mutually inverse unitaries `U, Uinv`
+  with `U (Ω 0) = Ω 1` and the same ball error bound. -/
   picard_lindelof_unitary_ode : ∀ (Λ : Finset (Site d)) (x : Site d)
     (Ω : ℝ → Op d q Λ) (G : ℝ → SuperOp d q Λ) (C_g c_g θ : ℝ),
     0 < C_g → 0 < c_g → 0 < θ → θ ≤ 1 →
@@ -205,29 +179,19 @@ structure LiebRobinsonInputs (d q r₀ : ℕ) (J : ℝ) where
         SuperOpSupportedIn (ball Λ x r) (Finset.filter_subset _ _) UrInv ∧
         superOpHSNorm (U - Ur) ≤ C_g * Real.exp (-c_g * (r : ℝ) ^ θ) ∧
         superOpHSNorm (Uinv - UrInv) ≤ C_g * Real.exp (-c_g * (r : ℝ) ^ θ)
-  /-- Standard contraction-semigroup trace-mixing iteration: if `sup_ρ ‖e^{t₀ L_*} ρ - σ‖₁ ≤ 1/4`,
-  iterating on positive/negative parts of traceless Hermitian `ρ - σ` gives
-  `‖e^{t L_*} ρ - σ‖₁ ≤ 8 exp(-c_iter * t / t₀)` for all `t ≥ 0`. -/
-  c_iter : ℝ
-  hc_iter : 0 < c_iter
-  trace_mixing_iteration : ∀ (Λ : Finset (Site d)) (D : Op d q Λ) (t₀ : ℝ),
-    D.IsHermitian → 0 < t₀ →
-    (∀ ρ : Op d q Λ, IsState ρ → trNorm (evolveState D t₀ ρ - gibbsState D) ≤ 1 / 4) →
-    ∀ (ρ : Op d q Λ), IsState ρ → ∀ (t : ℝ), 0 ≤ t →
-      trNorm (evolveState D t ρ - gibbsState D) ≤ 8 * Real.exp (-c_iter * t / t₀)
 
-/-! ### Bundle 5: Pure finite-dimensional Hastings–Wen matrix ODE (non-lattice) -/
+/-! ### Spectral flow -/
 
-/-- Pure finite-dimensional (non-lattice) real-time Hastings–Wen matrix ODE
-`O'(t) = -½ Φ_{M₀ + t V}(V) O(t)`, `O(0) = 1`, where `Φ_M(V) = hwFilter M V`,
-with its standard norm bounds, functoriality under `embedOp`, and Duhamel comparison.
-(Locality and uniformity in unbounded exterior `K` are proved in `Proofs/Lemma22.lean`
-from this ODE and `LiebRobinsonInputs`.) -/
-structure SpectralFlowInputs where
-  /-- Unique solution `O_s` of `O'(t) = -½ Φ_{M₀ + t V}(V) O(t)`, `O(0) = 1`. -/
+/-- A factorization `e^{-(M₀ + s V)} = O_s e^{-M₀} O_s*` for Hermitian matrices with inverses,
+norm bounds, compatibility with embeddings and a comparison bound. These fields do not say how
+`O_s` is made. `Proofs/SpectralFlow/Flow.lean` takes the solution of the Hastings–Wen equation
+`O'(t) = -½ Φ_{M₀ + t V}(V) O(t)`, `O(0) = 1`, with `Φ_M(V) = hwFilter M V`. Locality and
+uniformity in unbounded exterior `K` are proved in `Proofs/Lemma22.lean`. -/
+structure SpectralFlowFacts where
+  /-- The factor `O_s`. -/
   hwFactor : ∀ {n : Type} [Fintype n] [DecidableEq n],
     Matrix n n ℂ → Matrix n n ℂ → ℝ → Matrix n n ℂ
-  /-- Inverse `O_s⁻¹` of the Hastings–Wen ODE solution. -/
+  /-- Its inverse for Hermitian `M₀, V` and `|s| ≤ 1`. -/
   hwFactorInv : ∀ {n : Type} [Fintype n] [DecidableEq n],
     Matrix n n ℂ → Matrix n n ℂ → ℝ → Matrix n n ℂ
   hwFactor_mul_inv : ∀ {n : Type} [Fintype n] [DecidableEq n]
@@ -246,12 +210,11 @@ structure SpectralFlowInputs where
   hwFactorInv_opNorm : ∀ {n : Type} [Fintype n] [DecidableEq n]
     (M₀ V : Matrix n n ℂ) (s : ℝ), M₀.IsHermitian → V.IsHermitian → |s| ≤ 1 →
     opNorm (hwFactorInv M₀ V s) ≤ Real.exp (opNorm V / 2)
-  /-- Functoriality under unital *-embedding `embedOp`: solving the ODE with embedded
-  coefficients equals embedding the subsystem ODE solution. -/
+  /-- The factor of embedded matrices is the embedded factor. -/
   hwFactor_embedOp : ∀ {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
     (M_B V_B : Op d q B) (s : ℝ), M_B.IsHermitian → V_B.IsHermitian → |s| ≤ 1 →
     hwFactor (embedOp hB M_B) (embedOp hB V_B) s = embedOp hB (hwFactor M_B V_B s)
-  /-- Variation-of-constants (Duhamel) comparison between two Hastings–Wen ODEs sharing `V`. -/
+  /-- Comparison of the factors of two matrices with the same `V`. -/
   hwFactor_duhamel_compare : ∀ {n : Type} [Fintype n] [DecidableEq n]
     (M₁ M₂ V : Matrix n n ℂ) (ε : ℝ),
     M₁.IsHermitian → M₂.IsHermitian → V.IsHermitian → 0 ≤ ε →
@@ -260,26 +223,12 @@ structure SpectralFlowInputs where
     ∀ s : ℝ, |s| ≤ 1 →
       opNorm (hwFactor M₁ V s - hwFactor M₂ V s) ≤ (1 / 2 : ℝ) * Real.exp (opNorm V) * ε
 
-/-! ### Bundle 6: Exact cited results from CKG (arXiv:2311.09207v2) and CDL (arXiv:2610.31571v2) -/
+/-! ### The sampler and the entropy estimates of its transport -/
 
-/-- Exact cited results from Chen–Kastoryano–Gilyén (`arXiv:2311.09207v2`, CKG) and
-Chen–Ding–Lu (`arXiv:2610.31571v2`, CDL):
-1. `[CKG Theorem I.1; CDL Lemma 3.1]`: CPTP/unital-contractive semigroup properties and
-   Dirichlet-form identity `Re ⟨Y, A[D] Y⟩ = ckgDirichlet D Y` (sitewise stationarity,
-   KMS detailed balance, and annihilator vanishing are proved unconditionally in
-   `QuantumThermalization.Proofs.SitewiseWiring`).
-2. `[CDL Lemma 2.1, (2.10)–(2.12)]`: `L²` LSI with constant `C₂` implies sandwiched Rényi-2
-   contraction at rate `2 / C₂` (single copy and `m ≥ 1` independent copies).
-3. `[CDL Theorem 3.3]`: general tensor-power channel theorem — for any faithful state `σ`
-   fixed by a channel `Φ` whose `m`-fold tensor powers `Φ^{(m)}` preserve states and
-   contract sandwiched Rényi-2 divergence at common factor `a ∈ (0, 1]` for all `m ≥ 1`,
-   `Φ` contracts relative entropy at factor `a`.
-4. `[CDL Appendix C: Lemmas C.2/(C.4)/(C.9), C.3/(C.12)–(C.15)/(C.32), C.5, C.6]`:
-   using the concrete `pairEntDeriv` functional, `HasDerivWithinAt ... (Set.Icc 0 1) s₀`,
-   explicit integrability, and center `y ∈ Λ` quantified BEFORE the vector-independent
-   single-pair filters `(P, Q, w)`.
-Zero paper-specific deductions appear here. -/
-structure CitedCKGAndCDL (d q r₀ : ℕ) (J : ℝ) where
+/-- Positivity and contractivity of the sampler of Chen, Kastoryano and Gilyén
+(arXiv:2311.09207v2), and the estimates of Chen, Ding and Lu (arXiv:2610.31571v2, cited as CDL)
+for its transport. -/
+structure SamplerFacts (d q r₀ : ℕ) (J : ℝ) where
   /-- `[CKG Theorem I.1]`: the Gaussian CKG semigroup preserves states on single and
   `m`-copy systems, and every subset sum of site Heisenberg Lindbladians generates a
   unital completely contractive semigroup. -/
@@ -292,9 +241,6 @@ structure CitedCKGAndCDL (d q r₀ : ℕ) (J : ℝ) where
   ckg_subset_heis_contractive : ∀ (Λ S : Finset (Site d)) (hS : S ⊆ Λ)
     (D : Op d q Λ), D.IsHermitian → ∀ (t : ℝ), 0 ≤ t →
       superOpCBNorm (expSuperOp (∑ x ∈ S.attach, ckgLHeisSite D (hS x.2)) t) ≤ 1
-  /-- `[CKG Theorem I.1; CDL Lemma 3.1]`: `Re ⟨Y, A[D] Y⟩ = ckgDirichlet D Y`. -/
-  cdl_lem_3_1_dirichlet : ∀ (Λ : Finset (Site d)) (D : Op d q Λ), D.IsHermitian →
-    ∀ (Y : Op d q Λ), Complex.re (hsInner Y (ckgParent D Y)) = ckgDirichlet D Y
   /-- `[CDL Lemma 2.1, (2.10)–(2.12)]` (single copy). -/
   cdl_lem_2_1_single : ∀ (Λ : Finset (Site d)) (D : Op d q Λ) (C₂ : ℝ),
     D.IsHermitian → 0 < C₂ →

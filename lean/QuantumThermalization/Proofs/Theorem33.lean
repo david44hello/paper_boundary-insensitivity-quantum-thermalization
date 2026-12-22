@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -729,7 +729,7 @@ section Theorem33Main
 Lemma 3.1, residue coloring (`LatticeCore`), and `LR.picard_lindelof_unitary_ode`. -/
 theorem thm_3_3_first_transport_unitary_from_lem_3_2 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J)
+    (LR : PropagationFacts d q r₀ J)
     (hLem32 : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →

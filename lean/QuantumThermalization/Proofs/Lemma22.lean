@@ -2,7 +2,7 @@
 module
 
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 /-!
 # Proof of Lemma 2.2 (One insertion)
 
-Proves `proof_lem_2_2_one_insertion` from `SpectralFlowInputs` and `HasExpScreening Fam`
+Proves `proof_lem_2_2_one_insertion` from `SpectralFlowFacts` and `HasExpScreening Fam`
 on concrete `Op d q Λ = Matrix (Config d q Λ) (Config d q Λ) ℂ` for an arbitrary
 restriction-closed family `Fam : SystemFamily d q r₀ J`, arbitrary fixed perturbation
 radius `r_V : ℕ`, and arbitrary norm bound `J_V ≥ 0`.
@@ -192,8 +192,8 @@ end Helpers
 /-- **Proof of Lemma 2.2 (One insertion):** exponential screening on any restriction-closed
 family `Fam` persists upon adding `s V` (`|s| ≤ 1`, `‖V‖ ≤ J_V`, `supp V ⊆ B_y(r_V)`). -/
 theorem lem_2_2_one_insertion_proved {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J) (LR : LiebRobinsonInputs d q r₀ J)
-    (SF : SpectralFlowInputs)
+    (Fam : SystemFamily d q r₀ J) (LR : PropagationFacts d q r₀ J)
+    (SF : SpectralFlowFacts)
     (hScreen : HasExpScreening Fam) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C c a : ℝ, 0 < C ∧ 0 < c ∧ 0 ≤ a ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →

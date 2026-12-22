@@ -2,7 +2,7 @@
 module
 
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.PauliTwirl
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SitewiseWiring
@@ -663,7 +663,7 @@ for any fixed observable support radius `r_obs : ℕ`, there exist `C_cut, v_cut
 and ALL `t : ℝ`:
 `‖α_{it}^{D+K}(O) - α_{it}^{D_B}(O)‖ ≤ C_cut * |t| * exp(v_cut * |t| - c_cut * r) * ‖O‖`. -/
 theorem hamiltonian_lr_cut_proved {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (r_obs : ℕ) :
+    (LR : PropagationFacts d q r₀ J) (r_obs : ℕ) :
     ∃ C_cut v_cut c_cut : ℝ, 0 < C_cut ∧ 0 < v_cut ∧ 0 < c_cut ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (_hx : x ∈ Λ) (r : ℕ) (_hr : r_obs ≤ r)
@@ -1258,7 +1258,7 @@ private lemma hwDensity_tail_integral_le {T : ℝ} (hT : 1 ≤ T) :
 uses only `LR.hamiltonian_lr_comm`, `PauliTwirl`, and our 2-step Duhamel (`alphaConj_comm_eq_alphaConj`
 + `opNorm_alphaConj_sub_le_duhamel`). -/
 theorem perturbed_exterior_cut_proved {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
+    (LR : PropagationFacts d q r₀ J) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C_p v_p c_p : ℝ, 0 < C_p ∧ 0 < v_p ∧ 0 < c_p ∧
       ∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (y : Site d) (_hy : y ∈ Λ) (r : ℕ) (_hr : r_V ≤ r)
@@ -1610,10 +1610,10 @@ theorem perturbed_exterior_cut_proved {d q r₀ : ℕ} {J : ℝ}
     exact le_trans hsum_le hfinal
 
 /-- **Proved `K`-Independent Hastings–Wen Localized Spectral-Flow Factor** (derived purely
-from `LR.hamiltonian_lr_comm` and non-lattice `SF : SpectralFlowInputs`):
+from `LR.hamiltonian_lr_comm` and non-lattice `SF : SpectralFlowFacts`):
 replaces the old lattice-level `spectral_flow_factor` field with a 100% proved theorem! -/
 theorem spectral_flow_factor_proved {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (SF : SpectralFlowInputs)
+    (LR : PropagationFacts d q r₀ J) (SF : SpectralFlowFacts)
     (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C_sf c_sf : ℝ, 0 < C_sf ∧ 0 < c_sf ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d))

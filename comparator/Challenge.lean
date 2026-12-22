@@ -5,7 +5,6 @@ public import QuantumThermalization.Defs.Lattice
 public import QuantumThermalization.Defs.CoreTypes
 public import QuantumThermalization.Defs.SpinAlgebra
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
 
 public section
 
@@ -221,9 +220,7 @@ theorem core_sitewise_ckg_stationarity_and_detailed_balance :
       (∀ v z : ℝ, ckgBCoupling D u v z (gibbsPurif D) = 0) := by
   sorry
 
-theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ} :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       (∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),
@@ -262,9 +259,7 @@ theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
           C * opNorm O * ∑ z ∈ X, Real.exp (C * |t| - c * (l1Dist z y : ℝ))) := by
   sorry
 
-theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (CDL : CitedCKGAndCDL d q r₀ J) :
+theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ} :
     ∃ c c₀ L₀ : ℝ, 0 < c ∧ 0 < c₀ ∧ 1 ≤ L₀ ∧
       ∀ (I : Interaction d q r₀ J) (Λ B Bplus : Finset (Site d)) (hB : B ⊆ Λ)
         (_hBp : IsAdmissibleBPlus I Λ B Bplus) (L : ℝ) (Y : Op d q Λ),
@@ -285,8 +280,7 @@ theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ}
   sorry
 
 theorem lem_2_2_one_insertion {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J) (LR : LiebRobinsonInputs d q r₀ J)
-    (SF : SpectralFlowInputs)
+    (Fam : SystemFamily d q r₀ J)
     (hScreen : HasExpScreening Fam) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C c a : ℝ, 0 < C ∧ 0 < c ∧ 0 ≤ a ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -392,10 +386,7 @@ theorem lem_3_1_ordered_sparse_products {d q : ℕ} :
   sorry
 
 theorem lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →
@@ -415,10 +406,7 @@ theorem lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
   sorry
 
 theorem thm_3_3_first_transport_unitary {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -427,10 +415,7 @@ theorem thm_3_3_first_transport_unitary {d q r₀ : ℕ} {J : ℝ}
   sorry
 
 theorem lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧
@@ -446,10 +431,7 @@ theorem lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
   sorry
 
 theorem prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ (C p₀ : ℝ), 0 < C ∧ ((d + 1 : ℕ) : ℝ) < p₀ ∧
         (∀ (m : ℕ), 1 ≤ m →
@@ -484,9 +466,35 @@ theorem prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
                     C * Msq * tensorDirichlet (m := m) D Y) := by
   sorry
 
+theorem prop_4_2_every_large_exponent {d q r₀ : ℕ} {J : ℝ}
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
+    ∀ (p₀ : ℝ), ((d + 1 : ℕ) : ℝ) < p₀ →
+      ∃ C : ℝ, 0 < C ∧
+        ∀ (m : ℕ), 1 ≤ m →
+          ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
+            ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
+              let D := partialInsertionHam I Λ y s
+              ∀ (ι : Type) [MeasurableSpace ι] (μ : MeasureTheory.Measure ι)
+                (copy : ι → Fin m) (center : ι → Site d)
+                (T : ι → SuperOp d q Λ) (Msq : ℝ),
+                0 ≤ Msq →
+                (∀ l, center l ∈ Λ ∧ T l (gibbsPurif D) = 0) →
+                (∀ (c : Fin m) (x : Site d), x ∈ Λ →
+                  MeasurableSet { l : ι | copy l = c ∧ center l = x } ∧
+                  MeasureTheory.IntegrableOn
+                    (fun l => (quasilocalNorm p₀ x (T l)) ^ 2)
+                    { l : ι | copy l = c ∧ center l = x } μ ∧
+                  ∫ l in { l : ι | copy l = c ∧ center l = x },
+                    (quasilocalNorm p₀ x (T l)) ^ 2 ∂μ ≤ Msq) →
+                ∀ (Y : TensorOp m d q Λ),
+                  MeasureTheory.Integrable
+                    (fun l => (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2) μ →
+                  ∫ l, (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2 ∂μ ≤
+                    C * Msq * tensorDirichlet (m := m) D Y := by
+  sorry
+
 theorem lem_5_1_local_entropy_gradient {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -506,7 +514,7 @@ theorem lem_5_1_local_entropy_gradient {d q r₀ : ℕ} {J : ℝ}
                     C * ((Λ.card : ℝ) ^ (-10 : ℤ)) := by
   sorry
 
-theorem lem_6_1_rank_doubling (RD : RankDoublingInputs) :
+theorem lem_6_1_rank_doubling :
     ∀ {m : ℕ} (σ X Z₁ : Matrix (Fin m) (Fin m) ℂ),
       σ.PosDef → σ.trace = 1 → X.IsHermitian → Z₁.IsHermitian →
       let dF := if hsNorm X = 0 then 0 else
@@ -519,8 +527,7 @@ theorem lem_6_1_rank_doubling (RD : RankDoublingInputs) :
   sorry
 
 theorem lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -537,9 +544,6 @@ theorem lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
 
 theorem prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
@@ -564,9 +568,6 @@ theorem prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
 
 theorem lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -591,6 +592,7 @@ theorem lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
                   C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
               MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
               let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+              opNorm P ≤ C_p ∧
               ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                 opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                   C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p)) := by
@@ -598,18 +600,12 @@ theorem lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
 
 theorem thm_7_2_uniform_tensor_l2_lsi_and_mlsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam := by
   sorry
 
 theorem thm_1_1_equivalence_and_preparation {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J) :
+    (Fam : SystemFamily d q r₀ J) :
     ((HasExpScreening Fam ↔ HasUniformL2LSI Fam) ∧
      (HasUniformL2LSI Fam ↔ HasUniformTensorL2LSI Fam) ∧
      (HasUniformTensorL2LSI Fam ↔ HasUniformMLSI Fam) ∧

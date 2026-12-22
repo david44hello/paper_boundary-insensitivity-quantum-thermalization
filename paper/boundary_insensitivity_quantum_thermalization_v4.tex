@@ -1,0 +1,2231 @@
+\documentclass[11pt,letterpaper,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,array,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+\usepackage{xurl}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+
+\hypersetup{
+  pdftitle={Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One Temperature in Every Dimension},
+  pdfauthor={Dave Goel}
+}
+
+\definecolor{greennew}{HTML}{15803D}
+\definecolor{greennewfill}{HTML}{86EFAC}
+\definecolor{greenprior}{HTML}{059669}
+\definecolor{greenpriorfill}{HTML}{D1FAE5}
+\definecolor{redexcl}{HTML}{DC2626}
+\definecolor{redexclfill}{HTML}{FCA5A5}
+\definecolor{grayopen}{HTML}{E2E8F0}
+\definecolor{grayedge}{HTML}{64748B}
+\definecolor{blueaccent}{HTML}{1D4ED8}
+\definecolor{bluefill}{HTML}{BFDBFE}
+\definecolor{ink}{HTML}{111827}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\Id}{Id}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\dimen\footins=9.2in
+\interfootnotelinepenalty=10000
+\skip\footins=6pt plus 3pt minus 2pt
+\makeatletter
+\renewcommand{\paragraph}{\@startsection{paragraph}{4}{\z@}{1.3ex \@plus 0.4ex \@minus 0.2ex}{-1em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\urlstyle{same}
+\setlength{\captionindent}{1pc}
+
+\title[Boundary Insensitivity and Quantum Thermalization]{Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One Temperature in Every Dimension}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82C10; Secondary 82B10, 81S22, 81P68}
+\keywords{quantum Gibbs sampler, logarithmic Sobolev inequality, modified logarithmic Sobolev inequality, spatial mixing, rapid thermalization, quantum spin systems}
+
+\begin{document}
+
+\vspace*{-0.42in}
+\maketitle
+\thispagestyle{empty}
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25444863}{December 20, 2026, 09:04 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/PKDFR.ISLOW}{mathpreprints.org/PKDFR.ISLOW}
+\end{center}
+\vspace{0.15\baselineskip}
+
+\begin{abstract}
+How fast does a quantum spin system relax to its Gibbs state, and can we tell from the Gibbs state alone? We answer this for the Gaussian Gibbs sampler of Chen, Kastoryano, and Gily\'en on lattices of every dimension, for bounded interactions of finite range, commuting or not. At any fixed positive temperature we prove that the following are equivalent, uniformly over all finite regions: a distant change of the Hamiltonian, however strong, has an exponentially small effect on the local state; the sampler satisfies an $L^2$ logarithmic Sobolev inequality; it satisfies a modified logarithmic Sobolev inequality; and it comes within trace distance $\epsilon$ of the Gibbs state on $n$ sites in time $O(\log(n/\epsilon))$. If these hold, we also prepare the canonical purification of the Gibbs state from Bell pairs in polylogarithmic depth, with unitaries on balls of polylogarithmic radius. We insert the sites one at a time, and we build on the entropy transport of Chen, Ding, and Lu.\footnotemark[2]
+\end{abstract}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (master record at \url{https://mathpreprints.org/PKDFR.ISLOW} ; all public timestamps in UTC; \href{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0pt,parsep=0pt]\raggedright
+\item \textbf{December 20, 2026, 09:04 UTC --- First version (\texttt{v1}, GitHub / Zenodo):} \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v1} (08:58 UTC) and \href{https://doi.org/10.5281/zenodo.25444863}{doi:10.5281/zenodo.25444863} (latest version at \href{https://doi.org/10.5281/zenodo.25444862}{doi:10.5281/zenodo.25444862} ) $\cdot$ \href{https://mathpreprints.org/PKDFR.ISLOW/mv1/}{mathpreprints.org/PKDFR.ISLOW/mv1/}
+\item \textbf{December 21, 2026, 01:12 UTC --- Revision (\texttt{v2}, GitHub / Zenodo / Hexagon):} Lean~4 files added, mathematics unchanged (see Footnote~2 for scope); \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2} $\cdot$ \href{https://doi.org/10.5281/zenodo.25467573}{doi:10.5281/zenodo.25467573} $\cdot$ \url{https://hexagonmath.org/2612.05196}
+\item \textbf{December 22, 2026, 07:30 UTC --- Revision (\texttt{v3}, GitHub):} Introduction, figures, summary table, and Discussion added, long proofs moved to appendices (theorems and Lean~4 code unchanged from \texttt{v2}); \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v3} $\cdot$ same PDF on Zenodo, \href{https://doi.org/10.5281/zenodo.25516167}{doi:10.5281/zenodo.25516167}
+\item \textbf{December 22, 2026, 11:40 UTC --- Present revision (\texttt{v4}, GitHub):} Updated Lean~4 formalization (see Footnote~2 for scope); bounds made precise in Theorem~1.1 (circuits, $C\log^k$ in place of $C\log^C$) and in the proof of Lemma~7.1; \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v4} $\cdot$ same PDF on Zenodo, \href{https://doi.org/10.5281/zenodo.25523851}{doi:10.5281/zenodo.25523851}
+\end{itemize}}}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v4/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-12-21-000073} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000073&version=1} registers 3 selected statements, Theorems~1.1, 3.3, and~7.2, in an earlier form with explicit hypotheses, on tag \url{https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2.01/lean} ). All 24 checked statements (16 for the 15 numbered results, namely Theorems~1.1, 3.3, and~7.2, Lemmas~1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.1, 6.2, and~7.1, and Propositions~4.2 (two statements) and~6.3, and 8 supporting statements) are proved unconditionally using only Lean's three standard axioms. No known result and no step of this paper is assumed. Exponential screening is a hypothesis only where the text uses it.\par\vspace*{2\baselineskip}}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+A quantum system in contact with a heat bath relaxes to its Gibbs state. Which property of the Gibbs state makes this relaxation fast? For classical spin systems on a lattice the answer is known. Stroock and Zegarlinski \cite{SZ} proved that Glauber dynamics satisfies a logarithmic Sobolev inequality, with a constant that does not depend on the volume, if and only if the equilibrium states have a strong form of spatial mixing: a change of the spins far away has an exponentially small effect. Martinelli and Olivieri \cite{MO1,MO2} developed this connection between equilibrium and relaxation further.
+
+For quantum spin systems with commuting terms, Kastoryano and Brand\~ao \cite{KB} proved that two natural dynamics have a spectral gap independent of the volume if and only if the Gibbs states satisfy a strong form of clustering. They asked for extensions to noncommuting terms \cite[Section~IX of the arXiv version]{KB}, where a suitable local dynamics was found only later. Chen, Kastoryano, and Gily\'en (CKG) \cite{CKG} constructed a Gibbs sampler, that is, a Markovian evolution with quasi-local jumps that satisfies detailed balance exactly and leaves the Gibbs state invariant. At high temperature, Rouz\'e, Stilck Fran\c ca, and Alhambra \cite{RSA} proved that this sampler reaches the Gibbs state in a time logarithmic in the number of sites. Chen, Ding, and Lu \cite{CDL} proved logarithmic Sobolev inequalities for this sampler with constants independent of the volume, for chains at every positive temperature and in every dimension at high temperature. They follow the Gibbs state from infinite temperature down to the target temperature.
+
+In this paper we fix one temperature, and we ask which property of the Gibbs states at this temperature makes the sampler fast. The answer is \emph{boundary insensitivity}: if we change the Hamiltonian in a distant region, by an operator of any strength, then the state near us changes by an exponentially small amount. We prove that boundary insensitivity is equivalent to uniform logarithmic Sobolev inequalities and to mixing in time $O(\log(n/\epsilon))$ on $n$ sites (Figure~\ref{fig:phase} and Table~\ref{tab:summary}). For a related sampler on open cubes, an analogous equivalence is in the earlier research draft \cite{Tables}, and we compare the two results in Section~\ref{sec:discussion}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.22cm,y=1cm,font=\small]
+\def\rowh{0.72}
+\newcommand{\knownpart}{%
+ \fill[greenpriorfill] (0,2.0) rectangle (10,2.0+\rowh);
+ \fill[greenpriorfill] (6.7,1.0) rectangle (10,1.0+\rowh);
+ \fill[greenpriorfill] (7.5,0) rectangle (10,\rowh);
+ \draw[greenprior,line width=0.8pt] (0,2.0) rectangle (10,2.0+\rowh);
+ \draw[greenprior,line width=0.8pt] (6.7,1.0) rectangle (10,1.0+\rowh);
+ \draw[greenprior,line width=0.8pt] (7.5,0) rectangle (10,\rowh);
+ \node at (5,2.0+0.5*\rowh) {fast \cite{CDL}};
+ \node at (8.35,1.0+0.5*\rowh) {fast \cite{CDL,RSA}};
+ \node at (8.75,0.5*\rowh) {fast \cite{CDL,RSA}};
+ \node[left] at (-0.12,2.0+0.5*\rowh) {$d=1$};
+ \node[left] at (-0.12,1.0+0.5*\rowh) {$d=2$};
+ \node[left] at (-0.12,0.5*\rowh) {$d=3$};}
+\begin{scope}[yshift=4.05cm]
+\foreach \yy/\xx in {1.0/6.7,0/7.5}{%
+ \fill[grayopen] (0,\yy) rectangle (\xx,\yy+\rowh);
+ \fill[pattern=north east lines,pattern color=grayedge!45] (0,\yy) rectangle (\xx,\yy+\rowh);
+ \draw[grayedge,line width=0.6pt] (0,\yy) rectangle (\xx,\yy+\rowh);
+ \node[fill=grayopen,inner sep=2.5pt] at (0.5*\xx,\yy+0.5*\rowh) {open};}
+\knownpart
+\node[anchor=south west,inner sep=2pt] at (0,2.0+\rowh+0.06) {\textbf{(a)} Previously known};
+\end{scope}
+\begin{scope}[yshift=0cm]
+\foreach \yy/\xm/\xx in {1.0/3.1/6.7,0/3.9/7.5}{%
+ \fill[redexclfill] (0,\yy) rectangle (\xm,\yy+\rowh);
+ \fill[pattern=crosshatch dots,pattern color=redexcl!55] (0,\yy) rectangle (\xm,\yy+\rowh);
+ \draw[redexcl,line width=0.9pt] (0,\yy) rectangle (\xm,\yy+\rowh);
+ \fill[greennewfill] (\xm,\yy) rectangle (\xx,\yy+\rowh);
+ \draw[greennew,line width=1.8pt] (\xm,\yy) rectangle (\xx,\yy+\rowh);
+ \node[fill=redexclfill,inner sep=2.5pt] at (0.5*\xm,\yy+0.5*\rowh) {sensitive: not fast};
+ \node at (0.5*\xm+0.5*\xx,\yy+0.5*\rowh) {\textbf{insensitive: fast}};}
+\knownpart
+\node[anchor=south west,inner sep=2pt] at (0,2.0+\rowh+0.06) {\textbf{(b)} This paper};
+\draw[-{Stealth[length=5pt]}] (3.6,-0.3) -- (6.4,-0.3);
+\node[left] at (3.55,-0.3) {low};
+\node[right] at (6.45,-0.3) {high};
+\node[below] at (5,-0.36) {temperature};
+\end{scope}
+\end{tikzpicture}
+\caption{What is known about the speed of the Gaussian sampler (schematic). \emph{Fast} means mixing in time $C\log(2n/\epsilon)$ with a constant $C$ independent of the volume. \textbf{(a)}~Previously known: the sampler is fast for chains at every temperature (see \cite{CDL} and the references there), and in each dimension at high temperature \cite{CDL,RSA}. In the gray parts there was no result for general interactions. \textbf{(b)}~This paper gives a criterion at each temperature, uniform over all finite regions. The sampler is fast if the Gibbs states are boundary insensitive, that is, if a distant change of the Hamiltonian has an exponentially small local effect \eqref{eq:screen}, and it is not fast otherwise (Theorem~\ref{thm:main}). The picture shows one possible case. Where the color changes depends on the interaction, and there may be no red part. For the sampler of \cite{Tables}, see Table~\ref{tab:summary}.}
+\label{fig:phase}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Equilibrium and fast relaxation for lattice spin systems, uniformly in the volume.}
+\label{tab:summary}
+\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.55cm} >{\raggedright\arraybackslash}p{4.25cm} >{\raggedright\arraybackslash}p{7.5cm} @{}}
+\toprule
+Work & Systems and dynamics & Result \\
+\midrule
+Stroock--Zegarlinski \cite{SZ} & Classical spins, Glauber dynamics & Strong spatial mixing $\Leftrightarrow$ logarithmic Sobolev inequality \\
+Kastoryano--Brand\~ao \cite{KB} & Commuting quantum spins, Davies and heat-bath dynamics & Strong clustering $\Leftrightarrow$ spectral gap \\
+Chen--Ding--Lu \cite{CDL} & Quantum spins, Gaussian sampler & $L^2$ and modified logarithmic Sobolev inequalities, for chains at every temperature and in every dimension at high temperature \\
+Rouz\'e--Stilck Fran\c ca \cite{DS} & Quantum spins, smoothed heat-bath updates of blocks & Mixing in time $O(\log(n/\epsilon))$ from a condition on finite blocks, verified for chains at every temperature and for weak perturbations of suitable systems \\
+Draft on open cubes \cite{Tables} & Qubits on open cubes, CKG sampler with shifted Metropolis weight & At a fixed temperature: boundary insensitivity $\Leftrightarrow$ modified logarithmic Sobolev inequality, also with an auxiliary system that does not evolve; both follow from fast mixing on all open subcubes \\
+\textbf{This paper} & \textbf{$q$ qubits per site on all finite regions, Gaussian sampler} & \textbf{At a fixed temperature: boundary insensitivity $\Leftrightarrow$ $L^2$ logarithmic Sobolev inequality (also on all tensor powers) $\Leftrightarrow$ modified logarithmic Sobolev inequality $\Leftrightarrow$ mixing in time $O(\log(n/\epsilon))$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The systems.}
+We fix a positive temperature and absorb the inverse temperature into the interaction. On each site of $\mathbb Z^d$ we place $q\ge1$ qubits. The interaction consists of Hermitian terms $D_Z$, where $D_Z$ acts on the finite set $Z$ of sites, of range at most $r_0$ and strength $\sup_x\sum_{Z\ni x}\norm{D_Z}\le J$ in the operator norm. We consider every finite nonempty region $\Lambda$ with its induced Hamiltonian, that is, we keep precisely the terms with $Z\subset\Lambda$. These systems form the family in Theorem~\ref{thm:main}, but we can also take any other family of finite systems with the same bounds, as long as it is closed under such restrictions. We discard a term with empty support: it is a scalar, so it cancels in the normalized state and in the evolution. We write
+\[
+ n=|\Lambda|,\qquad
+ D=\sum_{Z\subset\Lambda}D_Z,\quad Z_D=\Tr e^{-D},\quad
+ \sigma=\sigma(D)=e^{-D}/Z_D,\quad\Omega=\sqrt\sigma .
+\]
+We measure distances in the lattice $\ell^1$ metric, also in disconnected regions, and we write $B_x(r)$ for the lattice ball intersected with the region. All constants below are independent of the size and shape of the region, and the constants $C,c$ may change from line to line.
+
+\paragraph{Boundary insensitivity.}
+Our static hypothesis is the following strong form of spatial mixing (Figure~\ref{fig:test}). There are $C,c>0$ and $a<\infty$ such that, for all disjoint nonempty sets $X,E\subset\Lambda$ and every Hermitian $K$ supported in $E$,
+\begin{equation}\label{eq:screen}
+ \norm{\Tr_{\Lambda\setminus X}(\sigma(D+K)-\sigma(D))}_1
+ \le C |X|^a e^{-c\,\mathrm{dist}(X,E)} .
+\end{equation}
+We also call this \emph{exponential screening}. There is no bound on the strength or range of $K$ inside $E$, so \eqref{eq:screen} asks for more than decay of ordinary covariances in the single state $\sigma(D)$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\small]
+\fill[bluefill!45] (-0.5,3.5) rectangle (0.5,4.5);
+\fill[bluefill!45] (0.5,2.5) rectangle (1.5,3.5);
+\fill[bluefill!45] (0.5,3.5) rectangle (1.5,4.5);
+\fill[bluefill!45] (0.5,4.5) rectangle (1.5,5.5);
+\fill[bluefill!45] (1.5,1.5) rectangle (2.5,2.5);
+\fill[bluefill!45] (1.5,2.5) rectangle (2.5,3.5);
+\fill[bluefill!45] (1.5,3.5) rectangle (2.5,4.5);
+\fill[bluefill!45] (1.5,4.5) rectangle (2.5,5.5);
+\fill[bluefill!45] (1.5,5.5) rectangle (2.5,6.5);
+\fill[bluefill!45] (2.5,0.5) rectangle (3.5,1.5);
+\fill[bluefill!45] (2.5,1.5) rectangle (3.5,2.5);
+\fill[bluefill!45] (2.5,2.5) rectangle (3.5,3.5);
+\fill[bluefill!45] (2.5,3.5) rectangle (3.5,4.5);
+\fill[bluefill!45] (2.5,4.5) rectangle (3.5,5.5);
+\fill[bluefill!45] (2.5,5.5) rectangle (3.5,6.5);
+\fill[bluefill!45] (2.5,6.5) rectangle (3.5,7.5);
+\fill[bluefill!45] (3.5,0.5) rectangle (4.5,1.5);
+\fill[bluefill!45] (3.5,1.5) rectangle (4.5,2.5);
+\fill[bluefill!45] (3.5,2.5) rectangle (4.5,3.5);
+\fill[bluefill!45] (3.5,3.5) rectangle (4.5,4.5);
+\fill[bluefill!45] (3.5,4.5) rectangle (4.5,5.5);
+\fill[bluefill!45] (3.5,5.5) rectangle (4.5,6.5);
+\fill[bluefill!45] (3.5,6.5) rectangle (4.5,7.5);
+\fill[bluefill!45] (4.5,0.5) rectangle (5.5,1.5);
+\fill[bluefill!45] (4.5,1.5) rectangle (5.5,2.5);
+\fill[bluefill!45] (4.5,2.5) rectangle (5.5,3.5);
+\fill[bluefill!45] (4.5,3.5) rectangle (5.5,4.5);
+\fill[bluefill!45] (4.5,4.5) rectangle (5.5,5.5);
+\fill[bluefill!45] (4.5,5.5) rectangle (5.5,6.5);
+\fill[bluefill!45] (4.5,6.5) rectangle (5.5,7.5);
+\fill[bluefill!45] (5.5,0.5) rectangle (6.5,1.5);
+\fill[bluefill!45] (5.5,1.5) rectangle (6.5,2.5);
+\fill[bluefill!45] (5.5,2.5) rectangle (6.5,3.5);
+\fill[bluefill!45] (5.5,3.5) rectangle (6.5,4.5);
+\fill[bluefill!45] (5.5,4.5) rectangle (6.5,5.5);
+\fill[bluefill!45] (5.5,5.5) rectangle (6.5,6.5);
+\fill[bluefill!45] (5.5,6.5) rectangle (6.5,7.5);
+\fill[bluefill!45] (6.5,0.5) rectangle (7.5,1.5);
+\fill[bluefill!45] (6.5,1.5) rectangle (7.5,2.5);
+\fill[bluefill!45] (6.5,2.5) rectangle (7.5,3.5);
+\fill[bluefill!45] (6.5,3.5) rectangle (7.5,4.5);
+\fill[bluefill!45] (6.5,4.5) rectangle (7.5,5.5);
+\fill[bluefill!45] (6.5,5.5) rectangle (7.5,6.5);
+\fill[bluefill!45] (6.5,6.5) rectangle (7.5,7.5);
+\fill[bluefill!45] (7.5,0.5) rectangle (8.5,1.5);
+\fill[bluefill!45] (7.5,1.5) rectangle (8.5,2.5);
+\fill[bluefill!45] (7.5,2.5) rectangle (8.5,3.5);
+\fill[bluefill!45] (7.5,3.5) rectangle (8.5,4.5);
+\fill[bluefill!45] (7.5,4.5) rectangle (8.5,5.5);
+\fill[bluefill!45] (7.5,5.5) rectangle (8.5,6.5);
+\fill[bluefill!45] (8.5,0.5) rectangle (9.5,1.5);
+\fill[bluefill!45] (8.5,1.5) rectangle (9.5,2.5);
+\fill[bluefill!45] (8.5,2.5) rectangle (9.5,3.5);
+\fill[bluefill!45] (8.5,3.5) rectangle (9.5,4.5);
+\fill[bluefill!45] (8.5,4.5) rectangle (9.5,5.5);
+\fill[bluefill!45] (9.5,1.5) rectangle (10.5,2.5);
+\fill[bluefill!45] (9.5,2.5) rectangle (10.5,3.5);
+\fill[bluefill!45] (9.5,3.5) rectangle (10.5,4.5);
+\fill[bluefill!45] (10.5,2.5) rectangle (11.5,3.5);
+\fill[redexclfill!55] (15.5,2.5) rectangle (16.5,3.5);
+\fill[redexclfill!55] (15.5,3.5) rectangle (16.5,4.5);
+\fill[redexclfill!55] (16.5,1.5) rectangle (17.5,2.5);
+\fill[redexclfill!55] (16.5,2.5) rectangle (17.5,3.5);
+\fill[redexclfill!55] (16.5,4.5) rectangle (17.5,5.5);
+\fill[redexclfill!55] (16.5,5.5) rectangle (17.5,6.5);
+\fill[redexclfill!55] (17.5,0.5) rectangle (18.5,1.5);
+\fill[redexclfill!55] (17.5,1.5) rectangle (18.5,2.5);
+\fill[redexclfill!55] (17.5,3.5) rectangle (18.5,4.5);
+\fill[redexclfill!55] (17.5,4.5) rectangle (18.5,5.5);
+\fill[redexclfill!55] (17.5,5.5) rectangle (18.5,6.5);
+\fill[redexclfill!55] (17.5,6.5) rectangle (18.5,7.5);
+\fill[redexclfill!55] (18.5,0.5) rectangle (19.5,1.5);
+\fill[redexclfill!55] (18.5,2.5) rectangle (19.5,3.5);
+\fill[redexclfill!55] (18.5,3.5) rectangle (19.5,4.5);
+\fill[redexclfill!55] (18.5,4.5) rectangle (19.5,5.5);
+\fill[redexclfill!55] (18.5,5.5) rectangle (19.5,6.5);
+\fill[redexclfill!55] (18.5,6.5) rectangle (19.5,7.5);
+\fill[redexclfill!55] (19.5,1.5) rectangle (20.5,2.5);
+\fill[redexclfill!55] (19.5,2.5) rectangle (20.5,3.5);
+\fill[redexclfill!55] (19.5,3.5) rectangle (20.5,4.5);
+\fill[redexclfill!55] (19.5,4.5) rectangle (20.5,5.5);
+\fill[redexclfill!55] (19.5,5.5) rectangle (20.5,6.5);
+\fill[redexclfill!55] (19.5,6.5) rectangle (20.5,7.5);
+\fill[redexclfill!55] (20.5,0.5) rectangle (21.5,1.5);
+\fill[redexclfill!55] (20.5,1.5) rectangle (21.5,2.5);
+\fill[redexclfill!55] (20.5,2.5) rectangle (21.5,3.5);
+\fill[redexclfill!55] (20.5,3.5) rectangle (21.5,4.5);
+\fill[redexclfill!55] (20.5,4.5) rectangle (21.5,5.5);
+\fill[redexclfill!55] (20.5,5.5) rectangle (21.5,6.5);
+\fill[redexclfill!55] (21.5,0.5) rectangle (22.5,1.5);
+\fill[redexclfill!55] (21.5,1.5) rectangle (22.5,2.5);
+\fill[redexclfill!55] (21.5,2.5) rectangle (22.5,3.5);
+\fill[redexclfill!55] (21.5,3.5) rectangle (22.5,4.5);
+\fill[redexclfill!55] (21.5,4.5) rectangle (22.5,5.5);
+\fill[redexclfill!55] (21.5,6.5) rectangle (22.5,7.5);
+\fill[redexclfill!55] (22.5,0.5) rectangle (23.5,1.5);
+\fill[redexclfill!55] (22.5,1.5) rectangle (23.5,2.5);
+\fill[redexclfill!55] (22.5,2.5) rectangle (23.5,3.5);
+\fill[redexclfill!55] (22.5,3.5) rectangle (23.5,4.5);
+\fill[redexclfill!55] (22.5,5.5) rectangle (23.5,6.5);
+\fill[redexclfill!55] (22.5,6.5) rectangle (23.5,7.5);
+\fill[redexclfill!55] (23.5,1.5) rectangle (24.5,2.5);
+\fill[redexclfill!55] (23.5,2.5) rectangle (24.5,3.5);
+\fill[redexclfill!55] (23.5,4.5) rectangle (24.5,5.5);
+\fill[redexclfill!55] (23.5,5.5) rectangle (24.5,6.5);
+\fill[redexclfill!55] (23.5,6.5) rectangle (24.5,7.5);
+\fill[redexclfill!55] (24.5,3.5) rectangle (25.5,4.5);
+\fill[redexclfill!55] (24.5,4.5) rectangle (25.5,5.5);
+\fill[redexclfill!55] (24.5,5.5) rectangle (25.5,6.5);
+\fill[redexclfill!55] (25.5,3.5) rectangle (26.5,4.5);
+\fill[redexclfill!55] (25.5,4.5) rectangle (26.5,5.5);
+\draw[grayedge] (0,3) circle[radius=1.3pt];
+\draw[grayedge] (0,5) circle[radius=1.3pt];
+\draw[grayedge] (0,6) circle[radius=1.3pt];
+\draw[grayedge] (0,7) circle[radius=1.3pt];
+\draw[grayedge] (1,2) circle[radius=1.3pt];
+\draw[grayedge] (1,6) circle[radius=1.3pt];
+\draw[grayedge] (1,7) circle[radius=1.3pt];
+\draw[grayedge] (2,1) circle[radius=1.3pt];
+\draw[grayedge] (2,7) circle[radius=1.3pt];
+\draw[grayedge] (8,7) circle[radius=1.3pt];
+\draw[grayedge] (9,6) circle[radius=1.3pt];
+\draw[grayedge] (9,7) circle[radius=1.3pt];
+\draw[grayedge] (10,5) circle[radius=1.3pt];
+\draw[grayedge] (10,6) circle[radius=1.3pt];
+\draw[grayedge] (11,2) circle[radius=1.3pt];
+\draw[grayedge] (11,4) circle[radius=1.3pt];
+\draw[grayedge] (11,5) circle[radius=1.3pt];
+\draw[grayedge] (11,6) circle[radius=1.3pt];
+\draw[grayedge] (12,2) circle[radius=1.3pt];
+\draw[grayedge] (12,3) circle[radius=1.3pt];
+\draw[grayedge] (12,4) circle[radius=1.3pt];
+\draw[grayedge] (12,5) circle[radius=1.3pt];
+\draw[grayedge] (12,6) circle[radius=1.3pt];
+\draw[grayedge] (13,2) circle[radius=1.3pt];
+\draw[grayedge] (13,3) circle[radius=1.3pt];
+\draw[grayedge] (13,4) circle[radius=1.3pt];
+\draw[grayedge] (13,5) circle[radius=1.3pt];
+\draw[grayedge] (13,6) circle[radius=1.3pt];
+\draw[grayedge] (14,2) circle[radius=1.3pt];
+\draw[grayedge] (14,3) circle[radius=1.3pt];
+\draw[grayedge] (14,4) circle[radius=1.3pt];
+\draw[grayedge] (14,5) circle[radius=1.3pt];
+\draw[grayedge] (14,6) circle[radius=1.3pt];
+\draw[grayedge] (15,1) circle[radius=1.3pt];
+\draw[grayedge] (15,2) circle[radius=1.3pt];
+\draw[grayedge] (15,3) circle[radius=1.3pt];
+\draw[grayedge] (15,4) circle[radius=1.3pt];
+\draw[grayedge] (15,5) circle[radius=1.3pt];
+\draw[grayedge] (15,6) circle[radius=1.3pt];
+\draw[grayedge] (15,7) circle[radius=1.3pt];
+\draw[grayedge] (16,1) circle[radius=1.3pt];
+\draw[grayedge] (16,2) circle[radius=1.3pt];
+\draw[grayedge] (16,5) circle[radius=1.3pt];
+\draw[grayedge] (16,6) circle[radius=1.3pt];
+\draw[grayedge] (16,7) circle[radius=1.3pt];
+\draw[grayedge] (17,1) circle[radius=1.3pt];
+\draw[grayedge] (17,4) circle[radius=1.3pt];
+\draw[grayedge] (17,7) circle[radius=1.3pt];
+\draw[grayedge] (18,3) circle[radius=1.3pt];
+\draw[grayedge] (19,2) circle[radius=1.3pt];
+\draw[grayedge] (20,1) circle[radius=1.3pt];
+\draw[grayedge] (21,7) circle[radius=1.3pt];
+\draw[grayedge] (22,6) circle[radius=1.3pt];
+\draw[grayedge] (23,5) circle[radius=1.3pt];
+\draw[grayedge] (24,4) circle[radius=1.3pt];
+\draw[grayedge] (25,3) circle[radius=1.3pt];
+\draw[grayedge] (25,7) circle[radius=1.3pt];
+\draw[grayedge] (26,6) circle[radius=1.3pt];
+\draw[grayedge] (26,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (0,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (1,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (1,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (1,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (2,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (2,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (2,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (2,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (2,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (3,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (4,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (5,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (5,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (5,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (5,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (5,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (6,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (7,7) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (8,6) circle[radius=1.3pt];
+\fill[blueaccent!55] (9,1) circle[radius=1.3pt];
+\fill[blueaccent!55] (9,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (9,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (9,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (9,5) circle[radius=1.3pt];
+\fill[blueaccent!55] (10,2) circle[radius=1.3pt];
+\fill[blueaccent!55] (10,3) circle[radius=1.3pt];
+\fill[blueaccent!55] (10,4) circle[radius=1.3pt];
+\fill[blueaccent!55] (11,3) circle[radius=1.3pt];
+\fill[blueaccent] (4,4) circle[radius=3.2pt];
+\fill[blueaccent] (5,4) circle[radius=3.2pt];
+\fill[blueaccent] (5,5) circle[radius=3.2pt];
+\fill[blueaccent] (7,3) circle[radius=3.2pt];
+\draw[redexcl,line width=0.9pt] (15.86,2.86) -- (16.14,3.14) (15.86,3.14) -- (16.14,2.86);
+\draw[redexcl,line width=0.9pt] (15.86,3.86) -- (16.14,4.14) (15.86,4.14) -- (16.14,3.86);
+\draw[redexcl,line width=0.9pt] (16.86,1.8599999999999999) -- (17.14,2.14) (16.86,2.14) -- (17.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (16.86,2.86) -- (17.14,3.14) (16.86,3.14) -- (17.14,2.86);
+\draw[redexcl,line width=0.9pt] (16.86,4.86) -- (17.14,5.14) (16.86,5.14) -- (17.14,4.86);
+\draw[redexcl,line width=0.9pt] (16.86,5.86) -- (17.14,6.14) (16.86,6.14) -- (17.14,5.86);
+\draw[redexcl,line width=0.9pt] (17.86,0.86) -- (18.14,1.1400000000000001) (17.86,1.1400000000000001) -- (18.14,0.86);
+\draw[redexcl,line width=0.9pt] (17.86,1.8599999999999999) -- (18.14,2.14) (17.86,2.14) -- (18.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (17.86,3.86) -- (18.14,4.14) (17.86,4.14) -- (18.14,3.86);
+\draw[redexcl,line width=0.9pt] (17.86,4.86) -- (18.14,5.14) (17.86,5.14) -- (18.14,4.86);
+\draw[redexcl,line width=0.9pt] (17.86,5.86) -- (18.14,6.14) (17.86,6.14) -- (18.14,5.86);
+\draw[redexcl,line width=0.9pt] (17.86,6.86) -- (18.14,7.14) (17.86,7.14) -- (18.14,6.86);
+\draw[redexcl,line width=0.9pt] (18.86,0.86) -- (19.14,1.1400000000000001) (18.86,1.1400000000000001) -- (19.14,0.86);
+\draw[redexcl,line width=0.9pt] (18.86,2.86) -- (19.14,3.14) (18.86,3.14) -- (19.14,2.86);
+\draw[redexcl,line width=0.9pt] (18.86,3.86) -- (19.14,4.14) (18.86,4.14) -- (19.14,3.86);
+\draw[redexcl,line width=0.9pt] (18.86,4.86) -- (19.14,5.14) (18.86,5.14) -- (19.14,4.86);
+\draw[redexcl,line width=0.9pt] (18.86,5.86) -- (19.14,6.14) (18.86,6.14) -- (19.14,5.86);
+\draw[redexcl,line width=0.9pt] (18.86,6.86) -- (19.14,7.14) (18.86,7.14) -- (19.14,6.86);
+\draw[redexcl,line width=0.9pt] (19.86,1.8599999999999999) -- (20.14,2.14) (19.86,2.14) -- (20.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (19.86,2.86) -- (20.14,3.14) (19.86,3.14) -- (20.14,2.86);
+\draw[redexcl,line width=0.9pt] (19.86,3.86) -- (20.14,4.14) (19.86,4.14) -- (20.14,3.86);
+\draw[redexcl,line width=0.9pt] (19.86,4.86) -- (20.14,5.14) (19.86,5.14) -- (20.14,4.86);
+\draw[redexcl,line width=0.9pt] (19.86,5.86) -- (20.14,6.14) (19.86,6.14) -- (20.14,5.86);
+\draw[redexcl,line width=0.9pt] (19.86,6.86) -- (20.14,7.14) (19.86,7.14) -- (20.14,6.86);
+\draw[redexcl,line width=0.9pt] (20.86,0.86) -- (21.14,1.1400000000000001) (20.86,1.1400000000000001) -- (21.14,0.86);
+\draw[redexcl,line width=0.9pt] (20.86,1.8599999999999999) -- (21.14,2.14) (20.86,2.14) -- (21.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (20.86,2.86) -- (21.14,3.14) (20.86,3.14) -- (21.14,2.86);
+\draw[redexcl,line width=0.9pt] (20.86,3.86) -- (21.14,4.14) (20.86,4.14) -- (21.14,3.86);
+\draw[redexcl,line width=0.9pt] (20.86,4.86) -- (21.14,5.14) (20.86,5.14) -- (21.14,4.86);
+\draw[redexcl,line width=0.9pt] (20.86,5.86) -- (21.14,6.14) (20.86,6.14) -- (21.14,5.86);
+\draw[redexcl,line width=0.9pt] (21.86,0.86) -- (22.14,1.1400000000000001) (21.86,1.1400000000000001) -- (22.14,0.86);
+\draw[redexcl,line width=0.9pt] (21.86,1.8599999999999999) -- (22.14,2.14) (21.86,2.14) -- (22.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (21.86,2.86) -- (22.14,3.14) (21.86,3.14) -- (22.14,2.86);
+\draw[redexcl,line width=0.9pt] (21.86,3.86) -- (22.14,4.14) (21.86,4.14) -- (22.14,3.86);
+\draw[redexcl,line width=0.9pt] (21.86,4.86) -- (22.14,5.14) (21.86,5.14) -- (22.14,4.86);
+\draw[redexcl,line width=0.9pt] (21.86,6.86) -- (22.14,7.14) (21.86,7.14) -- (22.14,6.86);
+\draw[redexcl,line width=0.9pt] (22.86,0.86) -- (23.14,1.1400000000000001) (22.86,1.1400000000000001) -- (23.14,0.86);
+\draw[redexcl,line width=0.9pt] (22.86,1.8599999999999999) -- (23.14,2.14) (22.86,2.14) -- (23.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (22.86,2.86) -- (23.14,3.14) (22.86,3.14) -- (23.14,2.86);
+\draw[redexcl,line width=0.9pt] (22.86,3.86) -- (23.14,4.14) (22.86,4.14) -- (23.14,3.86);
+\draw[redexcl,line width=0.9pt] (22.86,5.86) -- (23.14,6.14) (22.86,6.14) -- (23.14,5.86);
+\draw[redexcl,line width=0.9pt] (22.86,6.86) -- (23.14,7.14) (22.86,7.14) -- (23.14,6.86);
+\draw[redexcl,line width=0.9pt] (23.86,1.8599999999999999) -- (24.14,2.14) (23.86,2.14) -- (24.14,1.8599999999999999);
+\draw[redexcl,line width=0.9pt] (23.86,2.86) -- (24.14,3.14) (23.86,3.14) -- (24.14,2.86);
+\draw[redexcl,line width=0.9pt] (23.86,4.86) -- (24.14,5.14) (23.86,5.14) -- (24.14,4.86);
+\draw[redexcl,line width=0.9pt] (23.86,5.86) -- (24.14,6.14) (23.86,6.14) -- (24.14,5.86);
+\draw[redexcl,line width=0.9pt] (23.86,6.86) -- (24.14,7.14) (23.86,7.14) -- (24.14,6.86);
+\draw[redexcl,line width=0.9pt] (24.86,3.86) -- (25.14,4.14) (24.86,4.14) -- (25.14,3.86);
+\draw[redexcl,line width=0.9pt] (24.86,4.86) -- (25.14,5.14) (24.86,5.14) -- (25.14,4.86);
+\draw[redexcl,line width=0.9pt] (24.86,5.86) -- (25.14,6.14) (24.86,6.14) -- (25.14,5.86);
+\draw[redexcl,line width=0.9pt] (25.86,3.86) -- (26.14,4.14) (25.86,4.14) -- (26.14,3.86);
+\draw[redexcl,line width=0.9pt] (25.86,4.86) -- (26.14,5.14) (25.86,5.14) -- (26.14,4.86);
+\node[above] at (5.2,7.55) {$X$ with its buffer};
+\node[above] at (21,7.55) {$E$, changed by an arbitrary $K$};
+\draw[{Stealth[length=4pt]}-{Stealth[length=4pt]}] (7,0.05) -- (16,0.05);
+\draw[densely dotted] (7,2.7) -- (7,-0.1) (16,2.6) -- (16,-0.1);
+\node[below] at (11.5,0.05) {$\operatorname{dist}(X,E)$};
+\end{tikzpicture}
+\caption{Boundary insensitivity \eqref{eq:screen}. We change the Hamiltonian on the red set $E$ by an arbitrary Hermitian operator $K$, and we compare the two Gibbs states on the blue set $X$. In the proof that (iv) implies (i) in Theorem~\ref{thm:main}, we run the sampler of the shaded buffer, the sites at distance at most $2r$ from $X$, where $r=\lfloor\operatorname{dist}(X,E)/4\rfloor$ (here $r=2$).}
+\label{fig:test}
+\end{figure}
+
+\paragraph{The sampler.}
+We use the Gaussian Gibbs sampler of \cite{CKG} in the convention of \cite[(3.5)--(3.10)]{CDL}. By the above scaling the inverse temperature is one, and each nonidentity on-site Pauli matrix has its own independent term with unit rate. Thus the generator is $n(4^q-1)$ times the one in which we divide each Pauli matrix by $\sqrt{n(4^q-1)}$ to saturate the common normalization in \cite[(1.2)]{CKG}. We recall the formulas in Section~\ref{sec:generator}. We write $\cL$ for the generator in the Heisenberg picture, $\cL_*$ for the generator on states, and $D_{\rm rel}$ for quantum relative entropy with natural logarithms. The dynamical statements (ii), (iii), and (iv) below concern only the induced Hamiltonians $D$, and not $D+K$.
+
+\paragraph{The canonical purification.}
+We regard matrices as vectors in the Hilbert--Schmidt space, that is, in the Hilbert space of a \emph{doubled} lattice in which each site carries its $q$ qubits and a conjugate copy of them. The vector $\Omega=\sqrt\sigma$ is then a purification of $\sigma$, called the canonical purification. For $D=0$ it is a product of Bell pairs, one for each qubit and its copy. As a matrix, the product of the Bell pairs at one site is the identity divided by its Hilbert--Schmidt norm, and we also call it the \emph{normalized identity vector} of this site.
+
+\begin{theorem}\label{thm:main}
+The following properties of the family are equivalent.
+\begin{enumerate}[label=(\roman*)]
+ \item Exponential screening \eqref{eq:screen}.
+ \item A uniform $L^2$ logarithmic Sobolev inequality: for all Hermitian
+ $Y$ with $\Tr Y^2=1$,
+ $D_{\rm rel}(Y^2\Vert\sigma)\le C\cE(Y)$, with the Hilbert--Schmidt
+ Dirichlet form \eqref{eq:form} below.
+ \item A uniform modified logarithmic Sobolev inequality, in the
+ entropy contraction form
+ \[
+ D_{\rm rel}(e^{t\cL_*}\rho\Vert\sigma)
+     \le e^{-ct} D_{\rm rel}(\rho\Vert\sigma)
+ \]
+ for all states and all $t\ge0$.
+ \item For every state $\rho$, $\norm{e^{t\cL_*}\rho-\sigma}_1\le\epsilon$
+ for $0<\epsilon<1$ and $t\ge C\log(2n/\epsilon)$.
+\end{enumerate}
+Under these conditions a circuit on the doubled lattice prepares the
+canonical purification from on-site Bell pairs within vector norm
+$\epsilon$, with depth and gate radii at most $C\log^k(2n/\epsilon)$ for some
+constants $C,k>0$.
+The gates are arbitrary unitaries on balls. No gate synthesis bound
+is asserted.
+\end{theorem}
+
+The constants in (ii), (iii), and (iv) are uniform over the regions. The theorem concerns this sampler, and we do not assert it for an arbitrary generator with the same invariant state. In Theorem~\ref{thm:bootstrap} we prove (ii) also on all tensor powers, uniformly in the number of copies.
+
+\paragraph{Relation to earlier work.}
+Theorem~\ref{thm:main} is an analogue, for interactions that need not commute, of the connection between equilibrium and dynamics in \cite{KB,MO1,MO2,SZ}. Our starting point is the entropy transport of Chen, Ding, and Lu \cite{CDL}. Their general criterion assumes local relaxation and a local action--energy inequality, that is, a bound by the Dirichlet form for local operators that kill $\Omega$, as in \eqref{eq:local-action}. We obtain both from the static condition \eqref{eq:screen}, and we use a path that adds sites, so we need no hypothesis at other temperatures. Rouz\'e and Stilck Fran\c ca \cite{DS} prove mixing in time $O(\log(n/\epsilon))$ for a different dynamics, which updates blocks. Their condition on finite blocks also concerns the dynamics: the updates must erase a local disturbance faster than they transmit it across the boundaries of the blocks.
+
+The closest result is in the research draft \cite{Tables}. For qubits on open cubes, it gives the analogous equivalence of boundary insensitivity and the modified inequality, including the implication from rapid mixing on all open subcubes (Tables 1--2 and pp.~2--3 and~40 there). Its sampler is the one of \cite{CKG} with a different acceptance weight (p.~37 there). The draft also gives the modified inequality with an auxiliary system that does not evolve (Appendices M--S and~Y there), discusses bounded site dimensions (Appendix~I there), and builds a localized preparation with auxiliary registers (Appendices M--O there). Some of our steps have counterparts in it: a local test for vectors of low energy (Appendix~K there, compare Lemma~\ref{lem:static}), a bound on the number of excitations by the energy ((18) and~(51) there, compare Proposition~\ref{prop:compare}), and a comparison of the dynamics on a buffer ((23) there, compare \eqref{eq:buffer}). Thus there is substantial overlap, and we make no priority claim for the common conclusions or for these steps.
+
+Our argument uses no result of \cite{Tables}. It treats families closed under all induced restrictions, and it includes an explicit $L^2$ entropy bound for Hermitian amplitudes on all tensor powers and a preparation on just the doubled system. In Section~\ref{sec:discussion} we compare the two settings in more detail.
+
+\paragraph{Idea of the proof.}
+The implications from (ii) and (iii) to (iv) are standard, and we obtain (i) from (iv) with the buffer in Figure~\ref{fig:test} (Section~\ref{sec:reverse}). The main work is the step from (i) to (ii) and (iii). For it we build the system one site at a time, always at the same temperature, and we follow $\Omega$.
+
+\emph{A local test.} Suppose that a vector $Y$ has very low energy near a site, where the energy is the Dirichlet form of the sampler. In Lemma~\ref{lem:static} we prove that the density $YY^*$ is close to a Gibbs state of $D-K$, where $K$ acts only far from the site, and by \eqref{eq:screen} it is then close to $\sigma$ near the site.
+
+\emph{The first transport.} When we add a site, the change of $\Omega$ is $A\Omega$, where $A$ is a Hermitian operator localized near the new site. By the local test, $A$ is small on vectors of low energy, so we can write $A$ in terms of operators that kill $\Omega$. Hence we can replace $A$ by a skew-adjoint operator that has the same action on $\Omega$ and is still localized near the new site (Lemma~\ref{lem:lift}). We insert the sites in sparse classes, so that the localization survives an arbitrarily long sequence of insertions (Lemma~\ref{lem:sparse}), and we obtain a quasi-local unitary $U$ that takes a product of Bell pairs to $\Omega$ (Theorem~\ref{thm:transport}).
+
+\emph{Splitting the entropy.} In the coordinates given by $U$ the vector $\Omega$ is a product. For any other vector we count the excited sites, that is, the sites at which it differs from this product, and we control their number by the energy (Proposition~\ref{prop:compare}). We split the vector at one site after another into its unexcited and its excited part and control the entropy at each step (Lemmas~\ref{lem:gradient} and~\ref{lem:hessian}). Thus we obtain a logarithmic Sobolev inequality with a polylogarithmic loss in the volume (Proposition~\ref{prop:poly}).
+
+\emph{The second transport.} On a ball of radius $R$ the loss is only a power of $\log R$, so local observables still relax rapidly (Lemma~\ref{lem:relax}). By the method of \cite{CDL} we use this relaxation to construct a second transport, for which we have an identity for the change of the entropy at each insertion. In that identity the contribution of the jumps at a site $y$ decays with the distance from $y$ to the inserted site. We move all changes to the final system, where the sum over the insertions converges for each $y$. So the total change is at most a constant times the final energy, and the loss disappears (Theorem~\ref{thm:bootstrap}). The same constant works on all tensor powers of the system, so we also obtain (iii). We need two transports, since the entropy identity is not available for an arbitrary localized unitary.
+
+\paragraph{Organization.}
+In Sections~\ref{sec:generator} and~\ref{sec:local} we fix the notation and the local estimates. In Sections~\ref{sec:static} to~\ref{sec:reverse} we follow the order above, and in Section~\ref{sec:discussion} we compare our result with \cite{Tables} and ask open questions. The longer proofs are in Appendices~\ref{app:local} to~\ref{app:entropy}, where an equation carries the number of the section to which it belongs.
+\subsection{The generator and the parent operator}
+\label{sec:generator}
+
+We identify matrices on the physical Hilbert space $\cH$ with vectors in its Hilbert--Schmidt space, where we group each site with its conjugate copy. The inner product is $\Tr X^*Y$. Unsubscripted norms on operators are operator norms on the indicated space. We write
+$\alpha_w(O)=e^{wD}Oe^{-wD}$ and $\ad_D(O)=[D,O]$.
+We call an on-site Pauli matrix a \emph{letter}. For a letter $u$ at $x$ we put
+\[
+ J_{x,u}(z)=\frac{(2/\pi)^{1/4}}{\sqrt{2\pi}}
+ \int_{\mathbb R}e^{-t^2-izt}\alpha_{it}(u)\,dt,\;
+ \gamma(z)=e^{-(z+1)^2/2},\;
+ R_{x,u}=\int\gamma(z)J_{x,u}(z)^*J_{x,u}(z)\,dz.
+\]
+We may suppress $x$. With $R=\sum_{x,u}R_{x,u}$ and
+$H_c=(i/2)\tanh(\ad_D/4)R$ the Schr\"odinger generator is
+\[
+ \cL_*(\rho)=-i[H_c,\rho]+\sum_{x,u}
+     \int\gamma(z)J_{x,u}(z)\rho J_{x,u}(z)^*\,dz
+          -\tfrac12\{R,\rho\}.
+\]
+In all sums over jumps we use the nonidentity Pauli matrices. We call $J_{x,u}(z)$ a \emph{filtered letter}, and by linearity we also use its formula for general one-site operators. With $\Gamma_\sigma(Y)=\sigma^{1/2}Y\sigma^{1/2}$, the positive parent operator $\cA=-\Gamma_\sigma^{1/2}\cL\Gamma_\sigma^{-1/2}$ has the form \cite[Lemma 3.1]{CDL}
+\begin{align}
+ \cE(Y)&=\langle Y,\cA Y\rangle=\sum_x\cE_x(Y),&
+ \cE_x(Y)&=\sum_u\int\norm{\mathsf B_{x,u}(v,z)Y}_2^2\,d\mu(v,z),
+ \label{eq:form}\\
+ \mathsf B_{x,u}(v,z)Y
+ &=\alpha_{iv}(J_{x,u}(z))Y-Y\alpha_{iv+1/2}(J_{x,u}(z)),&
+ d\mu&=\gamma(z)\operatorname{sech}(2\pi v)\,dv\,dz .\notag
+\end{align}
+We write $\cE_B=\sum_{x\in B}\cE_x$. Every $\mathsf B_{x,u}(v,z)$ kills
+$\Omega$. In Appendix~\ref{app:local} we verify \eqref{eq:form} for each letter $u$ separately,
+so detailed balance and stationarity also hold for each letter separately, for every
+finite Hermitian $D$. Later we use this for single sites, even when a distant part of $D$ is large.
+
+\subsection{Local estimates}\label{sec:local}
+
+We record the locality statements that we need when an exterior term may be
+large. By a supported approximation of a superoperator on a ball we mean a map on the ball, tensored with the identity map on its complement. In bounds on Heisenberg maps we use the completely bounded operator norm, which allows an idle matrix factor of any size.
+For a site $x$ we regard the annihilators $\mathsf B_{x,u}(v,z)$ together as one operator, with
+values in the direct integral over $(u,v,z)$, and we call it the \emph{column of annihilators} at $x$.
+The \emph{coherent correction} is the term with $H_c$.
+
+\begin{lemma}\label{lem:local}
+For the bounded interactions above:
+\begin{enumerate}[label=(\alph*)]
+\item The column of annihilators at $x$ has uniformly bounded norm,
+and cutting $D$ to $B_x(r)$ in its definition gives error at most
+$C e^{-c r}$, even in the norm
+$(\sum_u\int\norm{\mathsf B_{x,u}(v,z)}^2d\mu)^{1/2}$
+applied to the differences.
+\item Let $\cL_x[D]$ denote the Heisenberg contribution at $x$,
+including its coherent correction. It has a uniformly bounded norm.
+For $K$ supported outside $B_x(r)$, the difference between
+$\cL_x[D+K]$ and $\cL_x[D_{B_x(r)}]$ has norm at most $C e^{-c r}$,
+where $D_B$ denotes the induced Hamiltonian on $B$.
+\item The Heisenberg evolution has a finite
+propagation estimate. For $O$ supported on $X$ and a site $y$,
+\[
+ \sup_{W_y}\norm{[e^{t\cL}O,W_y]}
+ \le C\norm O \sum_{z\in X}e^{Ct-c\,\mathrm{dist}(z,y)},
+\]
+where $W_y$ runs over the unitaries on the site $y$.
+The same bound holds for the ordinary Hamiltonian evolution with
+$|t|$ in place of $t$.
+\end{enumerate}
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{app:local}, with Duhamel's formula and the Lieb--Robinson bound
+\cite{LR}. The estimates in (b) are uniform in $K$, since a term outside the ball enters them
+only through a unitary conjugation, which does not change norms.
+
+\section{A local test for equilibrium and stability under one insertion}\label{sec:static}
+
+For a set of sites $B$ let $d_B=2^{q|B|}$ and let
+$\mathcal T_B(M)=d_B^{-1} I_B\otimes\Tr_B M$ be the normalized partial trace
+with the identity restored. It is the average of the conjugations by the $d_B^2$ Pauli words on $B$, and in particular for $M\ge0$ we have
+\begin{equation}\label{eq:twirlorder}
+ M\le d_B^2\,\mathcal T_B(M).
+\end{equation}
+We write $B^+$ for the union of $B$ and the supports of all interaction terms meeting $B$.
+It has at most $C|B|$ sites.
+
+\begin{lemma}[Local logarithm test]\label{lem:static}
+There are constants $c,c_0>0$ and $L_0<\infty$ with the following property.
+Suppose $L\ge L_0$, $1\le b=|B|\le c_0 L$, $\|Y\|_2=1$ and
+$\cE_B(Y)\le e^{-L^6}$. Put
+\[
+ \nu=YY^*,\qquad \varepsilon=e^{-L^4},\qquad
+ \rho=(1-2\varepsilon)\nu+\varepsilon\mathcal T_{B^+}(\nu)
+                    +\varepsilon I/\dim\cH .
+\]
+Then
+\begin{equation}\label{eq:logw}
+ T=\log\rho+D,\qquad W=T-\mathcal T_B(T),\qquad
+ \|W\rho\|_1\le e^{-cL}.
+\end{equation}
+Moreover there is a Hermitian $K$ supported on $B^c$ such that
+\begin{equation}\label{eq:gibbsapprox}
+ \left\|\nu-\frac{e^{-D+K}}{\Tr e^{-D+K}}\right\|_1\le e^{-cL}.
+\end{equation}
+All constants are uniform over the prescribed local interaction bounds.
+\end{lemma}
+
+\paragraph{Idea of the proof.}
+Suppose first that $\cE_B(Y)=0$ and that $\nu=YY^*$ is invertible. Then all annihilators in
+\eqref{eq:form} at the sites of $B$ kill $Y$, and for every Pauli matrix $u$ on a site of $B$ we have
+\[
+ \alpha_{iv}(u)\,\nu=\nu\,\alpha_{1+iv}(u)\qquad(v\in\mathbb R).
+\]
+Hence $\log\nu+D$ commutes with every operator on $B$, so it is an operator $K$ on $B^c$, and we see that $\nu=e^{-D+K}$ is a Gibbs state in which only the exterior of $B$ has changed.
+
+The lemma is a quantitative version of this argument. The regularized state $\rho$ has a logarithm that we can control at the scale $L^4$. We have the relation above only up to an error $e^{-cL^4}$ and only for $|v|\le L^3$, but with a contour integral in the strip $0\le\Re w\le1$ we deduce that $\norm{[T,U]\rho}_1\le e^{-cL}$ for every Pauli word $U$ on $B$. The average over $U$ gives \eqref{eq:logw}. For \eqref{eq:gibbsapprox} we let $K$ be the exterior part of $T$ minus a penalty whose expectation in $\rho$
+is small. We choose the penalty such that $-D+K\le\log\rho$, and we compare the two states by their relative entropy. The proof is in Appendix~\ref{app:static}.
+
+\begin{lemma}[One insertion]\label{lem:defect}
+Assume \eqref{eq:screen} on the induced regions at the given temperature.
+It continues to hold, with uniform changed constants, upon adding $sV$ to an
+induced Hamiltonian $D$, for $|s|\le1$ and any Hermitian $V$ of bounded norm
+supported in a ball of fixed radius about one site $y$.
+In particular it holds throughout the interpolation of the terms incident on a single site.
+\end{lemma}
+
+\paragraph{Idea of the proof.}
+If $y$ is close to $E$, then we compare both states with $\sigma(D)$ by \eqref{eq:screen}. If $y$ is far from
+$E$, then we use quantum belief propagation \cite{Hastings}: there is an operator $O_s$, bounded together with
+its inverse, such that
+\[
+ e^{-(D+K+sV)}=O_s\,e^{-(D+K)}\,O_s^* .
+\]
+Up to an exponentially small error, $O_s$ acts only near $y$ and does not depend on $K$, so we can move the insertion into the observable and apply \eqref{eq:screen} to the original system. The proof is in
+Appendix~\ref{app:static}.
+
+\section{Transport by inserting sites}\label{sec:transport}
+
+The static estimate controls expectation values. We first turn it into an operator on the doubled space, and then we control products of these operators over an arbitrarily large number of sites. We use no bound on a path that is obtained by rescaling the entire Hamiltonian.
+
+\subsection{Ordered products}
+
+\begin{lemma}\label{lem:sparse}
+Suppose a unitary $V_x$ at site $x$ admits unitary approximants on
+$B_x(r)$ with errors at most $C e^{-c r^\theta}$, $0<\theta\le1$.
+Within a set of sites of sufficiently large constant separation use each
+$V_x$ at most once, in any order. Conjugation by the product, its inverse
+or any consecutive part takes an operator $O$ supported on $S$ to one
+approximable on the $r$-neighborhood of $S$ with error
+$C' |S|\norm O e^{-c' r^\theta}$. The same holds for any fixed number
+of such sets, with new constants. If instead the errors decay faster than
+every power with uniform constants, the separation can be fixed for an
+arbitrarily prescribed output power, with polynomial decay of that order.
+All statements hold on the doubled lattice as well.
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{app:transport}. For an operator $O$ we record the norms of its commutators with
+unitaries on each single site. When we conjugate by one $V_x$, the new list is at most the old list multiplied by the identity plus a matrix of rank one that is concentrated near $x$. If the centers are well separated, then we can sum the products of these corrections as a convergent geometric series, whatever the order. In our application suitable balls around the
+centers of one class are disjoint (Figure~\ref{fig:insert}).
+
+If a generator has an integrable uniform local norm and the indicated tails over a unit time interval, then we obtain such unitaries from it by truncation and Duhamel's formula. We can also apply the lemma to operators already localized about one center, if we split them into supported increments and absorb the polynomial volume factors. For a family in an integrated squared operator norm this follows by the same estimates and Minkowski's inequality.
+
+\subsection{A local infinitesimal change}
+
+We insert the interaction terms that contain a site $x$ by $D(s)=D(0)+sV$,
+$0\le s\le1$, where $V$ is Hermitian and supported in a fixed ball of $x$, and
+$\norm V\le J$. By Lemma~\ref{lem:defect} we have screening uniformly along this insertion.
+Throughout the paper, a Hamiltonian \emph{with one defect}, or with a single defect, is an induced
+Hamiltonian in which the terms that contain one chosen site are multiplied by a number
+$s\in[0,1]$. Its restriction to a smaller region again has one defect if the region contains
+the chosen site, and otherwise it is an induced Hamiltonian. We keep a site that is not yet coupled as a maximally mixed factor. Equivalently, we work on the active region, which
+includes the site that we add, and we extend the unitary by the identity. Differentiation of the normalized exponential gives
+\[
+ \partial_s\Omega=A\Omega,\qquad A(Y)=\tfrac12(\Theta Y+Y\Theta),\quad
+ \Theta=-\frac{2\tanh(\ad_D/4)}{\ad_D}V+\tfrac12\Tr(\sigma V)I .
+\]
+Indeed the off-diagonal divided difference of $e^{-D/2}$, divided
+by the arithmetic mean of the two corresponding eigenvalues of
+$e^{-D/2}$, equals the indicated multiplier, with value $-1/2$
+at zero. In particular $\Tr(\sigma\Theta)=0$.
+The operator $\Theta$ is uniformly exponentially localized at $x$. To see this, we use $2\tanh(u/4)/u=\frac12\int_0^1\operatorname{sech}^2(tu/4)\,dt$. The real-time kernel of $\operatorname{sech}^2(u/4)$ is integrable with an exponential moment, by shifting the Fourier integral a fixed distance inside its analytic strip, and we keep that bound when we contract the time argument. We then apply the finite-range propagation estimate of Lemma~\ref{lem:local} at short times and the exponential tail at long times.
+
+We need the same low-energy bound for the left and for the right term of $A$. In matrix notation the involution $\mathcal J(Y)=Y^*$ is antiunitary, and the local Dirichlet energies are invariant under $\mathcal J$, since each on-site generator is separately KMS-symmetric and adjoint-preserving, as is its weighted version. Thus we can apply Lemma~\ref{lem:static} both to $Y$ and to $Y^*$.
+We write $\mathsf B_{\le R}$ for the column of all annihilators centered in $B_x(R)$, including the integrations. If $a$ is sufficiently large, then
+\begin{equation}\label{eq:local-compression}
+ \norm Y_2=1,\quad \norm{\mathsf B_{\le R}Y}\le 3\delta_R,\qquad
+ \delta_R=e^{-a R^{6d}}
+ \quad\Longrightarrow\quad
+ |\langle Y,A Y\rangle|\le C e^{-c R}.
+\end{equation}
+To see this, we use $L=C_0R^d$ in Lemma~\ref{lem:static} and approximate $\Theta$ on the
+half-radius ball. By screening, the error there is at most an exponential times a fixed polynomial in $R$, even if the remaining exterior Hamiltonian is large. If the ball fills the region, then the exterior operator is a scalar. The constants are uniform in the insertion.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.52cm,y=0.52cm,font=\small]
+\begin{scope}\clip (-0.6,0.4) rectangle (27.6,7.6);
+\fill[greennewfill!55] (6.25,4) -- (3,7.25) -- (-0.25,4) -- (3,0.75) -- cycle;
+\fill[greennewfill!55] (13.25,4) -- (10,7.25) -- (6.75,4) -- (10,0.75) -- cycle;
+\fill[greennewfill!55] (20.25,4) -- (17,7.25) -- (13.75,4) -- (17,0.75) -- cycle;
+\fill[greennewfill!55] (27.25,4) -- (24,7.25) -- (20.75,4) -- (24,0.75) -- cycle;
+\draw[greennew,line width=0.7pt] (6.25,4) -- (3,7.25) -- (-0.25,4) -- (3,0.75) -- cycle;
+\draw[greennew,line width=0.7pt] (13.25,4) -- (10,7.25) -- (6.75,4) -- (10,0.75) -- cycle;
+\draw[greennew,line width=0.7pt] (20.25,4) -- (17,7.25) -- (13.75,4) -- (17,0.75) -- cycle;
+\draw[greennew,line width=0.7pt] (27.25,4) -- (24,7.25) -- (20.75,4) -- (24,0.75) -- cycle;
+\end{scope}
+\draw[grayedge] (0,5) circle[radius=1.5pt];
+\draw[grayedge] (0,6) circle[radius=1.5pt];
+\draw[grayedge] (1,5) circle[radius=1.5pt];
+\draw[grayedge] (1,6) circle[radius=1.5pt];
+\draw[grayedge] (2,5) circle[radius=1.5pt];
+\draw[grayedge] (2,6) circle[radius=1.5pt];
+\draw[grayedge] (3,5) circle[radius=1.5pt];
+\draw[grayedge] (3,6) circle[radius=1.5pt];
+\draw[grayedge] (4,4) circle[radius=1.5pt];
+\draw[grayedge] (4,5) circle[radius=1.5pt];
+\draw[grayedge] (4,6) circle[radius=1.5pt];
+\draw[grayedge] (5,4) circle[radius=1.5pt];
+\draw[grayedge] (5,5) circle[radius=1.5pt];
+\draw[grayedge] (5,6) circle[radius=1.5pt];
+\draw[grayedge] (6,4) circle[radius=1.5pt];
+\draw[grayedge] (6,5) circle[radius=1.5pt];
+\draw[grayedge] (6,6) circle[radius=1.5pt];
+\draw[grayedge] (7,5) circle[radius=1.5pt];
+\draw[grayedge] (7,6) circle[radius=1.5pt];
+\draw[grayedge] (8,5) circle[radius=1.5pt];
+\draw[grayedge] (8,6) circle[radius=1.5pt];
+\draw[grayedge] (9,5) circle[radius=1.5pt];
+\draw[grayedge] (9,6) circle[radius=1.5pt];
+\draw[grayedge] (10,5) circle[radius=1.5pt];
+\draw[grayedge] (10,6) circle[radius=1.5pt];
+\draw[grayedge] (11,4) circle[radius=1.5pt];
+\draw[grayedge] (11,5) circle[radius=1.5pt];
+\draw[grayedge] (11,6) circle[radius=1.5pt];
+\draw[grayedge] (12,4) circle[radius=1.5pt];
+\draw[grayedge] (12,5) circle[radius=1.5pt];
+\draw[grayedge] (12,6) circle[radius=1.5pt];
+\draw[grayedge] (13,4) circle[radius=1.5pt];
+\draw[grayedge] (13,5) circle[radius=1.5pt];
+\draw[grayedge] (13,6) circle[radius=1.5pt];
+\draw[grayedge] (14,5) circle[radius=1.5pt];
+\draw[grayedge] (14,6) circle[radius=1.5pt];
+\draw[grayedge] (15,5) circle[radius=1.5pt];
+\draw[grayedge] (15,6) circle[radius=1.5pt];
+\draw[grayedge] (16,5) circle[radius=1.5pt];
+\draw[grayedge] (16,6) circle[radius=1.5pt];
+\draw[grayedge] (17,5) circle[radius=1.5pt];
+\draw[grayedge] (17,6) circle[radius=1.5pt];
+\draw[grayedge] (18,4) circle[radius=1.5pt];
+\draw[grayedge] (18,5) circle[radius=1.5pt];
+\draw[grayedge] (18,6) circle[radius=1.5pt];
+\draw[grayedge] (19,4) circle[radius=1.5pt];
+\draw[grayedge] (19,5) circle[radius=1.5pt];
+\draw[grayedge] (19,6) circle[radius=1.5pt];
+\draw[grayedge] (20,4) circle[radius=1.5pt];
+\draw[grayedge] (20,5) circle[radius=1.5pt];
+\draw[grayedge] (20,6) circle[radius=1.5pt];
+\draw[grayedge] (21,5) circle[radius=1.5pt];
+\draw[grayedge] (21,6) circle[radius=1.5pt];
+\draw[grayedge] (22,5) circle[radius=1.5pt];
+\draw[grayedge] (22,6) circle[radius=1.5pt];
+\draw[grayedge] (23,5) circle[radius=1.5pt];
+\draw[grayedge] (23,6) circle[radius=1.5pt];
+\draw[grayedge] (24,5) circle[radius=1.5pt];
+\draw[grayedge] (24,6) circle[radius=1.5pt];
+\draw[grayedge] (25,4) circle[radius=1.5pt];
+\draw[grayedge] (25,5) circle[radius=1.5pt];
+\draw[grayedge] (25,6) circle[radius=1.5pt];
+\draw[grayedge] (26,4) circle[radius=1.5pt];
+\draw[grayedge] (26,5) circle[radius=1.5pt];
+\draw[grayedge] (26,6) circle[radius=1.5pt];
+\draw[grayedge] (27,4) circle[radius=1.5pt];
+\draw[grayedge] (27,5) circle[radius=1.5pt];
+\draw[grayedge] (27,6) circle[radius=1.5pt];
+\fill[ink] (0,1) circle[radius=1.9pt];
+\fill[ink] (0,2) circle[radius=1.9pt];
+\fill[ink] (0,3) circle[radius=1.9pt];
+\fill[ink] (0,4) circle[radius=1.9pt];
+\fill[ink] (0,7) circle[radius=1.9pt];
+\fill[ink] (1,1) circle[radius=1.9pt];
+\fill[ink] (1,2) circle[radius=1.9pt];
+\fill[ink] (1,3) circle[radius=1.9pt];
+\fill[ink] (1,4) circle[radius=1.9pt];
+\fill[ink] (1,7) circle[radius=1.9pt];
+\fill[ink] (2,1) circle[radius=1.9pt];
+\fill[ink] (2,2) circle[radius=1.9pt];
+\fill[ink] (2,3) circle[radius=1.9pt];
+\fill[ink] (2,4) circle[radius=1.9pt];
+\fill[ink] (2,7) circle[radius=1.9pt];
+\fill[ink] (3,1) circle[radius=1.9pt];
+\fill[ink] (3,2) circle[radius=1.9pt];
+\fill[ink] (3,3) circle[radius=1.9pt];
+\fill[ink] (3,7) circle[radius=1.9pt];
+\fill[ink] (4,1) circle[radius=1.9pt];
+\fill[ink] (4,2) circle[radius=1.9pt];
+\fill[ink] (4,3) circle[radius=1.9pt];
+\fill[ink] (4,7) circle[radius=1.9pt];
+\fill[ink] (5,1) circle[radius=1.9pt];
+\fill[ink] (5,2) circle[radius=1.9pt];
+\fill[ink] (5,3) circle[radius=1.9pt];
+\fill[ink] (5,7) circle[radius=1.9pt];
+\fill[ink] (6,1) circle[radius=1.9pt];
+\fill[ink] (6,2) circle[radius=1.9pt];
+\fill[ink] (6,3) circle[radius=1.9pt];
+\fill[ink] (6,7) circle[radius=1.9pt];
+\fill[ink] (7,1) circle[radius=1.9pt];
+\fill[ink] (7,2) circle[radius=1.9pt];
+\fill[ink] (7,3) circle[radius=1.9pt];
+\fill[ink] (7,4) circle[radius=1.9pt];
+\fill[ink] (7,7) circle[radius=1.9pt];
+\fill[ink] (8,1) circle[radius=1.9pt];
+\fill[ink] (8,2) circle[radius=1.9pt];
+\fill[ink] (8,3) circle[radius=1.9pt];
+\fill[ink] (8,4) circle[radius=1.9pt];
+\fill[ink] (8,7) circle[radius=1.9pt];
+\fill[ink] (9,1) circle[radius=1.9pt];
+\fill[ink] (9,2) circle[radius=1.9pt];
+\fill[ink] (9,3) circle[radius=1.9pt];
+\fill[ink] (9,4) circle[radius=1.9pt];
+\fill[ink] (9,7) circle[radius=1.9pt];
+\fill[ink] (10,1) circle[radius=1.9pt];
+\fill[ink] (10,2) circle[radius=1.9pt];
+\fill[ink] (10,3) circle[radius=1.9pt];
+\fill[ink] (10,7) circle[radius=1.9pt];
+\fill[ink] (11,1) circle[radius=1.9pt];
+\fill[ink] (11,2) circle[radius=1.9pt];
+\fill[ink] (11,3) circle[radius=1.9pt];
+\fill[ink] (11,7) circle[radius=1.9pt];
+\fill[ink] (12,1) circle[radius=1.9pt];
+\fill[ink] (12,2) circle[radius=1.9pt];
+\fill[ink] (12,3) circle[radius=1.9pt];
+\fill[ink] (12,7) circle[radius=1.9pt];
+\fill[ink] (13,1) circle[radius=1.9pt];
+\fill[ink] (13,2) circle[radius=1.9pt];
+\fill[ink] (13,3) circle[radius=1.9pt];
+\fill[ink] (13,7) circle[radius=1.9pt];
+\fill[ink] (14,1) circle[radius=1.9pt];
+\fill[ink] (14,2) circle[radius=1.9pt];
+\fill[ink] (14,3) circle[radius=1.9pt];
+\fill[ink] (14,4) circle[radius=1.9pt];
+\fill[ink] (14,7) circle[radius=1.9pt];
+\fill[ink] (15,1) circle[radius=1.9pt];
+\fill[ink] (15,2) circle[radius=1.9pt];
+\fill[ink] (15,3) circle[radius=1.9pt];
+\fill[ink] (15,4) circle[radius=1.9pt];
+\fill[ink] (15,7) circle[radius=1.9pt];
+\fill[ink] (16,1) circle[radius=1.9pt];
+\fill[ink] (16,2) circle[radius=1.9pt];
+\fill[ink] (16,3) circle[radius=1.9pt];
+\fill[ink] (16,4) circle[radius=1.9pt];
+\fill[ink] (16,7) circle[radius=1.9pt];
+\fill[ink] (17,1) circle[radius=1.9pt];
+\fill[ink] (17,2) circle[radius=1.9pt];
+\fill[ink] (17,3) circle[radius=1.9pt];
+\fill[ink] (17,7) circle[radius=1.9pt];
+\fill[ink] (18,1) circle[radius=1.9pt];
+\fill[ink] (18,2) circle[radius=1.9pt];
+\fill[ink] (18,3) circle[radius=1.9pt];
+\fill[ink] (18,7) circle[radius=1.9pt];
+\fill[ink] (19,1) circle[radius=1.9pt];
+\fill[ink] (19,2) circle[radius=1.9pt];
+\fill[ink] (19,3) circle[radius=1.9pt];
+\fill[ink] (19,7) circle[radius=1.9pt];
+\fill[ink] (20,1) circle[radius=1.9pt];
+\fill[ink] (20,2) circle[radius=1.9pt];
+\fill[ink] (20,3) circle[radius=1.9pt];
+\fill[ink] (20,7) circle[radius=1.9pt];
+\fill[ink] (21,1) circle[radius=1.9pt];
+\fill[ink] (21,2) circle[radius=1.9pt];
+\fill[ink] (21,3) circle[radius=1.9pt];
+\fill[ink] (21,4) circle[radius=1.9pt];
+\fill[ink] (21,7) circle[radius=1.9pt];
+\fill[ink] (22,1) circle[radius=1.9pt];
+\fill[ink] (22,2) circle[radius=1.9pt];
+\fill[ink] (22,3) circle[radius=1.9pt];
+\fill[ink] (22,4) circle[radius=1.9pt];
+\fill[ink] (22,7) circle[radius=1.9pt];
+\fill[ink] (23,1) circle[radius=1.9pt];
+\fill[ink] (23,2) circle[radius=1.9pt];
+\fill[ink] (23,3) circle[radius=1.9pt];
+\fill[ink] (23,4) circle[radius=1.9pt];
+\fill[ink] (23,7) circle[radius=1.9pt];
+\fill[ink] (24,1) circle[radius=1.9pt];
+\fill[ink] (24,2) circle[radius=1.9pt];
+\fill[ink] (24,3) circle[radius=1.9pt];
+\fill[ink] (24,7) circle[radius=1.9pt];
+\fill[ink] (25,1) circle[radius=1.9pt];
+\fill[ink] (25,2) circle[radius=1.9pt];
+\fill[ink] (25,3) circle[radius=1.9pt];
+\fill[ink] (25,7) circle[radius=1.9pt];
+\fill[ink] (26,1) circle[radius=1.9pt];
+\fill[ink] (26,2) circle[radius=1.9pt];
+\fill[ink] (26,3) circle[radius=1.9pt];
+\fill[ink] (26,7) circle[radius=1.9pt];
+\fill[ink] (27,1) circle[radius=1.9pt];
+\fill[ink] (27,2) circle[radius=1.9pt];
+\fill[ink] (27,3) circle[radius=1.9pt];
+\fill[ink] (27,7) circle[radius=1.9pt];
+\fill[greennew] (3,4) circle[radius=3.4pt];
+\fill[greennew] (10,4) circle[radius=3.4pt];
+\fill[greennew] (17,4) circle[radius=3.4pt];
+\fill[greennew] (24,4) circle[radius=3.4pt];
+\end{tikzpicture}
+\caption{Insertion of the sites in sparse classes. The filled sites are already part of the system. We now insert the green sites, which form one class, here the sites with given coordinates modulo $7$. The open circles are inserted later. Up to a small error, each insertion changes $\Omega$ by a unitary on the ball around its site. The balls of one class are disjoint, and the number of classes does not depend on the volume. In Section~\ref{sec:reverse} we use larger balls and more classes.}
+\label{fig:insert}
+\end{figure}
+
+\begin{lemma}\label{lem:lift}
+There is a continuous skew-adjoint generator $G(s)$ preserving Hermiticity
+with $G(s)\Omega(s)=\partial_s\Omega(s)$, uniformly approximable on
+$B_x(r)$ in operator norm with errors $C e^{-c r^{1/(6d)}}$.
+\end{lemma}
+
+\paragraph{Idea of the proof.}
+If $K\Omega=0$, then the Hermitian operator $(K+K^*)/2$ and the skew-adjoint operator $(K^*-K)/2$ act on
+$\Omega$ in the same way. So we want to write $A$ as a sum of operators $(K_R+K_R^*)/2$ with $K_R\Omega=0$.
+By \eqref{eq:local-compression}, $A$ is small on the vectors of low energy in $B_x(R)$. The rest of $A$ contains
+the column of annihilators as a factor, and we collect it in $K_R$. What remains has norm at most $Ce^{-cR}$,
+and we repeat this step for $R=R_0,2R_0,4R_0,\ldots$.
+
+\begin{proof}
+We use the radii $R=R_0,2R_0,4R_0,\ldots$ with $R_0$ sufficiently large.
+We use a supported column $\widetilde{\mathsf B}_{\le R}$ within $\delta_R^4$ of
+$\mathsf B_{\le R}$, by cutting each term to the ball $B_x(MR^{6d})$ with a
+sufficiently large fixed $M$. These approximations can be continuous
+in $s$ by the integral representation. We put
+$L_R=\widetilde{\mathsf B}_{\le R}^*\widetilde{\mathsf B}_{\le R}$ and
+$P_R=\psi(L_R/\delta_R^2)$ for a continuous function valued in
+$[0,1]$, equal to one on $[0,1]$ and zero on $[4,\infty)$.
+Then
+\[
+ I-P_R=C_R\widetilde{\mathsf B}_{\le R},\qquad
+ C_R=\frac{1-\psi(L_R/\delta_R^2)}{L_R}\widetilde{\mathsf B}_{\le R}^*,
+ \qquad \norm{C_R}\le\delta_R^{-1}.
+\]
+We set the quotient to zero at zero. These are local operators, if we allow the column index as an auxiliary space.
+The range of $P_R$ satisfies \eqref{eq:local-compression}, so that
+$\norm{P_R A P_R}\le C e^{-cR}$.
+
+We begin with $H=A$. At step $R$ we use the current Hermitian residual $H$ and
+form
+\[
+ K_R=(I+P_R)H C_R \mathsf B_{\le R},\qquad H_{\rm new}=H-\tfrac12(K_R+K_R^*).
+\]
+We use the \emph{exact} last column, so $K_R\Omega=0$. When we replace it temporarily by $\widetilde{\mathsf B}_{\le R}$, we change $K_R$ by at most $2\norm H\delta_R^3$ and have the identity
+\[
+ \operatorname{Re}((I+P_R)H(I-P_R))=H-P_R H P_R,
+ \qquad \operatorname{Re}K=(K+K^*)/2.
+\]
+Consequently $\norm{K_R}\le 3\norm H$ and
+\begin{equation}\label{eq:residual}
+ \norm{H_{\rm new}}\le C e^{-cR}+2\norm H\delta_R^3
+   + 6\delta_R\sum_{S<R}\delta_S^{-1}\norm{H_{\mathrm{before}\ S}} .
+\end{equation}
+Indeed, in $P_R H P_R$ we expand the residual in all preceding
+subtractions. Their rightmost columns obey
+$\norm{\mathsf B_{\le S} P_R}\le\norm{\mathsf B_{\le R} P_R}\le 3\delta_R$.
+The ratio $\delta_R/\delta_{R/2}$ decreases exponentially in $R^{6d}$. For large $R_0$ the coefficient of the maximum prior norm is less than $1/2$. By induction we first have a uniform bound, and then by \eqref{eq:residual} the bound $C'e^{-c'R}$ after the step.
+
+The locality of the construction follows if we compare the recursion with the same recursion on a
+ball $B_x(r)$, with $r$ at least a large multiple of $R^{6d}$. We give the estimate in Appendix~\ref{app:transport}.
+
+Finally $G_0=\sum_R (K_R^*-K_R)/2$ is uniformly norm convergent, continuous, and skew-adjoint. On $\Omega$ this sum equals $A\Omega$ by telescoping. We now replace $G_0$ by $(G_0+\mathcal J G_0\mathcal J)/2$. This preserves the identity and the locality, and it gives the required real structure.
+\end{proof}
+
+\begin{theorem}\label{thm:transport}
+Under \eqref{eq:screen} there is a Hermiticity-preserving doubled unitary
+$U$ taking the product of normalized on-site identity vectors to
+$\Omega$. Both conjugations have the stretched exponential locality of
+Lemma~\ref{lem:sparse} with uniform constants. This holds also for one
+partial insertion.
+\end{theorem}
+
+\begin{proof}
+We color the lattice by residues of the coordinates modulo a fixed large
+integer chosen for Lemma~\ref{lem:sparse} with the constants of
+Lemma~\ref{lem:lift}. We grow the region in color order. At each site
+we activate exactly the terms that are now entirely present and touch
+that site. Equivalently, we start with the enlarged induced Hamiltonian and
+subtract $(1-s)V$ on the fixed ball of the new site. Thus we can apply Lemma~\ref{lem:defect} on the whole insertion, including both endpoints. The current change is one insertion on this enlarged region. We integrate $G$ and obtain a unitary, and by uniqueness for the differential equation it carries the old normalized purification to the new one. Since the number of colors is fixed, we can apply Lemma~\ref{lem:sparse}. For a partial insertion we keep that site to the end. Then we need one further unitary, and we stop at the required parameter.
+\end{proof}
+
+We write $P_x^0$ for the product-frame on-site projection onto the
+normalized identity vector (tensored with the identity elsewhere), and put
+\[
+ P_x=U P_x^0 U^*,\qquad Q_x=I-P_x,\qquad N=\sum_x Q_x .
+\]
+These projections preserve Hermiticity, and the $Q_x$ commute, with the line through $\Omega$ as their common null space.
+We say that the site $x$ is \emph{unexcited} in a vector $Y$ if $P_xY=Y$, and \emph{excited} if $Q_xY=Y$.
+Thus $N$ counts the excited sites. We call $\Omega$ the \emph{vacuum}, since no site is excited in it.
+
+\section{Controlling excitations by the Gaussian energy}\label{sec:compare}
+In this section we work either with an induced Hamiltonian or with one intermediate insertion. By Lemmas~\ref{lem:static}, \ref{lem:defect} and Theorem~\ref{thm:transport}, all our constants are uniform for both. We write $\theta\in(0,1]$ for a common stretched exponential locality exponent, and we decrease it when necessary. In particular we can approximate $Q_x$ on $B_x(r)$ with operator norm error $C\exp(-c r^\theta)$.
+
+\begin{lemma}\label{lem:probe}
+There is a constant $C_*$ such that for every $p>0$, all sufficiently large
+integers $R$ and every unit Hilbert--Schmidt vector $Y$,
+\[
+ \cE_{B_x(R)}(Y)\le \epsilon_R:=\exp(-C_*R^{6d})
+ \quad\Longrightarrow\quad
+ \langle Y,Q_xY\rangle\le R^{-p}.
+\]
+\end{lemma}
+
+By Lemma~\ref{lem:static} and \eqref{eq:screen} we know that the density $YY^*$ is close to $\sigma$ near $x$. But $Q_x$ acts on the doubled system, so we also need to know $Y$ itself. For this we use the low energy once more: it lets us move a Pauli word that acts on $Y$ from the right to the left side, and a word on the left side is a physical observable. The proof is in Appendix~\ref{app:low}.
+
+For an operator $T$ on the doubled space we write $\|T\|_{p,x}$ for the
+infimum of $\sum_{r\ge0}(1+r)^p\|T_r\|$ over decompositions into operators
+on $B_x(r)$, as in \cite[(5.8)]{CDL}. An index sum below can include
+integration with a positive measure.
+
+\setcounter{equation}{2}
+\begin{proposition}\label{prop:compare}
+We have $N\le C\cA$. For every sufficiently large fixed $p_0$, if
+$T_\lambda\Omega=0$ and $x_\lambda$ are chosen centers, then
+\begin{equation}\label{eq:local-action}
+ \sum_\lambda\|T_\lambda Y\|_2^2
+ \le C\left(\sup_x \sum_{\lambda:x_\lambda=x}
+                 \|T_\lambda\|_{p_0,x}^2\right)\cE(Y).
+\end{equation}
+This is the comparison in \cite[Condition 6.3]{CDL}. The conclusions
+hold on disjoint unions of independent copies, uniformly in the number
+of copies, using the tensor product transport and the sum of the parents.
+\end{proposition}
+
+\begin{proof}
+For $s\ge0$ we set $Q_{x,s}=I-\prod_{i\in B_x(s)}P_i$. These are commuting
+projections, and
+\begin{equation}\label{eq:count-balls}
+ Q_x Q_{x,s}=Q_x,\qquad
+ Q_{x,s}\le\sum_{i\in B_x(s)}Q_i,\qquad
+ \sum_x Q_{x,s}\le C(1+s)^d N .
+\end{equation}
+Operators that kill $\Omega$ decompose accordingly. In Appendix~\ref{app:low} we use the locality of $U$ to write
+the column $\mathsf B_j$ of annihilators with indices $(u,v,z)$ at the site $j$ as
+\[
+ \mathsf B_j=\sum_{l\ge0} B_{j,l},\qquad
+ B_{j,l}=B_{j,l}Q_{j,l},\qquad \|B_{j,l}\|\le C e^{-c l^\theta}.
+\]
+The analogous decomposition for $T\Omega=0$ has norm bounds
+$C(1+l)^{-p_0}\|T\|_{p_0,j}$. Support here is needed only in the
+product coordinates.
+
+The spectral projection onto energies at most $\epsilon_R$ of the
+sum of the parent terms on $B_x(R)$ obeys Lemma~\ref{lem:probe}
+on its entire range. Splitting a general vector into that range and
+its complement gives
+\[
+ \|Q_xY\|_2^2\le 2 R^{-p}\|Y\|_2^2+
+                   2\epsilon_R^{-1}\cE_{B_x(R)}(Y).
+\]
+We choose $a>1$ with $a\theta>6d$, let $s=\lceil R^a\rceil$, and
+apply this bound to $Q_{x,s}Y$. For $j\in B_x(R)$ and $l\le s-R$,
+$B_{j,l}Q_{x,s}=B_{j,l}$. For the remaining terms Cauchy--Schwarz
+and commutativity in \eqref{eq:count-balls} give
+\[
+ \|\mathsf B_j(I-Q_{x,s})Y\|^2
+ \le C\sum_{l>s-R} e^{-c l^\theta}\|Q_{j,l}Y\|_2^2 .
+\]
+Consequently
+\[
+ \sum_x\cE_{B_x(R)}(Q_{x,s}Y)
+ \le C(1+R)^d\left(\cE(Y)+
+               e^{-c' s^\theta}\langle Y,NY\rangle\right).
+\]
+Summing the projected bound in $x$ now costs at most
+\[
+ C R^{-p}(1+s)^d+
+ C(1+R)^d\exp(C_* R^{6d}-c' s^\theta)
+\]
+times $\langle Y,NY\rangle$ in addition to a constant depending on
+$R$ times $\cE(Y)$. We take $p>ad$ and then fix $R$ so large that we can absorb
+both terms. The use of the larger radius $s$ ensures that the
+inverse energy threshold is harmless.
+
+Finally, by the second decomposition and Cauchy--Schwarz,
+\[
+ \|T_\lambda Y\|_2^2\le C\|T_\lambda\|_{p_0,x_\lambda}^2
+       \sum_{l\ge0}(1+l)^{-p_0}\|Q_{x_\lambda,l}Y\|_2^2 .
+\]
+Taking $p_0>d+1$ and using \eqref{eq:count-balls} proves
+\eqref{eq:local-action}. On independent copies, $N\le C\cA$ adds
+as an operator inequality. The decomposition proof for the second
+assertion uses balls within each component and applies to arbitrary
+vectors entangled across the copies.
+\end{proof}
+
+\section{The entropy gradient near a local vacuum}\label{sec:gradient}
+
+For Hermitian matrices we write
+\[
+ F(X)=\Tr X^2\left(\log(X^2/\Tr X^2)-\log\sigma\right),\qquad F(0)=0.
+\]
+At a unit Hilbert--Schmidt vector the gradient in the real space of
+Hermitian matrices, divided by two, is
+\[
+ g(X)=(\log X^2)X+\tfrac12\{D,X\}+(\log Z_D)X.
+\]
+We interpret zeros by continuity. In particular we have $g(\Omega)=0$. We write $\ell=\log(2n)$. The important property of the next bound is linear dependence on the \emph{norm} of the part with a nearby excitation.
+
+\begin{lemma}\label{lem:gradient}
+For $P_i X=X=X^*$ and $\norm{X}_2=1$ we have, for some
+$r\le C(1+\ell)^C$,
+\[
+ \norm{Q_ig(X)}_2\le C(1+\ell)^C
+       \left(\sum_{j\in B_i(r)}\norm{Q_jX}_2^2\right)^{1/2}+C n^{-10}.
+\]
+The bound holds also with a single defect.
+\end{lemma}
+
+The norms of $\log X^2$ and $D$ grow with the volume, so a direct estimate is useless. We use instead that an operator that acts far from $i$ commutes with $Q_i$, up to a small error. We write $X=A+B'$, where all sites of
+$B_i(r)$ are unexcited in $A$, and we replace $X^2$ by a regularized density $t$, the same for both parts. We
+compare $\log t$ with the logarithm in Lemma~\ref{lem:static}, and we see that $\log t+D$ acts on $A$ like an operator away
+from $i$, up to an error of at most $C(1+\ell)\norm{B'}_2$ and a tiny term. For $B'$ we use only that $\log t+D$ differs from
+such an operator by a polylogarithmic amount. Both contributions are linear in $\norm{B'}_2$, and
+$\norm{B'}_2^2\le\sum_{j\in B_i(r)}\norm{Q_jX}_2^2$. The proof is in Appendix~\ref{app:low}.
+
+\section{Entropy splitting and a preliminary logarithmic Sobolev bound}\label{sec:split}
+
+We give a dimension-independent upper Taylor bound for the homogeneous entropy
+$F$ of Section~\ref{sec:gradient}. The entropy of the increment enters with a coefficient of exactly one, and this will allow successive orthogonal splittings.
+
+\begin{lemma}[Rank doubling]\label{lem:hessian}
+For any Hermitian $X,Z$,
+\[
+ F(X+Z)\le F(X)+\mathrm d F_X(Z)+F(Z)
+                 +(2+\log 2)\|Z\|_2^2 .
+\]
+Here $\mathrm d F_0=0$ and for $X\ne0$,
+$\mathrm dF_X(Z)=2\|X\|_2\Re\langle Z,g(X/\|X\|_2)\rangle$.
+\end{lemma}
+
+\begin{proof}
+At an invertible Hermitian $Y$ we order the eigenvalues by
+$|y_1|\ge\cdots\ge |y_m|$ and express $Z$ in this eigenbasis.
+For $f(u)=u^2\log u^2$,
+\[
+ \left.\frac{d^2}{dt^2}\Tr f(Y+tZ)\right|_{t=0}
+  =\sum_{j,k}|Z_{jk}|^2 (f')^{[1]}(y_j,y_k),
+\]
+where the divided difference on the diagonal is $f''$.
+For a polynomial this follows if we expand its powers and use cyclicity. In general we match the values and first two derivatives by a polynomial at the distinct eigenvalues, and this proves the formula, since each eigenvalue changes by $O(|t|)$.
+The divided difference is at most
+$2\log\max(y_j^2,y_k^2)+6$, by integration of $f''(u)=2\log u^2+6$,
+which is locally integrable even across zero.
+
+We set $p_i=y_i^2/\|Y\|_2^2$. Let $s_j$ be the decreasing singular values of
+$Z$, extended by zero, and let
+\[
+ u_i=\sum_{\min(j,k)=i}|Z_{jk}|^2,\qquad
+ v_i=s_{2i-1}^2+s_{2i}^2,\qquad a=\|Z\|_2^2 .
+\]
+Suppose $a>0$, as the other case is immediate. If we keep the entries of $Z$ with $\min(j,k)\le i$ and put zeros elsewhere, we have a matrix of rank at most $2i$. The squared distance from $Z$ to this matrix is $\sum_{l>i}u_l$, and this is at least $\sum_{l>i}v_l$ by best rank approximation. Both sequences have sum $a$. We sum by parts against the decreasing sequence $\log p_i$ and find
+\[
+ \sum_i u_i\log p_i
+ \le\sum_i v_i\log p_i
+ \le\sum_i v_i\log(v_i/a)
+ \le\Tr\bigl[ Z^2\log(Z^2/a)\bigr]+a\log2 .
+\]
+The middle inequality is positivity of the classical relative entropy of
+$(v_i/a)_i$ with respect to $(p_i)_i$, and the last one uses that grouping
+pairs loses at most $\log2$ of entropy.
+
+The second derivative of $-\|Y\|_2^2\log\|Y\|_2^2$ in the same direction
+is at most $-2a(1+\log\|Y\|_2^2)$. We add the term $-2\Tr(Z^2\log\sigma)$ and the preceding estimates, and we see that the second derivative of $F$ is at most $2F(Z)+(4+2\log 2)a$.
+On a line $X+tZ$ with invertible $X$ there are only finitely many singular
+parameters. Since $F$ is continuously differentiable, the bound on the
+increase of its first derivative holds across these parameters too.
+We integrate on $[0,1]$, and this proves the claim. In the general case we use an arbitrarily small scalar perturbation of $X$ and continuity.
+\end{proof}
+
+A terminal sector specifies for each site whether its transported Bell projection
+$P_i$ or its complement $Q_i$ acts as the identity. The vector in a sector
+can have arbitrary entanglement among the excited sites in the product frame.
+
+\begin{lemma}[Entropy in a terminal sector]\label{lem:leaf}
+Let $V$ be a Hermitian matrix of Hilbert--Schmidt norm one with $Q_iV=V$
+for $i\in S$ and $P_i V=V$ for $i\notin S$. Then
+\[
+ F(V)\le C |S|(1+\log(2n))^C .
+\]
+\end{lemma}
+
+\begin{proof}
+We write $U$ for the unitary in Theorem~\ref{thm:transport}.
+For $S=\varnothing$ the vector is proportional to $\Omega$, so $F(V)=0$.
+Otherwise $U^*V$ is a product of local Bell vectors off $S$ tensored with
+a unit vector on the doubled sites of $S$. There is therefore a unitary
+$V_S$ supported on these doubled sites such that $V=U V_S U^*\Omega$.
+
+We write $S_r$ for the $r$-neighborhood of $S$ in the lattice.
+Let $R$ be any doubled single-site unitary at distance greater than $r$ from $S$. By inverse locality we can approximate $U^*RU$ off $S$ with operator norm error $C e^{-c r^\theta}$, and hence we have $\|[R,UV_SU^*]\|\le 2C e^{-c r^\theta}$. We average over each such site in turn. This changes $UV_SU^*$ by at most $2Cn e^{-c r^\theta}$ in total, by commutation and contractivity of the averages.
+For $r=\lceil C'(1+\log(2n))^{1/\theta}\rceil$ with $C'$ sufficiently large
+the resulting operator on $S_r$ admits a unitary polar factor on $S_r$
+within the same error, since all its singular values differ from one by
+at most that amount. Thus $V$ differs from a unit vector obtained by a
+doubled unitary on $S_r$ acting on $\Omega$ by at most $(2+n)^{-5}$.
+
+For the localized vector $\widetilde V$ the physical density is
+$\widetilde V\widetilde V^*$ regardless of Hermiticity.
+The localized unitary preserves the physical marginal outside $S_r$.
+By subadditivity and the Araki--Lieb inequality, the physical entropy changes by at most $2|S_r| q\log 2$, and by bounded local strength the expectation of $D$ changes by at most $C |S_r|$. When we pass from the localized vector to $V$, these bounds change by $O(1)$ in total.
+Indeed, their physical densities have trace distance at most $(2+n)^{-5}$
+in the half-norm convention, so finite-dimensional entropy continuity costs
+at most $(2+n)^{-5}n q\log 2$ plus the binary entropy of $(2+n)^{-5}$,
+and $\|D\|\le C n$.
+Now $F(V)$ is the relative entropy of $V^2$ with respect to $\sigma$,
+that is, the difference of the expectations of $D$ minus the difference of the
+entropies, in the densities of $V$ and of $\Omega$. Since $|S_r|\le C |S|(1+r)^d$, the claim follows.
+\end{proof}
+
+\begin{proposition}[Preliminary bound]\label{prop:poly}
+Under screening, uniformly on induced systems and also with one defect, every
+Hermitian $Y$ satisfies
+\[
+ F(Y)\le C(1+\log(2n))^C\langle Y,NY\rangle
+       \le C'(1+\log(2n))^C\cE(Y).
+\]
+In particular the $L^2$ logarithmic Sobolev constant is bounded below by
+an inverse power of $1+\log(2n)$ times a positive constant.
+\end{proposition}
+
+\begin{proof}
+We first apply Lemma~\ref{lem:hessian} at
+$X=\langle\Omega,Y\rangle\Omega$ with increment $Y_\perp=Y-X$.
+The base value and gradient vanish. The commuting projections have joint
+vacuum space $\mathbb C\Omega$, so
+\[
+ \|Y_\perp\|_2^2\le\langle Y,NY\rangle
+ =\langle Y_\perp,NY_\perp\rangle .
+\]
+Thus we may later add errors proportional to $\|Y_\perp\|_2^2$, even if $Y$ is
+arbitrarily close to the vacuum.
+
+We fix an order of the sites and build a binary tree of vectors that starts with $Y_\perp$. At step $i$ we split each current node $V$ into $P_i V$ and $Q_i V$, and both are Hermitian by construction. The leaves are the vectors after the last step.
+By Lemma~\ref{lem:gradient}, homogeneity and $2ab\le a^2+b^2$, the derivative
+term of Lemma~\ref{lem:hessian} is bounded above by
+\[
+ C(1+\log(2n))^C\left(
+ \|Q_i V\|_2^2+\sum_{j\in B_i(r)}\|Q_jV\|_2^2+n^{-10}\|V\|_2^2\right)
+\]
+with $r\le C(1+\log(2n))^C$. Indeed $Q_i V$ pairs only with the
+$Q_i$-projection of the gradient, and $\|Q_jP_i V\|_2\le\|Q_jV\|_2$.
+The bound also holds if $P_i V=0$.
+
+At each level the nodes form an orthogonal splitting that commutes with all $Q_j$. Hence their squared norms sum to $\|Y_\perp\|_2^2$, and we have $\sum_V\|Q_j V\|_2^2=\|Q_j Y_\perp\|_2^2$ there. Each $j$ occurs in at most $C(1+r)^d$ of the balls. Consequently the total derivative and quadratic costs over the tree are at most $C(1+\log(2n))^C\langle Y,NY\rangle$. The leaf terms have coefficient one. Lemma~\ref{lem:leaf} and homogeneity give the same bound on their sum, since each leaf is in a sector where $N$ acts by $|S|$. This proves the first inequality. For the second we apply
+Proposition~\ref{prop:compare}, and for the logarithmic Sobolev assertion
+we use \cite[(2.10)--(2.12)]{CDL} with the weighted square-root change of variables.
+\end{proof}
+
+\section{Removing the volume loss at fixed temperature}\label{sec:bootstrap}
+
+We use two different transports. From the first we have the product comparison and a preliminary entropy bound. We now construct a second transport with the Poisson equation $-\cL P=X$, as Chen, Ding, and Lu do in \cite{CDL}, with two changes. A site insertion need not commute with the current Hamiltonian, so we first separate a unitary rotation from the tangent to the Gibbs vector. Also, if we integrated a uniform multiplicative energy loss for each insertion, we would lose a factor exponential in the volume. Instead we move the local operators in the entropy estimates to the final system, and then we sum the estimates.
+
+\subsection{Regional relaxation and the Poisson integral}
+
+For positive matrices $\rho$ of trace one we put
+\[
+ \widetilde D_2(\rho\Vert\sigma)
+   =\log\|\sigma^{-1/4}\rho\sigma^{-1/4}\|_2^2 .
+\]
+We recall from \cite[Lemma 2.1]{CDL} that if $D_{\rm rel}(Y^2\Vert\sigma)\le C_2\cE(Y)$ for positive $Y$ of unit Hilbert--Schmidt norm, then
+\begin{equation}\label{eq:renyi-use}
+ \widetilde D_2(e^{t\cL_*}\rho\Vert\sigma)
+ \le e^{-2t/C_2}\widetilde D_2(\rho\Vert\sigma).
+\end{equation}
+We give the short proof in Appendix~\ref{app:entropy}.
+We also have
+\[
+ \|\rho-\sigma\|_1^2\le e^{\widetilde D_2(\rho\Vert\sigma)}-1,\qquad
+ \widetilde D_2(\rho\Vert\sigma)\le\log\|\sigma^{-1}\|.
+\]
+For the first bound we insert the two quarter powers of $\sigma$, apply Schatten H\"older, and expand the square. The second follows from the Hilbert--Schmidt norm bound for $\rho$.
+
+\begin{lemma}\label{lem:relax}
+For a Hamiltonian at any one insertion, or an induced Hamiltonian,
+write $\Pi O=(\Tr\sigma O)I$. For $O$ supported on $B_x(r)$ we have
+\begin{equation}\label{eq:regional-decay}
+ \|e^{t\cL}(O-\Pi O)\|\le C \exp(-c\sqrt t)\|O\|
+ \qquad(t\ge C(1+r)).
+\end{equation}
+For an observable $X$ with $\Pi X=0$ and uniform stretched exponential
+locality at $x$, the integral
+$P=\int_0^\infty e^{t\cL}X\,dt$ has uniform stretched exponential
+locality at $x$.
+\end{lemma}
+
+We prove the lemma in Appendix~\ref{app:entropy}, where we restrict the evolution to a ball of radius $R$, a large multiple of $1+t$.
+On this ball the loss in Proposition~\ref{prop:poly} is a power of $\log R$, so the trace mixing time is much shorter than $t$, and by
+Lemma~\ref{lem:local} the full evolution of a local observable is close to that on the ball.
+
+\subsection{Noncommuting insertions}
+
+During a single insertion at $x$ let $s\in[0,1]$ be the interpolation
+parameter and $V=\partial_s D$ its local Hermitian perturbation.
+We work on the active region including $x$, and we extend the propagator by the identity on the remaining sites. The arguments below are pointwise in $s$.
+We write $\mathcal W(Y)=\sigma^{1/4}Y\sigma^{1/4}$, $M_f(Y)=(fY+Yf)/2$,
+$\Delta=\ad_D$, and $\operatorname{sinhc}(a)=\sinh(a)/a$ with
+value one at zero. We set
+\begin{align}
+ W&=-\frac{1-e^{-\Delta^2}}{\Delta}\,V, &
+ X&=-\tfrac12\operatorname{sinhc}(\Delta/4)e^{-\Delta^2}(V-\Pi V).
+ \label{eq:tangent}
+\end{align}
+The first multiplier vanishes at zero. Then $W^*=-W$, $X^*=X$,
+$\Pi X=0$, and
+\begin{equation}\label{eq:rot-low}
+ \partial_s\Omega=[W,\Omega]+\mathcal W(X).
+\end{equation}
+Indeed $[W,D]=(1-e^{-\Delta^2})V$, so equivariance of the normalized
+exponential gives the commutator. For the remaining tangent $e^{-\Delta^2}V$
+the divided difference of $e^{-u/2}$ at $u,u'$ is
+$-\tfrac12 e^{-(u+u')/4}\operatorname{sinhc}((u-u')/4)$.
+Differentiating the normalization adds $\tfrac12(\Tr\sigma V)\Omega$.
+
+Both operators in \eqref{eq:tangent} have uniform exponential locality.
+For the first multiplier we use $\int_0^1 a e^{-t a^2}\,dt$ at frequency
+$a$. The inverse Fourier kernels have absolute integral $O(t^{-1/2})$
+with the same bound after any fixed exponential time weight, uniformly
+for $0<t\le 1$. For the second we use
+$\operatorname{sinhc}(a/4)=\tfrac12\int_{-1}^1 e^{ua/4}\,du$
+and complete the Gaussian square. We can now apply the real-time Lieb--Robinson estimate to both integrals.
+
+With $P$ from Lemma~\ref{lem:relax} for this $X$, let
+\[
+ f=\operatorname{sech}(\Delta/4)P,\qquad
+ G=\ad_W+[M_f,-\cA].
+\]
+Here $P$ and $f$ are Hermitian. By the Sylvester identity
+$M_f\Omega=\mathcal W(P)$, the intertwining
+$-\cA\mathcal W=\mathcal W\cL$ and $-\cL P=X$,
+we have $G\Omega=\partial_s\Omega$.
+The operator $G$ is skew-adjoint and preserves Hermiticity. By finite-dimensional continuity and the uniform integrable bound in Lemma~\ref{lem:relax}, its coefficients are continuous on the insertion. Thus its propagator is unitary and carries the initial Gibbs vector to the final one.
+
+We record the locality needed below. The operators $f$ and
+$\sigma^{\pm1/4} f\sigma^{\mp1/4}$ have uniform bounds in
+$\|\cdot\|_{p,x}$ for every fixed $p$. For the two conjugates this
+follows from \cite[Lemma C.6]{CDL} at inverse temperature one with Hamiltonian
+$D$, using $e^{\pm a}\operatorname{sech}(a)=1\pm\tanh(a)$. For $f$ itself we use the
+exponentially decaying Fourier kernel of the hyperbolic secant, as in
+\cite[Lemma B.4]{CDL}. If $L_y,M_x$ have the indicated
+centers, then we expand into shells and find, as in \cite[(B.16)]{CDL}, for $p,m\ge 0$,
+\begin{equation}\label{eq:commute-sites}
+ \|[L_y,M_x]\|_{p,y}
+ \le C_{p,m}(1+\operatorname{dist}(x,y))^{-m}
+          \|L_y\|_{p+m,y}\|M_x\|_{p+m,x}.
+\end{equation}
+Shells of radii $h,k$ commute unless $h+k\ge\operatorname{dist}(x,y)$,
+and in that case their union lies in $B_y(2h+2k)$.
+We use the same bound centered at $x$ on the summands of $[M_f,-\cA]$, and with Lemma~\ref{lem:local} we obtain $\|G\|_{p,x}\le C_p$ for each $p$. A propagator along any subinterval of this insertion has the same polynomial locality bounds. To see this, we integrate the difference from the evolution with a localized skew-adjoint generator.
+
+\subsection{Summing the entropy changes}
+
+\begin{theorem}\label{thm:bootstrap}
+Under \eqref{eq:screen} the Gaussian sampler satisfies a uniform
+$L^2$ logarithmic Sobolev inequality and a uniform modified logarithmic
+Sobolev inequality. In fact, for some $C$ independent of volume and copy
+count, on every tensor power with the tensor sum generator,
+\begin{equation}\label{eq:uniform-entropy}
+ D_{\rm rel}(Y^2\Vert\sigma)\le C\cE(Y)
+ \quad\text{for }Y=Y^*,\quad \|Y\|_2=1 ,
+\end{equation}
+where here the Gibbs state and energy refer to the entire tensor power.
+\end{theorem}
+
+\begin{proof}
+We first prove the bound on one copy. We organize the insertions in
+sufficiently sparse color classes using Lemma~\ref{lem:sparse}.
+All constants just obtained are uniform over insertion orders, since
+the preliminary estimates held for any single defect.
+In particular, we may choose the spacing here after we have those estimates. We denote by $S_{x,s}$ the propagator from parameter $s$ of
+insertion $x$ to the end of the entire construction, including all
+subsequent insertions. We denote by $S_0$ the full propagator, and by
+$\Omega_{\rm f}$ the final Gibbs vector. We fix $p_0>d+1$ as in
+Proposition~\ref{prop:compare}. We choose the polynomial exponents
+and spacing in Lemma~\ref{lem:sparse} so that for some fixed $p$,
+uniformly in $y,x,s$,
+\begin{equation}\label{eq:forward-locality}
+ \|S_{x,s} T S_{x,s}^*\|_{p_0,y}\le C\|T\|_{p,y},
+\end{equation}
+and likewise for $S_0$. Indeed it suffices that the conjugate of a
+radius-$r$ operator be approximable at extra radius $l$ to error
+$C(1+r)^d(1+l)^{-p_0-3}$ times its norm. We take successive differences and then sum over the input shells, and this gives \eqref{eq:forward-locality} with $p=p_0+d$. Equivalently, we may truncate the input at half the desired output radius and take any sufficiently large $p$.
+
+We keep the full doubled lattice throughout this calculation.
+Sites awaiting insertion have normalized identity vectors as
+reference factors. Their generator commutes with $M_f$ for the
+active potential, their weights cancel in the weighted commutator,
+and the energy-difference filters on active operators are unchanged.
+The vector being tested can be entangled across all sites.
+
+For a final vector $Y$ we set $Y_{x,s}=S_{x,s}^*Y$.
+With $x,s$ suppressed, the weighted commutator
+\[
+ \mathcal R_T=\mathcal W\ad_T\mathcal W^{-1}
+\]
+kills the current $\Omega$. We write $\Re A=(A+A^*)/2$ and $\Im A=(A-A^*)/(2i)$ for a matrix $A$, and
+\[
+ L_k(\omega)=\sqrt{\gamma(\omega)/2}\;\Re\bigl(\sigma^{1/4}J_{y,u}(\omega)^*\sigma^{-1/4}\bigr)
+ \quad\text{or}\quad
+ L_k(\omega)=\sqrt{\gamma(\omega)/2}\;\Im\bigl(\sigma^{1/4}J_{y,u}(\omega)^*\sigma^{-1/4}\bigr),
+\]
+where the index $k$ consists of the jump site $y$, the Pauli matrix $u$, and the choice of the real or the
+imaginary part. These Hermitian matrices are called $V_k(\omega)$ in \cite[(C.4)]{CDL}. The algebra
+of \cite[(C.9) and Lemma C.2]{CDL} gives
+\[
+ G(Z)=[W',Z]+\sum_k\int_{\mathbb R}
+          (L_k Z C_k-C_k Z L_k)\,d\omega,\qquad C_k=[L_k,f],
+\]
+with $W'$ skew-Hermitian, including the rotation in \eqref{eq:tangent}.
+To see this, we commute $M_f$ with $2L_k(\cdot)L_k$ and the anticommutator part of the parent. We use only that $f$ is Hermitian.
+
+Both $Y_{x,s}$ and $\Omega$ move by $G$. The derivative of
+$D_{\rm rel}(Y_{x,s}^2\Vert\Omega^2)$ is linear in the pair of tangents, and
+the simultaneous commutator with $W'$ contributes zero by unitary invariance.
+This remains true at zero eigenvalues of $Y_{x,s}$ because $t^2\log t^2$ is continuously
+differentiable there. For the other terms we use an estimate of Chen, Ding, and Lu
+\cite[Lemma~C.3 and (C.32)]{CDL} for one pair of matrices.
+
+\emph{The pair estimate.} Let $L=L^*$ and $M=-M^*$ be matrices, and let $\delta_{L,M}(Y)$ be the derivative of
+$D_{\rm rel}(Y^2\Vert\Omega^2)$ when $Y$ and $\Omega$ both move in the direction $Z\mapsto LZM-MZL$. Fix $p>0$ and
+a site $y$, and put $p'=p+3d+2$. Then there are matrices $P_\alpha=p_\alpha(\ad_D)L$ and $Q_\alpha=q_\alpha(\ad_D)M$, with smooth scalar functions
+$p_\alpha,q_\alpha$ and a positive measure on the index $\alpha$, all independent of $Y$, with
+\[
+ |\delta_{L,M}(Y)|\le\frac12\sum_\alpha\left(\|\mathcal R_{P_\alpha}Y\|_2^2+\|\mathcal R_{Q_\alpha}Y\|_2^2\right)
+ \qquad\text{for all }Y=Y^*,\ \|Y\|_2=1 ,
+\]
+and
+\[
+ \sum_\alpha\left(\|\mathcal R_{P_\alpha}\|_{p,y}^2+
+                  \|\mathcal R_{Q_\alpha}\|_{p,y}^2\right)
+ \le C_p\|\mathcal R_{L}\|_{p',y}\|\mathcal R_{M}\|_{p',y}.
+\]
+Here $C_p$ depends only on $p,d,q,r_0,J$. The estimate involves only the current Gibbs matrix. In particular, the derivative $\partial_sD$
+need not commute with $D$.
+
+We apply it with $L=L_k(\omega)$, $M=C_k(\omega)$ for each $k,\omega$. The absolute derivative is at most
+\begin{equation}\label{eq:insert-entropy}
+ \frac12\sum_{k}\int_{\mathbb R}\sum_\alpha
+ \left(\|\mathcal R_{P_\alpha}Y_{x,s}\|_2^2+
+       \|\mathcal R_{Q_\alpha}Y_{x,s}\|_2^2\right)d\omega .
+\end{equation}
+Here $P_\alpha,Q_\alpha$ depend on the pair, but not on the evolving vector. It is essential that the second
+part of the pair estimate has the product of two weighted commutators on the right.
+
+Since $\mathcal R_{C_k}=[\mathcal R_{L_k},\mathcal R_f]$,
+\eqref{eq:commute-sites} with $m=d+2$ bounds the product
+$\|\mathcal R_{L_k}\|_{p',y}\|\mathcal R_{C_k}\|_{p',y}$ by
+\[
+ C(1+\operatorname{dist}(x,y))^{-d-2}
+                 \|\mathcal R_{L_k}\|_{p'+d+2,y}^2.
+\]
+We used the two modular bounds on $f$, since $\mathcal R_f$
+acts by left and right multiplication by these conjugates, with
+opposite signs. By \cite[Lemma C.5]{CDL} the integral of the last
+squared norm summed over the finitely many types at $y$ is uniformly
+bounded. Thus the squared strengths in \eqref{eq:insert-entropy}
+are summable over insertion centers $x$ at every fixed $y$, although the Hamiltonian may differ at each
+step.
+
+For either operator $T$ in \eqref{eq:insert-entropy} we use
+$\|T Y_{x,s}\|_2=\|S_{x,s}T S_{x,s}^*Y\|_2$. The transformed
+operator kills $\Omega_{\rm f}$. By \eqref{eq:forward-locality},
+the family of all transformed operators including the sum over $x$
+and integration over $0\le s\le1$ has bounded squared strength at
+each $y$ with exponent $p_0$. We apply \eqref{eq:local-action} at the final Hamiltonian, and we see that the integral of the absolute entropy changes over the entire path is at most $C\cE(Y)$, with the \emph{final} energy on the right.
+
+At the initial product state the entropy is bounded by
+$C\sum_y\|(1-P_y^0)S_0^* Y\|_2^2$ as in \cite[Lemma A.1]{CDL}.
+For a direct proof we apply Lemma~\ref{lem:hessian} to successive
+on-site splits at $D=0$ with $U=I$. The gradient at each projected
+base vector lies in the range of the same projection $P_y^0$, since
+the matrix there is an identity tensor factor. Hence all first
+derivatives against the complementary pieces vanish. On a unit
+terminal vector excited only on $S$, the entropy relative to the
+maximally mixed state is at most $q|S|\log 2$ by the product form
+off $S$. We sum these and the quadratic errors as in Proposition~\ref{prop:poly}, and this proves the bound. The conjugates $S_0(1-P_y^0)S_0^*$ also kill $\Omega_{\rm f}$, and by \eqref{eq:forward-locality} they have bounded strength. We use \eqref{eq:local-action} a second time, and this proves \eqref{eq:uniform-entropy}.
+
+For tensor powers we perform the same insertions on each independent
+copy. We can extend every generator, commutator, and filter above by the identity as a map on the other copies, since the Hamiltonian is a tensor sum and the reference is a product. In particular the
+Poisson integral for a source $X$ with $\Pi X=0$ on one copy is exactly its
+single-copy integral extended by identity. The propagators on other copies commute with all the local operators that we transport.
+The pair estimate applies to the full matrix $Y_{x,s}$, with no
+restriction on entanglement between copies. The product-state
+inequality is uniform in the number of sites and
+Proposition~\ref{prop:compare} is uniform on independent copies.
+This proves the asserted tensor bound. We have not assumed screening for couplings between copies.
+
+It remains to pass from \eqref{eq:uniform-entropy} to the modified inequality. By \eqref{eq:renyi-use}, the evolution
+$e^{t\cL_*}$ contracts $\widetilde D_2$ by the same factor $e^{-2t/C}$ on every tensor power. Chen, Ding, and Lu
+\cite[Theorem~3.3 and Corollary~7.1]{CDL} deduced from such a uniform contraction that relative entropy contracts by this
+factor on a single copy, that is,
+\[
+ D_{\rm rel}(e^{t\cL_*}\rho\Vert\sigma)\le e^{-2t/C}D_{\rm rel}(\rho\Vert\sigma)
+\]
+for all states $\rho$ and all $t\ge0$. We include a direct proof in Appendix~\ref{app:entropy}.
+\end{proof}
+
+\section{The reverse implication and preparation}\label{sec:reverse}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+By Theorem~\ref{thm:bootstrap}, (i) implies (ii) and (iii), and each of these implies (iv). For (ii) we use \eqref{eq:renyi-use} and the trace bound that follows it. For (iii) we use the quantum Pinsker inequality
+and $D_{\rm rel}(\rho\Vert\sigma)\le\log\norm{\sigma^{-1}}\le C n$.
+
+Assume (iv) and fix $X,E,K$ in \eqref{eq:screen}.
+Let $r=\lfloor\mathrm{dist}(X,E)/4\rfloor$ and let $B$ be the
+$2r$-neighborhood of $X$ in the region. We may take $r$ large.
+For a contraction $O$ on $X$ put $O_t=e^{t\cL[D_B]}O$ on $B$,
+extended by the identity. For either $\rho=\sigma(D)$ or
+$\rho=\sigma(D+K)$,
+\begin{equation}\label{eq:buffer}
+ |\Tr\rho(O_t-O)|\le C |B|\, |X|\exp(Ct-cr).
+\end{equation}
+Indeed for each $y\in B$ within distance $r$ of $X$ we replace
+$\cL_y[D_B]$ by the term $\cL_y$ of the generator for the full Hamiltonian of
+$\rho$, that is, by $\cL_y[D]$ or $\cL_y[D+K]$. Both generators are within $C e^{-c r}$ of the same cut
+generator by Lemma~\ref{lem:local}(b). The full term has expectation
+zero in $\rho$ for every input. For other $y\in B$ we cut
+$\cL_y[D_B]$ at radius $\lfloor r/3\rfloor$ and average $O_t$ over the unitaries on
+the sites of the ball $B_y(\lfloor r/3\rfloor)$. The cut term annihilates this average, and by
+part (c) of the lemma the difference contributes at most $C |X|(1+r)^d e^{Ct-cr}$.
+We sum, integrate the derivative, and adjust constants. This proves \eqref{eq:buffer}. In particular we need no sum over centers of the perturbed dynamics near $E$.
+
+We take $t$ to be a sufficiently small positive multiple of $r$.
+By (iv) on $B$, the operator $O_t$ is within
+$C|B|e^{-c't}$ of its scalar equilibrium expectation for $D_B$
+(use the trivial bound when this exceeds a constant).
+Since $|B|\le C |X|(1+r)^d$, the two initial expectations of $O$
+differ by at most the right side of \eqref{eq:screen} with suitable
+constants. In fact we can take the prefactor in this direction proportional to $|X|^2$. This proves (i).
+
+For the preparation we use the construction of Theorem~\ref{thm:transport}.
+We can approximate each insertion within $\epsilon/n$ by a unitary on a ball of radius $R\le C\log^k(2n/\epsilon)$, with constants $C,k$ independent of the ordering. We subdivide each color in that proof by
+residue classes of spacing greater than $2R$ and choose the insertion
+order accordingly \emph{before} constructing the unitaries.
+Within each subcolor the approximating gates are disjoint. When we telescope the product, we lose at most $\epsilon$ in operator norm, and the depth is $O((1+R)^d)$. The initial identity vector is a product of Bell
+pairs at each site, and the target is the normalized vector of
+$\sqrt{\sigma}$. This proves the last assertion.
+\end{proof}
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:main} reduces a question about the dynamics to a question about Gibbs states at one temperature. If we want to prove that the sampler is fast for a given interaction, then it is enough to prove boundary insensitivity. Conversely, if boundary insensitivity fails, then no bound $C\log(2n/\epsilon)$ on the mixing time holds uniformly over all finite regions. We have not tried to find good constants.
+
+We use three features of the Gaussian sampler: each on-site term satisfies detailed balance by itself, its jumps are quasi-local, and if we shift a filtered letter in imaginary time, we again have a multiple of a filtered letter. The results of \cite{Tables} for the shifted Metropolis weight suggest that the equivalence is not special to one acceptance weight, but we do not know for which samplers it holds.
+
+\paragraph{Comparison with the draft on open cubes.}
+Both samplers filter energy differences with a Gaussian, but the acceptance weights differ: in dimensionless units we have $\exp(-\max\{z+1/2,0\})$ in \cite{Tables} and $\exp(-(z+1)^2/2)$ here, see \cite[(1.8), (1.5)]{CKG}. The boundary tests differ too. The test in \cite{Tables} allows an external bath and restricts the diameter of $X$ in terms of the distance to the change, and from the modified inequality the draft then obtains an estimate for sets $X$ of all sizes. Our test \eqref{eq:screen} has no bath, and we use it on all finite regions. For some of the implications the difference in the regions is small, since we can put an irregular region into a cube with idle sites.
+
+\paragraph{Open questions.}
+Decay of ordinary covariances is a weaker condition than boundary insensitivity. In dimension at least three, the draft \cite[pp.~1 and~5]{Tables} describes interactions on open cubes with exponentially decaying covariances, also after weak perturbations, for which boundary insensitivity fails. What about the spectral gap? A uniform bound on the mixing time as in (iv) gives a uniform spectral gap, as in \cite[p.~3]{Tables}. In dimension two, for open squares and the shifted Metropolis weight, the draft also derives boundary insensitivity from a uniform gap \cite[p.~4]{Tables}, and in dimension at least three it conjectures the same if the gap is uniform on all open subcubes \cite[Conjecture~2, p.~6]{Tables}. We ask the corresponding question for our sampler, with all finite regions in place of open subcubes.
+
+\begin{openquestion}[Spectral gap]\label{q:gap}
+Let $d\ge3$, and suppose that the spectral gaps of the generators $\cL$ are bounded below uniformly over all finite induced regions. Does \eqref{eq:screen} follow?
+\end{openquestion}
+
+Beyond chains and high temperature, we would like to verify \eqref{eq:screen} for concrete models down to the critical temperature. A natural first case is the Ising model in a transverse field. For their block updates on square tori, Rouz\'e and Stilck Fran\c ca \cite[Section~6.2]{DS} prove fast mixing at a fixed temperature above the critical temperature of the classical model, if the field is weak enough. Here we fix the field and ask for all temperatures above the critical one.
+
+\begin{openquestion}[Transverse-field Ising model]\label{q:ising}
+Consider the ferromagnetic nearest-neighbor Ising model on $\mathbb Z^2$ in a transverse field of fixed small strength $h$, and let $T_c(h)$ be the critical temperature of this model. Does \eqref{eq:screen} hold at every temperature $T>T_c(h)$?
+\end{openquestion}
+
+In the last part of Theorem~\ref{thm:main} the gates are arbitrary unitaries on balls of polylogarithmic radius, and we do not count elementary gates. Under \eqref{eq:screen} the sampler itself comes within trace distance $\epsilon$ of $\sigma$ in time $O(\log(n/\epsilon))$. Can a circuit prepare the purification equally fast?
+
+\begin{openquestion}[Logarithmic depth]\label{q:gates}
+Suppose that \eqref{eq:screen} holds. Can we prepare $\Omega$ from Bell pairs within vector norm $\epsilon$ by a circuit of two-qubit gates, possibly with auxiliary qubits that start and end in a fixed product state, whose depth is $O(\log(n/\epsilon))$?
+\end{openquestion}
+
+\appendix
+
+\section{The sampler and local estimates}\label{app:local}
+
+\subsection*{The parent operator, one letter at a time}
+We verify \eqref{eq:form}.
+For one letter we write $u=\sum_k u_k$ in eigenoperators
+$[D,u_k]=ku_k$, with $u_{-k}=u_k^*$. Let $j_k(z)$ be the
+multiplier of $J(z)$ on $u_k$, a fixed constant times
+$e^{-(z-k)^2/4}$. We put $I_{k,l}=\int\gamma j_k j_l$.
+Then $I_{-k,-l}=e^{(k+l)/2}I_{k,l}$ by completing the square.
+With $K(z)=\alpha_{1/2}(J(z))=e^{z/2+1/4}J(z+1)$ we have $\int\gamma K K^*=R_{x,u}$, by the substitution $z\mapsto -z-1$.
+The $v$ integration has Fourier multiplier
+$m(a)=\tfrac12\operatorname{sech}(a/4)$.
+Consequently, when we expand \eqref{eq:form}, the two square terms give left and right multiplication by $m(\ad_D)R_{x,u}$. These
+are precisely the weighted loss and coherent terms since
+$e^{\mp a/4}(1\pm\tanh(a/4))/2=m(a)$.
+The two mixed terms give coefficient
+\[
+ -m(s+t)\left(e^{t/2}I_{-s,t}+e^{-t/2} I_{s,-t}\right)
+       =-e^{(t-s)/4}I_{-s,t}
+\]
+on $u_s Y u_t$, as required by the weighted Heisenberg jump.
+This proves the identity separately for each letter. From self-adjointness and the annihilation of $\Omega$ we thus have detailed balance and stationarity separately as well. The parent preserves adjoints by its definition.
+All this holds for every finite Hermitian $D$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:local}]
+We first prove the propagation estimate. We consider a unital contraction
+semigroup whose generator is a sum of terms indexed by $y$, and suppose that each
+term alone generates a unital contraction semigroup and is a sum over $j\ge0$ of maps
+on the balls $B_y(j)$ that annihilate the identity and have norms $\le Ce^{-c j}$.
+We write $d_z(O)$ for the supremum of commutator
+norms in (c) at time zero. For a single term $L_y$
+we differentiate the commutator with $W_z$ along its evolution. The
+homogeneous part is $L_y$ applied to the commutator. In the remainder
+only shells containing $z$ contribute. Each remainder vanishes on
+operators outside that shell. We twirl away its sites and bound the remainder by
+\[
+ C\sum_{j:z\in B_y(j)} e^{-cj}\sum_{w\in B_y(j)}d_w(O).
+\]
+Here the commutator is with a fixed unitary, so the remainder is a
+difference of two maps of norm at most twice the shell norm.
+We sum over $y$ and obtain the same differential comparison for the full generator, by contractivity of its evolution. The resulting nonnegative matrix has bounded row sums if we weight its entries by $e^{c'\mathrm{dist}(z,w)}$ for small $c'>0$. We iterate Duhamel's inequality, and this gives (c). This already proves the Hamiltonian version by grouping finite-range terms.
+
+For an on-site observable, we can cut the ordinary Hamiltonian evolution to $B_x(r)$ at a cost of $C|t|\exp(C|t|-c r)$, by Duhamel and the Hamiltonian bound inside the ball. Only bounded terms crossing the cut enter, and we have absorbed their polynomial count in the exponent.
+An arbitrary $K$ outside the ball enters only through norm-preserving
+conjugation. In the jumps we integrate this estimate at times up to a
+small multiple of $r$ and use the Gaussian tail elsewhere.
+For the column we allow the additional time $v$, controlled by the
+exponential tail in $d\mu$. The identity
+$\alpha_{1/2}(J(z))=e^{z/2+1/4}J(z+1)$ follows from the Gaussian
+multiplier and gives (a). We take products and integrate against $\gamma$, and we get the same exponential accuracy for the dissipative map and $R_{x,u}$.
+
+For the coherent term we use the Fourier identity
+\[
+ \tanh(\ad_D/4)R_{x,u}
+   =\frac{2}{i}\int_0^\infty
+       \frac{\alpha_{it}(R_{x,u})-\alpha_{-it}(R_{x,u})}
+            {\sinh(2\pi t)}\,dt .
+\]
+It follows, for instance, by the partial fraction expansion of
+$\tanh$. For $0<t<e^{-c_0 r}$ both numerators, for the cut and
+uncut evolutions, are $O(t)$ since $\norm{[D+K,u]}$ is bounded
+uniformly and the commutator passes through the filter. For
+$e^{-c_0 r}\le t\le c_1 r$ we compare the two evolutions by translating
+the times in the two filters by $\pm t$ and using the preceding cut
+estimate. The integral of the weight on this interval is $O(1+r)$.
+For $t>c_1 r$ the tail is exponentially small. We take $c_1$ small
+and adjust the constants for small radii. This proves (b), with the same
+bounds under tensoring by identities. At $K=0$ we telescope the ball approximations, and this gives the shell bounds used in (c).
+\end{proof}
+
+\section{The local test and one insertion}\label{app:static}
+\renewcommand{\theequation}{2.\arabic{equation}}
+\setcounter{equation}{3}
+
+\begin{proof}[Proof of Lemma~\ref{lem:static}]
+We first prove \eqref{eq:logw} for $b\le L$. We will choose $c_0$ at the end to absorb
+the factor in \eqref{eq:twirlorder}. The letters $c,C$ below may change from line to line.
+
+\paragraph{Filtered words.}
+For a nonidentity Pauli $u$ at a site of $B$ denote the jump in
+\cite[(3.10)]{CDL} by $J_u(z)$. In a matrix entry with $D$-energy difference $\xi$
+its multiplier is a fixed positive constant times $e^{-(\xi-z)^2/4}$.
+We complete the square, and for real $r,z$ we have
+\begin{equation}\label{eq:staticshift}
+ \alpha_r(J_u(z))=e^{rz+r^2}J_u(z+2r),\qquad J_u(z)^*=J_u(-z).
+\end{equation}
+The norm of $\alpha_{iv}(J_u(z))$ and the norms of its first $v,z$ derivatives are
+uniformly bounded. This follows from the real-time Gaussian integral, with
+$\|[D,u]\|\le C$ for the first derivative in $v$.
+In particular
+\[
+ (v,z)\longmapsto \alpha_{iv}(J_u(z))Y-Y\alpha_{iv+1/2}(J_u(z))
+\]
+is $e^{CL}$-Lipschitz in Hilbert--Schmidt norm on
+$|v|\le L^3+1,\ |z|\le L+4$. The density of $d\mu$ there is at least $e^{-CL^3}$.
+On each square of side $e^{-L^4}$ centered in
+$|v|\le L^3,\ |z|\le L+3$, the root mean square with respect to normalized
+Lebesgue measure is at most $e^{L^4+CL^3-L^6/2}$, by the local energy bound.
+Thus throughout this smaller rectangle
+\begin{equation}\label{eq:staticpoint}
+ \|\alpha_{iv}(J_u(z))Y-Y\alpha_{iv+1/2}(J_u(z))\|_2\le e^{-cL^4}.
+\end{equation}
+
+For $|z|\le L$ we write $J=\alpha_{iv}(J_u(z))$. We apply \eqref{eq:staticpoint}
+to $J$ and to $(\alpha_1 J)^*=\alpha_{-1}(J^*)$, the latter being a shifted
+letter times a scalar of size at most $e^{CL}$ by \eqref{eq:staticshift}.
+We take the adjoint of the second estimate and control $\alpha_{1/2}(J)Y^*-Y^*\alpha_1(J)$ in Hilbert--Schmidt norm. We now multiply by $Y^*$ on the right in the first estimate and by $Y$ on the left in the second, and we find $\|J\nu-\nu\alpha_1(J)\|_1\le e^{-cL^4}$.
+
+We choose the absolute constant $a_0$ for which
+$a_0\int_{\mathbb R}J_u(z)\,dz=u$ and set $X_u=a_0\int_{-L}^L J_u(z)\,dz$.
+There is $c_1>0$ such that $\|J_u(z)\|\le C e^{-c_1|z|}$.
+Indeed, in a nested commutator of order $m$ with $D$, each nonzero summand
+before the last commutation has support of size $O(m)$, so the sum of the norms
+of interaction terms that can enter the last commutation is $O(m)$.
+By induction we have $\|\ad_D^m(u)\|\le C^m m!$. Hence the power series bounds
+$\|\alpha_w(u)\|$ in a fixed strip $|\Re w|\le c_1$ by unitarity on the
+imaginary axis. We shift the integration line in
+$\int e^{-s^2-izs}\alpha_{is}(u)\,ds$ to
+$\Im s=-c_1\operatorname{sgn}(z)$ to obtain the asserted decay.
+
+For a Pauli word $U$ on $B$ let $X$ be the ordered product of the $X_u$ for its
+nonidentity letters. We telescope the letter estimates, use $\|\rho-\nu\|_1\le4\varepsilon$, and obtain
+\begin{align}
+ \|X-U\|&\le C b e^{-c_1 L}, &
+ \sup_{0\le\Re w\le1}\|\alpha_w(X)\|&\le M:=e^{CL^2},\label{eq:staticword}\\
+ \|\alpha_{iv}(X)\rho-\rho\alpha_{1+iv}(X)\|_1
+     &\le e^{-cL^4} &&(|v|\le L^3). \label{eq:staticjump}
+\end{align}
+In fact the norm cost of the shifted letters including their integrals is at most
+$e^{CL}$ per factor by \eqref{eq:staticshift}, so we can absorb the entire telescoping loss by decreasing $c$.
+
+\paragraph{Bounds for the logarithm of the regularized state.}
+For any operator $Q$ supported on $B^+$ we have, by \eqref{eq:twirlorder} and commutation with $\mathcal T_{B^+}\nu$,
+\[
+ Q\rho Q^*\le C\|Q\|^2 d_{B^+}^2\varepsilon^{-1}\rho.
+\]
+Let $p_i$ be the eigenvalues of $\rho$ and take matrix entries in that basis.
+The measure putting weight $p_j|Q_{ij}|^2$ at $\log(p_i/p_j)$ has total mass
+at most $\|Q\|^2$. Its exponential moments of orders $1,-1$ are respectively
+$\Tr(\rho QQ^*)\le\|Q\|^2$ and
+$\|\rho^{-1/2}Q\rho\|_2^2\le C\|Q\|^2d_{B^+}^2/\varepsilon$,
+the latter by bounding $\|\rho^{-1/2}Q\sqrt\rho\|$.
+We integrate the resulting two tail bounds from $\log(Cd_{B^+}^2/\varepsilon)=O(L^4)$ onwards, and for $j=1,2$ we find
+\begin{equation}\label{eq:statictails}
+ \|(\ad_{\log\rho}^j Q)\rho\|_1
+ \le \|(\ad_{\log\rho}^j Q)\sqrt\rho\|_2
+ \le C_j(1+L^4)^j\|Q\|.
+\end{equation}
+We use this estimate for $U$ and $[D,U]$.
+
+\paragraph{Passing from a strip to a commutator.}
+Consider the analytic function
+\[
+ F_X(w)=\rho^w\alpha_w(X)\rho^{1-w},\qquad 0\le\Re w\le1 .
+\]
+By Schatten H\"older and \eqref{eq:staticword} we have $\|F_X(w)\|_1\le M$. When we conjugate by the imaginary powers of $\rho$ in \eqref{eq:staticjump}, we get
+\[
+ \|F_X(iv)-F_X(1+iv)\|_1\le e^{-cL^4}\qquad(|v|\le L^3).
+\]
+To control the derivative at the edge, we fix a smooth probability density supported in
+$[-1,1]$ and denote its rescaling to $[-h,h]$ by $\psi_h$, where $h=e^{-c_1 L/3}$.
+We put $G(w)=\int\psi_h(t) F_X(w+it)\,dt$.
+Then $\|G\|_1\le M$, its boundary discrepancy has the same bound for $|v|\le L^3-1$,
+and $\|G''\|_1\le CM/h^2$ throughout the closed strip, by integration by parts.
+
+For $0<x<1/2$ we integrate $\pi^2\csc^2(\pi(w-x))G(w)$ around the strip.
+The horizontal integrals vanish at infinity. The pole at $x$ has residue $G'(x)$.
+We pair the vertical sides by periodicity and find
+\[
+ \|G'(x)\|_1
+ \le C\int_{\mathbb R}
+ \frac{\|G(iv)-G(1+iv)\|_1}{\sin^2(\pi x)+\sinh^2(\pi v)}\,dv
+ \le C x^{-1} e^{-cL^4} + CM e^{-2\pi(L^3-1)}.
+\]
+We take $x=e^{-L^3}$, bound the change back to $0$ by $CMx/h^2$, and conclude that $\|G'(0)\|_1\le e^{-cL^3}$.
+
+In this derivative we may replace $X$ by $U$ at trace norm cost
+$C b e^{-c_1L}/h$, by integrating against the derivative of the smoothing
+kernel on the imaginary axis. On the same axis
+\[
+ \left\|F_U(iv)-U\rho-iv[\log\rho+D,U]\rho\right\|_1
+ \le C(1+L)^C v^2 .
+\]
+Indeed, we first expand $\alpha_{iv}(U)$, with norm remainder
+$v^2\|[D,[D,U]]\|/2\le C b^2 v^2$.
+In the two resulting terms we expand conjugation by $\rho^{iv}$ through
+first order on $U$ and zeroth order on $[D,U]$, after multiplying on the
+right by $\rho$. The integral remainders are bounded by \eqref{eq:statictails}.
+Since $\int v^2|\psi_h'(v)|\,dv=O(h)$, it follows that
+\[
+ \|[T,U]\rho\|_1\le C(1+L)^C h+C b e^{-c_1L}/h+e^{-cL^3}
+ \le \eta,\qquad \eta=e^{-c_2 L}
+\]
+for fixed $c_2>0$. We average $-U^*[T,U]\rho$, and this proves \eqref{eq:logw}.
+
+\paragraph{A penalty on the exterior.}
+The bound $\|WU\rho\|_1\le 2\eta$ follows from $[W,U]=[T,U]$.
+In particular $\Tr(|W|U\rho U^*)\le2\eta$ by testing against the sign of $W$.
+We put
+\[
+ K=\mathcal T_B(T)-d_B^2\mathcal T_B(|W|).
+\]
+Equation \eqref{eq:twirlorder} gives $-D+K\le\log\rho$, so
+$\Tr e^{-D+K}\le1$ by eigenvalue monotonicity.
+The relative entropy of $\rho$ with respect to $e^{-D+K}/\Tr e^{-D+K}$
+is at most
+\[
+ \Tr(\rho W)+d_B^2\Tr(\rho\mathcal T_B(|W|))
+ \le (1+2d_B^2)\eta .
+\]
+We choose $c_0\le1$ so that $2q c_0\log 2<c_2/2$.
+Quantum Pinsker's inequality and $\|\rho-\nu\|_1\le4\varepsilon$
+now prove \eqref{eq:gibbsapprox} with a possibly smaller $c$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:defect}]
+Let the observed set be $X$ and the exterior perturbation $K$ be supported on $E$.
+We write $R=\operatorname{dist}(X,E)$, and both sets are nonempty.
+For bounded $R$ we only enlarge the constant.
+If $\operatorname{dist}(y,E)\le R/3$, we compare the two states separately to
+$\sigma(D)$ by \eqref{eq:screen} with exterior $E\cup\supp V$, which remains at
+distance at least $R/2$ from $X$ for large $R$.
+
+In the other case we put $D_t=D+K+tV$ and $B=B_y(R/8)$.
+We use quantum belief propagation, which is due to Hastings \cite{Hastings}. The kernel
+$p$ and the factorization below are those of \cite[Lemma~3.1 and Proposition~3.2]{DS} at
+$\beta=2$. We give the argument in full to make the uniformity in $K$ explicit.
+For Hermitian $M$ we set
+\[
+ \Phi_M(V)=\int_{\mathbb R} p(u)e^{iuM} V e^{-iuM}\,du,\qquad
+ p(u)=\frac{2}{\pi}\log\coth\frac{\pi |u|}{2}.
+\]
+This is an even probability density with exponential tails. Indeed, expanding
+the logarithm gives
+\[
+ \int_{\mathbb R}p(u)e^{iu\xi}\,du
+ =8\sum_{j\ge0}\frac{1}{(2j+1)^2\pi^2+\xi^2}
+ =\frac{\tanh(\xi/2)}{\xi/2},
+\]
+with value one at zero, by the logarithmic derivative of the product for
+$\cosh(\xi/2)$. In an eigenbasis of $D_t$ the divided difference of the exponential
+therefore gives the identity
+\[
+ \partial_t e^{-D_t}=-\tfrac12\{\Phi_{D_t}(V),e^{-D_t}\}.
+\]
+It follows that $e^{-D_s}=O_s e^{-D_0}O_s^*$ where
+$O'_t=-\tfrac12\Phi_{D_t}(V)O_t$ and $O_0=I$.
+Both $O_s$ and its inverse have norm at most $e^{\|V\|/2}$.
+
+We replace $D_t$ in this differential equation by $D_B+tV$ on $B$, which gives a factor
+$O_s^B$ independent of $K$. To justify the replacement, we decouple $B$ by
+removing only the bounded interaction terms $D_Z$ crossing its boundary.
+The decoupled evolution of $V$ is precisely the evolution inside $B$ since
+$E\cap B=\varnothing$. For $u\ge0$ the norm difference of the evolutions
+is at most
+\[
+ \int_0^u \sum_{Z\ \mathrm{crossing}\ B}
+ \|[D_Z,e^{iv(D_B+tV)}V e^{-iv(D_B+tV)}]\|\,dv
+\]
+by Duhamel's formula, and the same bound holds with reversed time for $u<0$.
+The finite-range Lieb--Robinson bound inside $B$ gives $Ce^{-cR}$ for
+$|u|\le c'R$ with $c'$ small, since the separation is at least $R/8-O(1)$
+and the number of crossing terms is polynomial in $R$.
+The full evolution involving $K$ enters only by unitary conjugation.
+For the remaining times we use $2\|V\|$ and the exponential tails of $p$.
+By integration and variation of constants we have $\|O_s-O_s^B\|\le Ce^{-cR}$, also when $K=0$.
+
+For any contraction $A$ supported on $X$ we write its expectation as the ratio
+of the expectations of $O_s^* A O_s$ and $O_s^*O_s$ in $\sigma(D+K)$.
+When we replace $O_s$ by $O_s^B$, we make an error of at most $Ce^{-cR}$, since all denominators are at least $e^{-\|V\|}$. We apply \eqref{eq:screen} in the original system to both resulting
+observables on $X\cup B$, at distance at least $R/6$ from $E$.
+This compares the two ratios for $K$ and $0$. We absorb the polynomial dependence on $|B|$ by decreasing the exponential rate.
+\end{proof}
+
+\section{Sparse products and the local lift}\label{app:transport}
+
+\begin{proof}[Proof of Lemma~\ref{lem:sparse}]
+We set $d_y(O)=\sup_{W_y}\norm{[O,W_y]}$ over unitaries on site $y$.
+We average over one site at a time and obtain a supported approximation, with an error of at most the sum of these quantities off the desired support.
+In particular $\norm{[O,T]}\le 2\norm T\sum_{y\in D'}d_y(O)$ for $T$
+supported on $D'$. To estimate $d_y(V_x^* O V_x)$, we telescope
+$V_x W_y V_x^*-W_y$ through the approximants starting at the identity
+(radius $-1$). The increment at radius $r\ge0$ is zero if
+$y\notin B_x(r)$, has support there otherwise, and has norm at most
+$C_1 e^{-c_1 r^\theta}$. Thus for $w(t)=e^{-a t^\theta}$ with small
+$a>0$ and $w_x(y)=w(\mathrm{dist}(x,y))$, the column of oscillations
+is bounded entrywise after the step by
+\[
+             (I+C_2 w_x w_x^{\mathsf T})d(O).
+\]
+For polynomial tails we take $w(t)=(1+t)^{-b}$ with $b$ large, starting with a correspondingly higher power.
+
+We expand the ordered product. In a term with selected centers
+$x_1,\ldots,x_m$ the endpoint factors are $w_{x_1},w_{x_m}$ and
+consecutive centers carry inner products of the two columns.
+For a fixed starting site $z$ we weight each entry at $y$ by
+$e^{a\,\mathrm{dist}(z,y)^\theta/2}$, or by
+$(1+\mathrm{dist}(z,y))^p$ for the desired power $p$. By submultiplicativity we can pay for all such factors if we replace each $w$ by $w'=\sqrt w$, or by $(1+t)^p w(t)$, throughout the expansion.
+We choose $b>p+d+1$ in the latter case. The sums at either end are bounded
+by the lattice $\ell^1$ norm of $w'$. For any fixed center $x$ the sum
+of $C_2\langle w'_x,w'_{x'}\rangle$ over other permitted centers is
+at most the tail of a summable convolution, hence below $1/2$ for
+sufficient separation. Ordered subsequences count each chain at most
+once. We sum the geometric series, and this bounds all weighted column sums, including the identity contribution. These bounds multiply under
+composition. Initially $d_y(O)\le2\norm O\,1_S(y)$, proving the result.
+\end{proof}
+
+\subsection*{Locality in the proof of Lemma~\ref{lem:lift}}
+
+We use the notation of that proof.
+At any radius $r\ge 2 M R^{6d}$ we approximate $A$ and
+every exact column through step $R$ on $B_x(r)$. The errors are at most
+$C(1+R)^d e^{-c r}$ by Lemma~\ref{lem:local}. We keep $P_S,C_S$ unchanged.
+The residual recursion multiplies a prior approximation error by at
+most $1+3\delta_S^{-1}C(1+S)^d$ and adds at most
+$C(1+R)^d\delta_S^{-1}e^{-c r}$, by the uniform bounds on the
+exact residuals. Therefore, using the geometric sequence of scales, we can bound the errors in all $K_S$ through step $R$ by $\exp(C_1 R^{6d}-c r)$. We need this estimate only for $r\ge C_2 R^{6d}$ with large $C_2$. We sum the resulting approximations through the last such $R$, and for the rest we use the exponential norm decay.
+
+\section{Low energy, excitations, and the gradient}\label{app:low}
+\renewcommand{\theequation}{4.\arabic{equation}}
+\setcounter{equation}{0}
+
+\begin{proof}[Proof of Lemma~\ref{lem:probe}]
+We take $L=C_1 R^d$ with $C_1$ large enough for Lemma~\ref{lem:static} on
+$B_x(R)$, and $C_*=C_1^6$. We write $\eta=YY^*$. The lemma and screening give
+\begin{equation}\label{eq:probe-left}
+ |\Tr((\eta-\sigma)O)|\le C e^{-cR}\|O\|
+ \qquad (\supp O\subset B_x(\lfloor R/2\rfloor)).
+\end{equation}
+Here the polynomial prefactor is absorbed in the exponential, and if the
+ball fills the system the exterior perturbation is a scalar. Real and
+imaginary parts allow general $O$.
+
+We give the passage from this physical estimate to a doubled observable.
+Let $r=\lceil(\log R)^{2/\theta}\rceil$, $b=|B_x(r)|$, and
+$z_0=(1+b+\log R)^2$. We use the cut-off letter $X_u$ in the proof of
+Lemma~\ref{lem:static}, now integrating over $|z|\le z_0$ with the same
+normalization. For each on-site Pauli $u$ in $B_x(r)$ we put
+$M_u=\alpha_{-1/2}(X_u)$. We have
+\begin{align}
+ \|u-X_u\|&\le C e^{-cz_0},&
+ \|M_u\|&\le C e^{Cz_0},&
+ \|M_uY-YX_u\|_2&\le e^{-cL^4}.\label{eq:move-letter}
+\end{align}
+Indeed, $\alpha_{-1/2}(J_u(z))=e^{-z/2+1/4}J_u(z-1)$, so the last
+estimate integrates the pointwise annihilator estimate at $v=0$ and
+$z-1$, with a loss at most $C e^{Cz_0}$. Here $z_0$ is polylogarithmic
+in $R$ and the pointwise estimate uses the original parameter $L$.
+For the identity letter we use $X_u=M_u=I$. The real-time integral for
+the shifted jump and the finite-range Lieb--Robinson bound also give
+an approximation of $M_u$ on $B_x(\lfloor R/2\rfloor)$ with error
+$C e^{Cz_0-cR}$, uniformly over these sites. Indeed, we truncate the time
+integral at a small multiple of $R$ and bound the rest by its
+Gaussian tail.
+
+For a Pauli word $J$ on this small ball we take the product of the
+$M_u$ in the same order and denote its localized version by $M_J$.
+We first replace the entire word on the right by the product of the
+$X_u$, at cost $Cb e^{-cz_0}(1+C e^{-cz_0})^b$. Only then do we move the
+letters one by one across $Y$ using \eqref{eq:move-letter}. Including
+localization, the total error satisfies
+\[
+ \|YJ-M_JY\|_2
+ \le Cb e^{-cz_0}(1+C e^{-cz_0})^b
+       + Cb e^{Cbz_0}(e^{-cL^4}+e^{-cR}).
+\]
+The same holds for $\Omega$, with the intertwining exact before
+localization. For a second word $I'$ on the small ball we compare
+$\Tr(Y^* I' YJ)$ with $\Tr(\Omega^* I'\Omega J)$ by applying
+\eqref{eq:probe-left} to $I'M_J$, of norm at most $C e^{Cbz_0}$.
+A bounded local approximation to $Q_x$ on $B_x(r)$ is a sum of
+operators $Y\mapsto I'YJ$ with sum of absolute coefficients at most
+$C e^{Cb}$, by the normalized Pauli expansion on the doubled ball.
+After this loss the errors still decrease faster than every power
+of $R^{-1}$. Since $Q_x\Omega=0$, the localization error for $Q_x$
+completes the proof.
+\end{proof}
+
+\subsection*{Localization in the proof of Proposition~\ref{prop:compare}}
+
+We record two localization facts in the product coordinates.
+For the annihilator column $\mathsf B_j$ with indices $(u,v,z)$
+at $j$, we conjugate the input and output by $U$, leaving the column
+index unchanged. This gives a column annihilating the product vacuum,
+with approximants supported on $B_j(l)$ of error $C e^{-c l^\theta}$
+in operator norm into the direct integral. Indeed, we apply
+Lemma~\ref{lem:local} at radius $\lfloor l/2\rfloor$ and the locality
+of Theorem~\ref{thm:transport} to the result. We can extend the latter bound to columns if we adjoin the output index as a spectator at $j$ and write the column as a single off-diagonal block. The
+locality proof by commutators and site averages is unchanged. By the same reasoning we have approximants to $U^*TU$ with error $C(1+l)^{-p_0}\|T\|_{p_0,j}$ for any such centered operator $T$, if we first truncate its defining sum.
+
+Whenever the exact operator kills the product vacuum, we can arrange that an approximant kills the vacuum on its own ball. For this we multiply it on the right by the complement of that local vacuum projection. To see that the discarded part has norm at most the approximation error, we test on the full vacuum and use the tensor product form of the discarded operator. We take differences of these corrected approximants at successive
+integer radii, starting with radius zero, and return to the original
+coordinates. This gives the decomposition of $\mathsf B_j$ after \eqref{eq:count-balls},
+and similarly that of $T$.
+
+\renewcommand{\theequation}{5.\arabic{equation}}
+\setcounter{equation}{0}
+\begin{proof}[Proof of Lemma~\ref{lem:gradient}]
+First we give an estimate for replacing logarithms. For densities $p,t$
+with $t$ faithful and $p\le M t$, $M\ge1$, and any $L\ge 2$,
+\begin{equation}\label{eq:logpair}
+ \norm{(\log p-\log t)\sqrt p}_2
+ \le C(1+L)\norm{\sqrt p-\sqrt t}_2
+       +C\sqrt{M+1}(1+L)e^{-L/2}.
+\end{equation}
+We use the joint weights $p_j|\langle u_j,v_k\rangle|^2$ on eigenpairs
+$(p_j,u_j),(t_k,v_k)$ with $p_j>0$. For $s=\log(p_j/t_k)$ the
+left side squared is the second moment of $s$. The expectations of
+$e^{s}$ and $e^{-s}$ are at most $M$ and 1, respectively, since
+$\Tr p t^{-1}p\le M$ by the order assumption. On $|s|\le L$ we use
+$|s|\le C(1+L)|1-e^{-s/2}|$, and on the complement we use the two
+exponential tails. This proves \eqref{eq:logpair}, including the case of a
+kernel for $p$. We also use
+$\norm{\sqrt p-\sqrt t}_2^2\le\norm{p-t}_1$
+(the Powers--St{\o}rmer inequality). For a direct proof let
+$R=\sqrt p-\sqrt t$. Then
+$\Tr\operatorname{sign}(R)(p-t)=\Tr |R|(\sqrt p+\sqrt t)
+\ge\Tr R^2$, by taking diagonal entries in the eigenbasis of $R$.
+
+We choose a ball $B=B_i(b)$ of radius a sufficiently large power of $1+\ell$
+so that $Q_i$ has a doubled approximation supported in $B$ with
+operator error below $(2n)^{-100}$. Here and below constant factors can
+be enlarged for small $n$. We set $L_0'$ to be a sufficiently large multiple
+of $|B|+1+\ell$ for Lemma~\ref{lem:static}, with
+$e^{-cL_0'}\le (2n)^{-100}$. We choose a larger radius $r$ still polynomial
+in $1+\ell$ such that every unit vector in the range of
+$P=\prod_{j\in B_i(r)}P_j$ has energy on $B$ at most
+$\exp(-(L_0')^6)$. Indeed, we conjugate each column from Lemma~\ref{lem:local}
+by $U$ into the product frame. By Theorem~\ref{thm:transport} the column
+has a stretched exponentially accurate approximation on $B_i(r)$ for
+$r\ge 2b+2$. It annihilates the full product vacuum, so the approximation
+has norm at most the approximation error on the local vacuum subspace.
+For columns, we can apply this argument by shells in the integrated squared operator norm. We sum over the $|B|$ centers, and this proves the claim.
+
+We put $A=PX$, $B'=X-A$, and $\delta=\norm{B'}_2$. Both are killed by $Q_i$,
+and $\delta^2\le\sum_{j\in B_i(r)}\norm{Q_j X}_2^2$. We write $p_V=VV^*/\norm V_2^2$
+for any nonzero matrix $V$. Below we omit zero summands and their normalized
+states. Let $\mathcal T$ be the single-copy normalized twirl on $B$
+and $\kappa=(2n)^{-60}$. We form the trace-one normalization $t$ of
+\[
+ p_X+\kappa\left(\mathcal T p_X+p_A+\mathcal T p_A+\mathcal T_{B^+}p_A+
+              p_{B'}+\mathcal T p_{B'}+I/\dim\cH\right).
+\]
+Here $B^+$ includes the terms touching $B$, as in Lemma~\ref{lem:static},
+and $\mathcal T_{B^+}$ is the analogous twirl on that set.
+Then $\norm{t-p_X}_1\le C\kappa$ and $p_X\le C t$.
+With $L=300(1+\ell)$ in \eqref{eq:logpair} we can replace $(\log p_X)X$ by $(\log t)X$ with error $O(n^{-20})$ in norm.
+Here $XX^*=p_X$, so the norm in \eqref{eq:logpair} is unchanged
+with $X$ in place of $\sqrt{p_X}$ on the right of the logarithms.
+It suffices to bound $Q_i((\log t+D)X)$, because $Q_i$ preserves adjoints
+and $g(X)$ uses the Hermitian part of the corresponding left product.
+
+For $B'$ we subtract the exterior operator
+$\log(\mathcal T t)+D_{\rm ext}$, where $D_{\rm ext}$ consists of
+terms disjoint from $B$. It has norm $O(n+1+\ell)$ owing to the identity
+in $t$. Its left multiplication commutes with the supported approximation
+to $Q_i$, so after application of $Q_i$ its contribution on $B'$ is
+$O(n^{-20})$. On the other hand,
+$t\le 2^{2q|B|}\mathcal T t$ and $\mathcal T t\le C\kappa^{-1}t$.
+For the first bound we retain the identity in the Pauli average, and the second follows directly from the mixture. By operator monotonicity of the logarithm and the bounded local strength, the contribution of $B'$ is now at most $C(|B|+1+\ell)\delta+O(n^{-20})$.
+
+For $A$ we take the regularization $\rho$ from Lemma~\ref{lem:static}
+for the normalized vector $A/\norm A_2$ with parameter $L_0'$.
+We compare each component of the regularization with its occurrence in the common mixture and find $\rho\le C\kappa^{-1}t$. Furthermore we have
+\[
+ \norm{\sqrt\rho-\sqrt t}_2
+ \le C(\sqrt\kappa+\delta).
+\]
+Indeed the regularization and the common mixture each cost $O(\sqrt\kappa)$
+at their own endpoints. For the middle comparison we use
+$\norm{|V|-|W|}_2\le\sqrt2\norm{V-W}_2$ for matrices,
+obtained by applying the scalar Lipschitz inequality for absolute
+value in two eigenbases to the Hermitian dilations with off-diagonal
+blocks $V,V^*$ and $W,W^*$. We apply it to the adjoints of $A/\norm A_2$
+and $X$, at distance at most $2\delta$.
+
+It follows from \eqref{eq:logpair} and $AA^*\le 2\rho$ that
+$\norm{(\log t-\log\rho)A}_2\le C(1+\ell)\delta+O(n^{-20})$.
+Now $W=\log\rho+D-\mathcal T(\log\rho+D)$ has
+$\norm{W\rho}_1\le e^{-cL_0'}$ and $\norm W_\infty\le C(n+(L_0')^4)$
+by the identity regularization. Hence
+\[
+ \norm{W A}_2^2\le 2\Tr W^2\rho
+      \le 2\norm W_\infty\norm{W\rho}_1 .
+\]
+We choose $L_0'$ large enough also to make this $O(n^{-40})$.
+The remaining exterior operator commutes with the approximation to
+$Q_i$ as before, with only polynomial norm cost. This gives the result.
+\end{proof}
+
+\section{Relaxation and entropy contraction}\label{app:entropy}
+
+\subsection*{Proof of \eqref{eq:renyi-use}}
+
+Let $Z_t=\sigma^{-1/4}(e^{t\cL_*}\rho)\sigma^{-1/4}$
+and $Y_t=Z_t/\|Z_t\|_2$. By detailed balance we have $\partial_t Z_t=-\cA Z_t$. The logarithmic derivative of $\|Z_t\|_2^2$ is $-2\cE(Y_t)$. By Jensen's inequality we have
+\[
+ D_{\rm rel}(Y_t^2\Vert\sigma)\ge -2\log\Tr(Y_t\Omega)=\log\|Z_t\|_2^2 .
+\]
+For the inequality we use the weights $y_i^2|\langle i,j\rangle|^2$
+on eigenpairs of $Y_t,\sigma$ with eigenvalues $y_i,s_j$ and apply
+concavity of the logarithm to $\sqrt{s_j}/y_i$ on the positive weights. This proves \eqref{eq:renyi-use}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:relax}]
+The restriction to a ball of radius $R$ has at most $C(1+R)^d$
+sites and still has at most one defect. Its log inverse smallest Gibbs
+eigenvalue is at most $C(1+R)^d$. By Proposition~\ref{prop:poly}
+and \eqref{eq:renyi-use}, the trace mixing time at error $1/4$
+is at most $C\log^C(3+R)$, in particular at most $C(1+R)^{1/2}$.
+We iterate, using the positive and negative parts of a traceless Hermitian matrix, and we get a trace error of at most $8\exp(-c t/(1+R)^{1/2})$.
+All these estimates concern a single copy.
+
+We spell out the local extension of \cite[Proposition 6.7]{CDL}.
+For $R\ge 2r+2$, the difference of the full and ball evolutions of
+$O$ is bounded by
+$C(1+R)^C\exp(Ct-cR)\|O\|$. To see this, we apply Duhamel's
+formula to the difference of the generators acting on the ball
+evolution up to time $t$. At centers within $3R/4$ of $x$ we compare
+both terms with their common restriction to radius $\lfloor R/4\rfloor$
+using Lemma~\ref{lem:local}(b). At farther centers $y$ we write
+$l=\operatorname{dist}(x,y)$ and truncate each term at radius
+$\lfloor l/6\rfloor$, with zero used for a missing term.
+The errors are $O(e^{-c l})$. The truncated terms kill the identity
+and act at distance at least $l/6$ from the initial support.
+We twirl their supports and apply Lemma~\ref{lem:local}(c), and we see that their contributions are at most $C(1+l)^C e^{Ct-cl}\|O\|$. Summation and contractivity give the stated estimate.
+By duality the ball evolution is within
+$C\exp(-c t/(1+R)^{1/2})\|O\|$ of the scalar given by its
+own Gibbs expectation. By stationarity of $\sigma$ we can replace this scalar by $\Pi O$, and this at most doubles the total error. We take $R$ to be a sufficiently large fixed multiple of $1+t$, and this gives \eqref{eq:regional-decay}. For $X$ as in the statement we truncate at
+a sufficiently small multiple of $t$ and again subtract the expectation in $\sigma$. Contractivity
+bounds the tail, so $\|e^{t\cL} X\|\le C\exp(-c t^\eta)$ for some
+$\eta>0$. To localize the integral on $B_x(R)$ we discard times beyond
+a small multiple of $R$, and on the remaining times we replace $X$
+by its approximation on $B_x(\lfloor R/3\rfloor)$ and evolve in the
+ball. The errors are again stretched
+exponential.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:bootstrap}: the modified inequality]
+We use the normalization of \cite[(2.11)--(2.13)]{CDL}. Thus $\alpha_2$ is the largest constant with
+$\tfrac12\alpha_2 D_{\rm rel}(Y^2\Vert\sigma)\le\cE(Y)$ for all positive $Y$ of unit
+Hilbert--Schmidt norm, and $\alpha_1$ is the largest constant such that
+$2\alpha_1D_{\rm rel}(\rho\Vert\sigma)$ is at most the entropy production of $\rho$, for all
+faithful states $\rho$. By \eqref{eq:uniform-entropy} we have
+$\alpha_2\ge2/C$. We fix $t\ge0$ and put $\Phi=e^{t\cL_*}$,
+$a=e^{-2t/C}$. By \eqref{eq:renyi-use} the sandwiched divergence
+contracts by $a$ on every tensor power.
+Here is a direct typical-projection argument for the remaining step.
+For a state $\rho$ we put $S=-\Tr\rho\log\rho$,
+$h=-\Tr\rho\log\sigma$. On $m$ copies let $P$ be the spectral
+projection of $\rho^{\otimes m}$ onto eigenvalues at most
+$e^{-m(S-\varepsilon)}$ and $Q$ that of $\sigma^{\otimes m}$
+onto eigenvalues at least $e^{-m(h+\varepsilon)}$. By the ordinary
+law of large numbers both have probability tending to one in
+$\rho^{\otimes m}$, using the corresponding measurement bases.
+The normalization $\nu_m$ of $QP\rho^{\otimes m}PQ$ consequently
+approaches $\rho^{\otimes m}$ in trace norm, as is seen by applying
+$QP$ to a purification and using the triangle inequality. Moreover
+\[
+ \nu_m\le (1+o(1)) e^{m(h-S+2\varepsilon)}\sigma^{\otimes m}.
+\]
+If $\nu\le b\tau$, then we conjugate by $\tau^{-1/4}$, take the trace against $\tau^{-1/4}\nu\tau^{-1/4}$, and get $\widetilde D_2(\nu\Vert\tau)\le\log b$.
+
+For $\rho'=\Phi(\rho)$ we use the analogous $S',h'$ and reverse both
+spectral cutoffs, taking $P'$ for eigenvalues at least
+$e^{-m(S'+\varepsilon)}$ of $(\rho')^{\otimes m}$ and $Q'$ for
+eigenvalues at most $e^{-m(h'-\varepsilon)}$ of $\sigma^{\otimes m}$.
+The effect $E=Q'P'Q'$ has probability tending to one in
+$\Phi^{\otimes m}(\nu_m)$ by trace contractivity and the same
+typicality argument. Its probability in $\sigma^{\otimes m}$ is
+at most $e^{-m(h'-S'-2\varepsilon)}$ by the rank bound on $P'$.
+For any effect $E$, Cauchy--Schwarz gives
+\[
+ (\Tr E\omega)^2\le
+ e^{\widetilde D_2(\omega\Vert\tau)}\Tr E\tau,
+\]
+since $\|\tau^{1/4}E\tau^{1/4}\|_2^2
+\le\Tr E^2\tau\le\Tr E\tau$.
+We take logs, divide by $m$, and let first $m\to\infty$ and then $\varepsilon\downarrow0$. This gives $h'-S'\le a(h-S)$. For faithful input we differentiate at zero time and find $\alpha_1\ge1/C$.
+\end{proof}
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{11}
+\raggedright
+\bibitem{CDL} H. Chen, Z. Ding, and J. Lu,
+\emph{Size-independent logarithmic Sobolev inequalities for quantum Gibbs samplers},
+\href{https://arxiv.org/abs/2610.31571v2}{arXiv:2610.31571v2} (2026)
+\bibitem{CKG} C.-F. Chen, M. J. Kastoryano, and A. Gily\'en,
+\emph{An efficient and exact noncommutative quantum Gibbs sampler},
+\href{https://arxiv.org/abs/2311.09207v2}{arXiv:2311.09207v2} (2025)
+\bibitem{Hastings} M. B. Hastings,
+\emph{Quantum belief propagation: An algorithm for thermal quantum systems},
+Phys. Rev. B \textbf{76} (2007), 201102,
+\url{https://doi.org/10.1103/PhysRevB.76.201102}
+\bibitem{KB} M. J. Kastoryano and F. G. S. L. Brand\~ao,
+\emph{Quantum Gibbs samplers: The commuting case},
+Comm. Math. Phys. \textbf{344} (2016), 915--957,
+\href{https://arxiv.org/abs/1409.3435v3}{arXiv:1409.3435v3} $\cdot$
+\url{https://doi.org/10.1007/s00220-016-2641-8}
+\bibitem{LR} E. H. Lieb and D. W. Robinson,
+\emph{The finite group velocity of quantum spin systems},
+Comm. Math. Phys. \textbf{28} (1972), 251--257,
+\url{https://doi.org/10.1007/BF01645779}
+\bibitem{MO1} F. Martinelli and E. Olivieri,
+\emph{Approach to equilibrium of Glauber dynamics in the one phase region. I. The attractive case},
+Comm. Math. Phys. \textbf{161} (1994), 447--486,
+\url{https://doi.org/10.1007/BF02101929}
+\bibitem{MO2} F. Martinelli and E. Olivieri,
+\emph{Approach to equilibrium of Glauber dynamics in the one phase region. II. The general case},
+Comm. Math. Phys. \textbf{161} (1994), 487--514,
+\url{https://doi.org/10.1007/BF02101930}
+\bibitem{Tables} Open Mathematical Physics for Quantum Thermalization,
+\emph{Gibbs sampling and thermalization on open cubes}, research draft,
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/b49f4f67b1a681792a1dde6a949689e30caa9ec6/equivalences/gibbs-two-tables-proofs.pdf}{proof edition, repository snapshot b49f4f67} (December 2026)
+\bibitem{DS} C. Rouz\'e and D. Stilck Fran\c ca,
+\emph{Rapid mixing of Gibbs samplers via quantum Dobrushin--Shlosman conditions},
+\href{https://arxiv.org/abs/2610.03578v2}{arXiv:2610.03578v2} (2026)
+\bibitem{RSA} C. Rouz\'e, D. Stilck Fran\c ca, and \'A. M. Alhambra,
+\emph{Optimal quantum algorithm for Gibbs state preparation},
+Phys. Rev. Lett. \textbf{136} (2026), 060601,
+\url{https://doi.org/10.1103/lhht-svmn}
+\bibitem{SZ} D. W. Stroock and B. Zegarlinski,
+\emph{The logarithmic Sobolev inequality for discrete spin systems on a lattice},
+Comm. Math. Phys. \textbf{149} (1992), 175--193,
+\url{https://doi.org/10.1007/BF02096629}
+\end{thebibliography}
+\end{document}

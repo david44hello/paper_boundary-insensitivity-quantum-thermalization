@@ -575,8 +575,9 @@ noncomputable def applyLayer {d q : ℕ} {Λ : Finset (Site d)} {R : ℕ}
     (L : BallUnitaryLayer (q := q) Λ R) : SuperOp d q Λ :=
   L.centers.toList.foldl (fun acc x => (L.gate x).comp acc) LinearMap.id
 
-/-- A doubled-lattice circuit of arbitrary ball unitaries with maximum gate radius `maxRadius`
-and depth `layers.length`. -/
+/-- A doubled-lattice circuit of arbitrary ball unitaries with depth `layers.length`. The number
+`maxRadius` is a common upper bound for the gate radii. No gate has to attain it, and there may be
+no layers. -/
 structure BallCircuit {d q : ℕ} (Λ : Finset (Site d)) where
   maxRadius : ℕ
   layers : List (BallUnitaryLayer (q := q) Λ maxRadius)

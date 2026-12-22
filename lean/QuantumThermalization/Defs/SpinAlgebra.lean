@@ -302,9 +302,9 @@ noncomputable def bellState {d q : ℕ} (Λ : Finset (Site d)) : Op d q Λ :=
   ((Real.sqrt ((2 : ℝ) ^ (q * Λ.card)))⁻¹ : ℂ) • (1 : Op d q Λ)
 
 /-- A first-transport doubled unitary frame `(U, Uinv)` for Hamiltonian `D` with
-stretched-exponential locality constants `(C, c, θ)`: Hermiticity-preserving mutually
-inverse doubled unitaries mapping `bellState Λ` to `gibbsPurif D` whose forward and
-inverse conjugations both obey stretched-exponential locality. -/
+stretched-exponential locality constants `(C, c, θ)`: `U` and `Uinv` are doubled unitaries that
+preserve Hermiticity and are inverse to each other, `U` maps `bellState Λ` to `gibbsPurif D`, and
+the conjugations in both directions obey stretched-exponential locality. -/
 def IsFirstTransport {d q : ℕ} {Λ : Finset (Site d)} (D : Op d q Λ)
     (C c θ : ℝ) (U Uinv : SuperOp d q Λ) : Prop :=
   IsDoubledUnitary U ∧ IsDoubledUnitary Uinv ∧

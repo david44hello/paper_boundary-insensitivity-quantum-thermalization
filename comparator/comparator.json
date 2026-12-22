@@ -18,6 +18,7 @@
     "QuantumThermalization.thm_3_3_first_transport_unitary",
     "QuantumThermalization.lem_4_1_low_energy_probe",
     "QuantumThermalization.prop_4_2_excitation_comparison",
+    "QuantumThermalization.prop_4_2_every_large_exponent",
     "QuantumThermalization.lem_5_1_local_entropy_gradient",
     "QuantumThermalization.lem_6_1_rank_doubling",
     "QuantumThermalization.lem_6_2_terminal_sector_entropy",

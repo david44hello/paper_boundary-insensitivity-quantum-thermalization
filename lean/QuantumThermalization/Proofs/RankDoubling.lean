@@ -2,14 +2,14 @@
 module
 
 public import QuantumThermalization.Core.RankDoublingMatrix
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 
 /-!
 # Proof of Lemma 6.1 (Rank doubling)
 
 Wires the unconditional pure-Mathlib engine `QuantumThermalization.Core.RankDoublingMatrix`
 (Hermitian Eckart–Young, `cfc` continuity, finite singular parameter integration, and
-`RankDoublingCore` scalar/Abel/KL/pair-grouping inequalities) directly to `RankDoublingInputs`,
+`RankDoublingCore` scalar/Abel/KL/pair-grouping inequalities) directly to `TraceDerivativeFacts`,
 proving `proof_lem_6_1_rank_doubling` with zero custom axioms.
 -/
 
@@ -19,8 +19,8 @@ namespace QuantumThermalization
 
 open scoped ComplexOrder Matrix
 
-/-- Proof of **Lemma 6.1** (Rank doubling) against the locked `RankDoublingInputs` bundle. -/
-theorem proof_lem_6_1_rank_doubling (RD : RankDoublingInputs) :
+/-- Proof of **Lemma 6.1** (Rank doubling) from the two trace derivatives. -/
+theorem proof_lem_6_1_rank_doubling (RD : TraceDerivativeFacts) :
     ∀ {m : ℕ} (σ X Z₁ : Matrix (Fin m) (Fin m) ℂ),
       σ.PosDef → σ.trace = 1 → X.IsHermitian → Z₁.IsHermitian →
       let dF := if hsNorm X = 0 then 0 else

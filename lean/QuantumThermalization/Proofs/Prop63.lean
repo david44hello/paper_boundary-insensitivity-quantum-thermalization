@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -446,7 +446,7 @@ private lemma cfc_poly_eval_gen {n : Type*} [Fintype n] [DecidableEq n]
 
 /-- Transfer Lemma 6.1 (rank doubling) from `Fin m` to `Op d q Λ` via `Fintype.equivFin`. -/
 private lemma rank_doubling_op {d q : ℕ} {Λ : Finset (Site d)}
-    (RD : RankDoublingInputs) (σ X Z₁ : Op d q Λ)
+    (RD : TraceDerivativeFacts) (σ X Z₁ : Op d q Λ)
     (hσ : σ.PosDef) (hσ_tr : σ.trace = 1) (hX : X.IsHermitian) (hZ : Z₁.IsHermitian) :
     let dF := if hsNorm X = 0 then 0 else
       let Xhat := ((hsNorm X)⁻¹ : ℂ) • X
@@ -648,7 +648,7 @@ set_option maxHeartbeats 600000 in
 `EntropyTreeCore`, Lemma 5.1, Proposition 4.2, and Theorem 3.3. -/
 theorem prop_6_3_preliminary_polylog_lsi_from_inputs {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (QI : QuantumInfoInputs d q)
+    (RD : TraceDerivativeFacts) (QI : MatrixInequalityFacts d q)
     (hScreen : HasExpScreening Fam)
     (hThm33 : ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →

@@ -19,7 +19,7 @@ import Mathlib.Tactic.Ring
 # Pure-Mathlib Lieb–Robinson ball cut and local-vacuum CKG energy bound for Lemma 5.1
 
 Self-contained support layer for `Proofs/Lemma51.lean`, using only `Core/LocalLogStrip`,
-`Core/LocalLogFilter`, and `Core/LocalLogMatrix` (no `LR`/`FA`/`CDL` external bundles):
+`Core/LocalLogFilter`, and `Core/LocalLogMatrix`:
 1. `scaledInteraction I y s : Interaction d q r₀ J` (`s ∈ [0, 1]`) with
    `inducedHam (scaledInteraction I y s) Λ = partialInsertionHam I Λ y s`, plus `negInteraction`.
 2. Pure-Mathlib Hastings–Koma finite-range Hamiltonian Lieb–Robinson bound (6-line Grönwall)

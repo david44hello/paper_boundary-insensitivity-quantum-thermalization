@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Core.LocalLogStrip
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
@@ -270,7 +270,7 @@ section Equivalences
 
 /-- **Theorem 1.1 step**: `HasUniformL2LSI Fam → HasLogTraceMixing Fam`. -/
 theorem hasUniformL2LSI_to_hasLogTraceMixing {d q r₀ : ℕ} {J : ℝ}
-    {Fam : SystemFamily d q r₀ J} (CDL : CitedCKGAndCDL d q r₀ J)
+    {Fam : SystemFamily d q r₀ J} (CDL : SamplerFacts d q r₀ J)
     (hL2 : HasUniformL2LSI Fam) : HasLogTraceMixing Fam := by
   obtain ⟨C₂, hC₂, hLSI⟩ := hL2
   let K_vol : ℝ := max 1 ((q : ℝ) * Real.log 2 + 2 * max 0 J)
@@ -353,8 +353,8 @@ theorem hasUniformL2LSI_to_hasLogTraceMixing {d q r₀ : ℕ} {J : ℝ}
 
 /-- **Theorem 1.1 step**: `HasUniformMLSI Fam → HasLogTraceMixing Fam`. -/
 theorem hasUniformMLSI_to_hasLogTraceMixing {d q r₀ : ℕ} {J : ℝ}
-    {Fam : SystemFamily d q r₀ J} (QI : QuantumInfoInputs d q)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    {Fam : SystemFamily d q r₀ J} (QI : MatrixInequalityFacts d q)
+    (CDL : SamplerFacts d q r₀ J)
     (hMLSI : HasUniformMLSI Fam) : HasLogTraceMixing Fam := by
   obtain ⟨c_m, hc_m, hcont⟩ := hMLSI
   let K_vol : ℝ := max 1 ((q : ℝ) * Real.log 2 + 2 * max 0 J)
@@ -429,8 +429,8 @@ theorem hasUniformMLSI_to_hasLogTraceMixing {d q r₀ : ℕ} {J : ℝ}
 /-- **Theorem 1.1 step**: `HasLogTraceMixing Fam → HasExpScreening Fam`. -/
 theorem hasLogTraceMixing_to_hasExpScreening {d q r₀ : ℕ} {J : ℝ}
     {Fam : SystemFamily d q r₀ J}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hMix : HasLogTraceMixing Fam) : HasExpScreening Fam := by
   obtain ⟨C_mix, hCmix, hmix⟩ := hMix
   obtain ⟨C_cut, v_cut, c_cut, hCcut, hvcut, hccut, hreg⟩ := evolveHeis_region_cut LR FA CDL
@@ -858,7 +858,7 @@ set_option maxHeartbeats 800000 in
 from Lemma 3.2 and Picard–Lindelöf unitary ODE via disjoint ball-unitary color layers. -/
 theorem hasPolylogPurificationPrep_from_lem_3_2 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J)
+    (LR : PropagationFacts d q r₀ J)
     (hLem32 : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →
@@ -1269,8 +1269,8 @@ section Theorem11Main
 from Theorem 7.2 and Lemma 3.2. -/
 theorem thm_1_1_equivalence_and_preparation_from_inputs {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (CDL : SamplerFacts d q r₀ J)
     (hThm72 : HasExpScreening Fam → HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam)
     (hLem32 : HasExpScreening Fam →
       ∃ C c : ℝ, 0 < C ∧ 0 < c ∧

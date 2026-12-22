@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.Theorem72
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
@@ -954,7 +954,7 @@ private lemma weightedCommOp_smul_72f {n : Type*} [Fintype n] [DecidableEq n]
 /-- Single-step MVT relative-entropy increment along one site insertion on copy `c`. -/
 private lemma single_step_ent_diff_le {m d q r₀ : ℕ} {J : ℝ}
     (hm : 1 ≤ m) (c : Fin m)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (CDL : SamplerFacts d q r₀ J)
     (I_A : Interaction d q r₀ J) (Λ : Finset (Site d)) (z : Site d) (hz : z ∈ Λ)
     (D_other : Fin m → Op d q Λ) (hD_other : ∀ c', (D_other c').IsHermitian)
     (D_fin : Op d q Λ)
@@ -1932,7 +1932,7 @@ private lemma build_second_transport_data {d q r₀ : ℕ} {J : ℝ}
 
 /-- Base-case `D = 0` relative entropy reduced into the first-transport frame `Y_bell`. -/
 private lemma base_case_first_transport_le {m d q : ℕ}
-    (hd : 1 ≤ d) (Λ : Finset (Site d)) (RD : RankDoublingInputs)
+    (hd : 1 ≤ d) (Λ : Finset (Site d)) (RD : TraceDerivativeFacts)
     (D : Op d q Λ) (U_fin U_fin_inv U_full U_full_inv : SuperOp d q Λ)
     (hUfin_inv_u : IsDoubledUnitary U_fin_inv)
     (hUfin_RL : U_fin_inv.comp U_fin = LinearMap.id)
@@ -2067,7 +2067,7 @@ private lemma base_case_first_transport_le {m d q : ℕ}
 /-- Single-copy telescoping across all `centers.length` site insertions on copy `c : Fin m`. -/
 private lemma single_copy_telescope_le {m d q r₀ : ℕ} {J : ℝ}
     (hm : 1 ≤ m) (c : Fin m)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (CDL : SamplerFacts d q r₀ J)
     (I : Interaction d q r₀ J) (Λ : Finset (Site d))
     (C_p c_p θ_p p₂ p₃ p₄ p₅ : ℝ)
     (hp₂ : 0 < p₂) (hp₃_eq : p₃ = p₂ + 3 * (d : ℝ) + 2)
@@ -2449,9 +2449,9 @@ private lemma single_copy_telescope_le {m d q r₀ : ℕ} {J : ℝ}
 directly from the Section 6 second-transport local generator existence (`hSec6`). -/
 theorem thm_7_2_uniform_tensor_l2_lsi_and_mlsi_from_sec6 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs)
-    (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (RD : TraceDerivativeFacts)
+    (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hThm33_in :
       ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →

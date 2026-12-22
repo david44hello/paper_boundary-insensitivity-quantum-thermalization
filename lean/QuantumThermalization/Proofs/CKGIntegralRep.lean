@@ -2,7 +2,7 @@
 module
 
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
 import QuantumThermalization.Proofs.MatrixTraceProps
@@ -708,7 +708,7 @@ lemma ckgHc_integrable_time {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matri
 
 /-- Exact real-time integral representation of `(i / 2) tanh(ad_D / 4)(A)` from `FA.tanh_fourier_integral`:
 `(i / 2) • adFunc D (fun a => Real.tanh (a / 4)) A = ∫_{t > 0} (sinh(2πt))⁻¹ (α_{it}(A) - α_{-it}(A)) dt`. -/
-theorem adFunc_tanh_eq_integral (FA : ClassicalFourierInputs)
+theorem adFunc_tanh_eq_integral (FA : HyperbolicFourierFacts)
     {D : Matrix n n ℂ} (hD : D.IsHermitian) (A : Matrix n n ℂ) :
     (Complex.I / 2) • adFunc D (fun a => Real.tanh (a / 4)) A =
       ∫ t in Set.Ioi (0 : ℝ), ((Real.sinh (2 * Real.pi * t))⁻¹ : ℂ) •
@@ -906,7 +906,7 @@ lemma ckgR_op_embedOp {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
   have h := ckgJumpHeisMap_embedOp_action hB hMB u_B 1 1
   simpa [embedOp_one] using h
 
-lemma ckgHc_op_embedOp (FA : ClassicalFourierInputs) {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
+lemma ckgHc_op_embedOp (FA : HyperbolicFourierFacts) {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
     {M_B : Op d q B} (hMB : M_B.IsHermitian) (u_B : Op d q B) :
     ckgHc_op (embedOp hB M_B) (embedOp hB u_B) = embedOp hB (ckgHc_op M_B u_B) := by
   unfold ckgHc_op
@@ -933,7 +933,7 @@ lemma ckgHc_op_embedOp (FA : ClassicalFourierInputs) {d q : ℕ} {B Λ : Finset 
   simpa using (embedOp_smul hB (-1 : ℂ) _).symm
 
 /-- `ckgLHeisSite (embedOp hB M_B) (hB hxB)` is supported in `B` whenever `x ∈ B` and `M_B` is Hermitian! -/
-theorem superOpSupportedIn_ckgLHeisSite (FA : ClassicalFourierInputs)
+theorem superOpSupportedIn_ckgLHeisSite (FA : HyperbolicFourierFacts)
     {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
     {M_B : Op d q B} (hMB : M_B.IsHermitian) {x : Site d} (hxB : x ∈ B) :
     SuperOpSupportedIn B hB (ckgLHeisSite (embedOp hB M_B) (hB hxB)) := by

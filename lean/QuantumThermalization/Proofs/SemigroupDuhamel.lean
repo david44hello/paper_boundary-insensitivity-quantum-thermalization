@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -605,7 +605,7 @@ lemma trace_gibbsState_mul_evolveHeis {d q : ℕ} {Λ : Finset (Site d)} {D : Op
     (gibbsState D * evolveHeis D t O).trace = (gibbsState D * O).trace := by
   rw [trace_mul_evolveHeis hD, evolveState_gibbsState hD]
 
-lemma opNorm_evolveHeis_le {d q r₀ : ℕ} {J : ℝ} (CDL : CitedCKGAndCDL d q r₀ J)
+lemma opNorm_evolveHeis_le {d q r₀ : ℕ} {J : ℝ} (CDL : SamplerFacts d q r₀ J)
     {Λ : Finset (Site d)} {D : Op d q Λ} (hD : D.IsHermitian) {t : ℝ} (ht : 0 ≤ t) (O : Op d q Λ) :
     opNorm (evolveHeis D t O) ≤ opNorm O := by
   have hcb : superOpCBNorm (expSuperOp (ckgLHeis D) t) ≤ 1 :=
@@ -614,7 +614,7 @@ lemma opNorm_evolveHeis_le {d q r₀ : ℕ} {J : ℝ} (CDL : CitedCKGAndCDL d q 
   exact le_trans hle (by nlinarith [opNorm_nonneg O])
 
 /-- Embedded subsystem CKG evolution coincides with embedding the subsystem's own `evolveHeis`. -/
-theorem evolveHeis_embedOp {d q : ℕ} (FA : ClassicalFourierInputs)
+theorem evolveHeis_embedOp {d q : ℕ} (FA : HyperbolicFourierFacts)
     {B Λ : Finset (Site d)} (hB : B ⊆ Λ) {D_B : Op d q B} (hDB : D_B.IsHermitian)
     (t : ℝ) (O : Op d q B) :
     expSuperOp (∑ x ∈ B.attach, ckgLHeisSite (embedOp hB D_B) (hB x.2)) t (embedOp hB O) =
@@ -716,7 +716,7 @@ theorem evolveHeis_embedOp {d q : ℕ} (FA : ClassicalFourierInputs)
   simpa [g, evolveHeis, expSuperOp_zero] using hconst
 
 /-- Any `ckgLHeisSite` supported on a region `S` disjoint from `T` annihilates operators supported on `T`. -/
-lemma ckgLHeisSite_disjoint_eq_zero {d q : ℕ} (FA : ClassicalFourierInputs)
+lemma ckgLHeisSite_disjoint_eq_zero {d q : ℕ} (FA : HyperbolicFourierFacts)
     {S T Λ : Finset (Site d)} (hS : S ⊆ Λ) (hT : T ⊆ Λ) (hdisj : Disjoint S T)
     {M_S : Op d q S} (hMS : M_S.IsHermitian) {x : Site d} (hxS : x ∈ S) (O : Op d q T) :
     ckgLHeisSite (embedOp hS M_S) (hS hxS) (embedOp hT O) = 0 := by
@@ -1155,8 +1155,8 @@ set_option maxHeartbeats 800000 in
 against `embedOp _ (evolveHeis (inducedHam I B) t)` where `B = nbhd Λ X R ⊆ S ⊆ Λ` and every
 site `z ∈ S` has its local cut ball disjoint from `E`. -/
 theorem evolveHeis_region_cut {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J) :
     ∃ C_cut v_cut c_cut : ℝ, 0 < C_cut ∧ 0 < v_cut ∧ 0 < c_cut ∧
       ∀ (I : Interaction d q r₀ J) (Λ X S E : Finset (Site d))
         (hX : X ⊆ Λ) (hS : S ⊆ Λ) (hE : E ⊆ Λ) (R : ℕ) (K : Op d q E) (O : Op d q X) (t : ℝ),
@@ -1918,8 +1918,8 @@ theorem evolveHeis_region_cut {d q r₀ : ℕ} {J : ℝ}
 /-- Specialization of `evolveHeis_region_cut` to the full lattice `S = Λ` with `E = ∅, K = 0`
 (used by Lemma 7.1 for regional relaxation and Poisson integral). -/
 theorem evolveHeis_full_cut {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J) :
     ∃ C_cut v_cut c_cut : ℝ, 0 < C_cut ∧ 0 < v_cut ∧ 0 < c_cut ∧
       ∀ (I : Interaction d q r₀ J) (Λ X : Finset (Site d))
         (hX : X ⊆ Λ) (R : ℕ) (O : Op d q X) (t : ℝ),

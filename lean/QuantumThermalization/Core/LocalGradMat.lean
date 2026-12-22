@@ -3,7 +3,7 @@ module
 
 public import QuantumThermalization.Core.LocalGradVac
 public import QuantumThermalization.Core.LogReplacementCore
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
@@ -169,7 +169,7 @@ lemma superOpHSNorm_nonneg_l51 {d q : ℕ} {Λ : Finset (Site d)} (Φ : SuperOp 
   exact (hsNorm_nonneg_21 _).trans h
 
 /-- Lift `QI.lowner_log_mono` to `n : Type` (universe-polymorphic in `QI`). -/
-lemma lowner_log_mono_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma lowner_log_mono_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n]
     {A B : Matrix n n ℂ} (hA : A.PosDef) (hB : B.PosDef) (hle : A ≤ B) :
     matLog A ≤ matLog B := by
@@ -221,7 +221,7 @@ lemma lowner_log_mono_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
     refine Finset.sum_congr rfl fun j _ => rfl
 
 /-- Lift `QI.abs_hs_lipschitz` to `n : Type` (universe-polymorphic in `QI`). -/
-lemma abs_hs_lipschitz_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma abs_hs_lipschitz_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n] (V W : Matrix n n ℂ) :
     hsNorm (cfc Real.sqrt (Vᴴ * V) - cfc Real.sqrt (Wᴴ * W)) ≤ Real.sqrt 2 * hsNorm (V - W) := by
   let e : ULift n ≃ n := Equiv.ulift
@@ -977,7 +977,7 @@ lemma matLog_smul_l51 {n : Type} [Fintype n] [DecidableEq n]
     ring
   · simp
 
-lemma opNorm_matLog_sub_le_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+lemma opNorm_matLog_sub_le_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n]
     {A B : Matrix n n ℂ} (hA : A.PosDef) (hB : B.PosDef)
     {a b : ℝ} (ha : 1 ≤ a) (hb : 1 ≤ b)

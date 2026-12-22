@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.Theorem72
 public import QuantumThermalization.Proofs.PauliTwirl
 import QuantumThermalization.Proofs.LatticeCore
@@ -251,7 +251,7 @@ lemma continuousOn_alphaConj_imag_var {n : Type*} [Fintype n] [DecidableEq n]
   exact (h1.mul hA).mul h2
 
 lemma continuousOn_adFunc_sech {n : Type*} [Fintype n] [DecidableEq n]
-    (FA : ClassicalFourierInputs) {D A : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D A : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (hA : ContinuousOn A (Set.Icc (0 : ℝ) 1)) :
     ContinuousOn (fun s => adFunc (D s) sechFn (A s)) (Set.Icc (0 : ℝ) 1) := by
@@ -298,7 +298,7 @@ lemma continuousOn_intervalIntegral_le {E : Type*} [NormedAddCommGroup E] [Norme
   · exact Filter.Eventually.of_forall hcont_s
 
 lemma continuousOn_adFunc_gEff {n : Type*} [Fintype n] [DecidableEq n]
-    (FA : ClassicalFourierInputs) {D A : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D A : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (hA : ContinuousOn A (Set.Icc (0 : ℝ) 1)) :
     ContinuousOn (fun s => adFunc (D s) gEffFn (A s)) (Set.Icc (0 : ℝ) 1) := by
@@ -361,7 +361,7 @@ lemma continuousOn_adFunc_gEff {n : Type*} [Fintype n] [DecidableEq n]
   exact h8.congr fun s hs => adFunc_gEff_eq_integral FA (hDh s hs) (A s)
 
 lemma continuousOn_adFunc_wFn {n : Type*} [Fintype n] [DecidableEq n]
-    (FA : ClassicalFourierInputs) {D A : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D A : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (hA : ContinuousOn A (Set.Icc (0 : ℝ) 1)) :
     ContinuousOn (fun s => adFunc (D s) wFn (A s)) (Set.Icc (0 : ℝ) 1) := by
@@ -522,7 +522,7 @@ lemma continuousOn_ckgJumpHeisMap {n : Type*} [Fintype n] [DecidableEq n]
   exact hcont_int.congr fun s hs => ckgJumpHeisMap_eq_integral (hDh s hs) u O
 
 lemma continuousOn_ckgHc_op {n : Type*} [Fintype n] [DecidableEq n]
-    (FA : ClassicalFourierInputs) {D : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (u : Matrix n n ℂ) :
     ContinuousOn (fun s => ckgHc_op (D s) u) (Set.Icc (0 : ℝ) 1) := by
@@ -639,7 +639,7 @@ lemma continuousOn_ckgHc_op {n : Type*} [Fintype n] [DecidableEq n]
   simpa only [F, Complex.ofReal_inv] using adFunc_tanh_eq_integral FA (hDh s hs) (ckgR_op (D s) u)
 
 lemma continuousOn_ckgLHeisCoupling {n : Type*} [Fintype n] [DecidableEq n]
-    (FA : ClassicalFourierInputs) {D : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (u O : Matrix n n ℂ) :
     ContinuousOn (fun s => ckgLHeisCoupling (D s) u O) (Set.Icc (0 : ℝ) 1) := by
@@ -652,7 +652,7 @@ lemma continuousOn_ckgLHeisCoupling {n : Type*} [Fintype n] [DecidableEq n]
     (((hR.mul continuousOn_const).add (continuousOn_const.mul hR)).const_smul (-(1 / 2 : ℂ)))
 
 lemma continuousOn_ckgLHeisSite {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D : ℝ → Op d q Λ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Op d q Λ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     {x : Site d} (hx : x ∈ Λ) (O : Op d q Λ) :
     ContinuousOn (fun s => ckgLHeisSite (D s) hx O) (Set.Icc (0 : ℝ) 1) := by
@@ -661,7 +661,7 @@ lemma continuousOn_ckgLHeisSite {d q : ℕ} {Λ : Finset (Site d)}
   exact continuousOn_finset_sum _ fun u _ => continuousOn_ckgLHeisCoupling FA hD hDh (onSitePauli hx u) O
 
 lemma continuousOn_ckgLHeis {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D : ℝ → Op d q Λ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Op d q Λ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (O : Op d q Λ) :
     ContinuousOn (fun s => ckgLHeis (D s) O) (Set.Icc (0 : ℝ) 1) := by
@@ -737,7 +737,7 @@ lemma continuousOn_linearMap_apply {n : Type*} [Fintype n] [DecidableEq n]
   exact hcoord.smul (hΦ (E i j))
 
 lemma continuousOn_ckgParentCoupling {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
-    (FA : ClassicalFourierInputs) {D : ℝ → Matrix n n ℂ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Matrix n n ℂ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (u Y : Matrix n n ℂ) :
     ContinuousOn (fun s => ckgParentCoupling (D s) u Y) (Set.Icc (0 : ℝ) 1) := by
@@ -753,7 +753,7 @@ lemma continuousOn_ckgParentCoupling {n : Type*} [Fintype n] [DecidableEq n] [No
   exact ((hsPos.mul hL).mul hsPos).neg
 
 lemma continuousOn_ckgParent {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D : ℝ → Op d q Λ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Op d q Λ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (Y : Op d q Λ) :
     ContinuousOn (fun s => ckgParent (D s) Y) (Set.Icc (0 : ℝ) 1) := by
@@ -767,7 +767,7 @@ lemma continuousOn_ckgParent {d q : ℕ} {Λ : Finset (Site d)}
     continuousOn_ckgParentCoupling FA hD hDh (onSitePauli x.2 u) Y
 
 lemma continuousOn_evolveHeis {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D O : ℝ → Op d q Λ}
+    (FA : HyperbolicFourierFacts) {D O : ℝ → Op d q Λ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     (hO : ContinuousOn O (Set.Icc (0 : ℝ) 1)) (t : ℝ) :
     ContinuousOn (fun s => evolveHeis (D s) t (O s)) (Set.Icc (0 : ℝ) 1) := by
@@ -1112,7 +1112,7 @@ lemma exp_neg_half_le_rpow_inv {d : ℕ} {c : ℝ} (hc : 0 < c) :
       _ ≤ K := by dsimp only [K]; linarith
 
 /-- Uniform Lieb–Robinson `seqTwirl` tail bound for `alphaConj (inducedHam I A) (i v) (embedOp _ O)`. -/
-theorem lr_twirl_tail_of_alphaConj {d q r₀ : ℕ} {J : ℝ} (LR : LiebRobinsonInputs d q r₀ J) :
+theorem lr_twirl_tail_of_alphaConj {d q r₀ : ℕ} {J : ℝ} (LR : PropagationFacts d q r₀ J) :
     ∃ C_lr_tail : ℝ, 0 < C_lr_tail ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d)
         (R₁ R₂ : ℕ), R₁ ≤ R₂ →
@@ -1238,7 +1238,7 @@ lemma integral_exp_neg_mul_Ioi {α T : ℝ} (hα : 0 < α) :
 set_option maxHeartbeats 600000 in
 /-- Uniform exponential tail for `adFunc (inducedHam I A) sechFn (embedOp _ O)` via `lr_twirl_tail_of_alphaConj`. -/
 theorem opNorm_sub_seqTwirl_adFunc_sech {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) :
     ∃ C_s c_s : ℝ, 0 < C_s ∧ 0 < c_s ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d)
         (R₁ R₂ : ℕ), R₁ ≤ R₂ →
@@ -1499,7 +1499,7 @@ lemma mul_inv_cosh_two_pi_le_exp {v : ℝ} (hv : 0 < v) :
 set_option maxHeartbeats 600000 in
 /-- Uniform exponential tail for `adFunc (inducedHam I A) gEffFn (embedOp _ O)`. -/
 theorem opNorm_sub_seqTwirl_adFunc_gEff {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) :
     ∃ C_g c_g : ℝ, 0 < C_g ∧ 0 < c_g ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d)
         (R₁ R₂ : ℕ), R₁ ≤ R₂ →
@@ -1720,7 +1720,7 @@ theorem opNorm_sub_seqTwirl_adFunc_gEff {d q r₀ : ℕ} {J : ℝ}
 set_option maxHeartbeats 600000 in
 /-- Uniform exponential tail for `adFunc (inducedHam I A) wFn (embedOp _ O)`. -/
 theorem opNorm_sub_seqTwirl_adFunc_wFn {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) :
     ∃ C_w c_w : ℝ, 0 < C_w ∧ 0 < c_w ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d)
         (R₁ R₂ : ℕ), R₁ ≤ R₂ →
@@ -1995,7 +1995,7 @@ lemma ckgParentSite_selfAdjoint {d q : ℕ} {Λ : Finset (Site d)} {D : Op d q �
     hD (onSitePauli_isHermitian hx u)).2.2.1 X Y
 
 lemma continuousOn_ckgParentSite {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D : ℝ → Op d q Λ}
+    (FA : HyperbolicFourierFacts) {D : ℝ → Op d q Λ}
     (hD : ContinuousOn D (Set.Icc (0 : ℝ) 1)) (hDh : ∀ s ∈ Set.Icc (0 : ℝ) 1, (D s).IsHermitian)
     {x : Site d} (hx : x ∈ Λ) (Y : Op d q Λ) :
     ContinuousOn (fun s => ckgParentSite (D s) hx Y) (Set.Icc (0 : ℝ) 1) := by
@@ -2085,7 +2085,7 @@ lemma superOpHSNorm_le_of_selfAdjoint_quad {n : Type*} [Fintype n] [DecidableEq 
       _ = 4 * M * (hsNorm Y) ^ 2 := by rw [hX_norm]; ring
   nlinarith
 
-lemma ckgSech_fourier_complex (FA : ClassicalFourierInputs) (a : ℝ) :
+lemma ckgSech_fourier_complex (FA : HyperbolicFourierFacts) (a : ℝ) :
     (∫ v : ℝ, (((Real.cosh (2 * Real.pi * v))⁻¹ : ℝ) : ℂ) *
       Complex.exp (Complex.I * (v : ℂ) * (a : ℂ))) = (ckgSechHalf a : ℂ) := by
   have hpt : ∀ v : ℝ, (((Real.cosh (2 * Real.pi * v))⁻¹ : ℝ) : ℂ) *
@@ -2129,7 +2129,7 @@ lemma ckgSech_fourier_complex (FA : ClassicalFourierInputs) (a : ℝ) :
   exact_mod_cast hR
 
 lemma ckgParentSite_quad_eq {d q : ℕ} {Λ : Finset (Site d)}
-    (FA : ClassicalFourierInputs) {D : Op d q Λ} (hD : D.IsHermitian)
+    (FA : HyperbolicFourierFacts) {D : Op d q Λ} (hD : D.IsHermitian)
     {x : Site d} (hx : x ∈ Λ) (Y : Op d q Λ)
     (hint : ∀ u ∈ Finset.univ.filter (fun u : Fin (4 ^ q) => u ≠ 0),
       MeasureTheory.Integrable (fun p : ℝ × ℝ => ckgMuDensity p * (hsNorm (ckgB D hx u p.1 p.2 Y)) ^ 2)) :
@@ -2170,8 +2170,8 @@ lemma ckgParentSite_quad_eq {d q : ℕ} {Λ : Finset (Site d)}
 set_option maxHeartbeats 400000 in
 /-- Uniform HS norm and ball-cut bounds for `ckgParentSite` directly from Lemma 1.2(a) + polarization! -/
 theorem superOpHSNorm_ckgParentSite_bounds {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J) :
     ∃ C_p c_p : ℝ, 0 < C_p ∧ 0 < c_p ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d))
         (x : Site d) (hx : x ∈ Λ) (r : ℕ),
@@ -2533,7 +2533,7 @@ lemma gibbsState_rpow_embedOp {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ �
 
 /-- `ckgParentSite (embedOp hB M_B) (hB hxB)` equals `liftSuperOpT72 hB (ckgParentSite M_B hxB)`
 and hence is supported in `B`! -/
-theorem ckgParentSite_embedOp_action (FA : ClassicalFourierInputs)
+theorem ckgParentSite_embedOp_action (FA : HyperbolicFourierFacts)
     {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
     {M_B : Op d q B} (hMB : M_B.IsHermitian) {x : Site d} (hxB : x ∈ B)
     (A : Op d q B) (C : Op d q (Λ \ B)) :
@@ -2662,7 +2662,7 @@ theorem ckgParentSite_embedOp_action (FA : ClassicalFourierInputs)
     _ = embedOp hB (sPos * ckgLHeisSite M_B hxB (sNeg * A * sNeg) * sPos) *
           embedOp Finset.sdiff_subset C := by rw [embedOp_mul, embedOp_mul]
 
-theorem superOpSupportedIn_ckgParentSite (FA : ClassicalFourierInputs)
+theorem superOpSupportedIn_ckgParentSite (FA : HyperbolicFourierFacts)
     {d q : ℕ} {B Λ : Finset (Site d)} (hB : B ⊆ Λ)
     {M_B : Op d q B} (hMB : M_B.IsHermitian) {x : Site d} (hxB : x ∈ B) :
     SuperOpSupportedIn B hB (ckgParentSite (embedOp hB M_B) (hB hxB)) :=
@@ -2670,7 +2670,7 @@ theorem superOpSupportedIn_ckgParentSite (FA : ClassicalFourierInputs)
 
 /-- For `x ∈ Λ \ A`, `ckgParentSite (embedOp hA D_A) hx` commutes with `symMulOp (embedOp hA f_A)`. -/
 lemma ckgParentSite_disjoint_comm_symMulOp {d q : ℕ} {A Λ : Finset (Site d)} (hA : A ⊆ Λ)
-    (FA : ClassicalFourierInputs) {D_A : Op d q A} (hDA : D_A.IsHermitian)
+    (FA : HyperbolicFourierFacts) {D_A : Op d q A} (hDA : D_A.IsHermitian)
     {x : Site d} (hx : x ∈ Λ) (hxA : x ∉ A) (f_A : Op d q A) :
     (symMulOp (embedOp hA f_A)).comp (ckgParentSite (embedOp hA D_A) hx) =
       (ckgParentSite (embedOp hA D_A) hx).comp (symMulOp (embedOp hA f_A)) := by
@@ -2848,7 +2848,7 @@ lemma ckgParentSite_disjoint_comm_symMulOp {d q : ℕ} {A Λ : Finset (Site d)} 
 
 /-- Exact lifting identity for `secondTransportGen`:
 `secondTransportGen (embedOp hA D_A) (embedOp hA W_A) (embedOp hA f_A) = liftSuperOpT72 hA (secondTransportGen D_A W_A f_A)`! -/
-theorem secondTransportGen_embedOp_eq_liftSuperOp (FA : ClassicalFourierInputs)
+theorem secondTransportGen_embedOp_eq_liftSuperOp (FA : HyperbolicFourierFacts)
     {d q : ℕ} {A Λ : Finset (Site d)} (hA : A ⊆ Λ)
     {D_A : Op d q A} (hDA : D_A.IsHermitian) (W_A f_A : Op d q A) :
     secondTransportGen (embedOp hA D_A) (embedOp hA W_A) (embedOp hA f_A) =
@@ -3194,7 +3194,7 @@ private lemma opNorm_le_opNorm_embedOp_t72a {d q : ℕ} {B Λ : Finset (Site d)}
 /-- Uniform `opNorm` bound on the Poisson integral `P = ∫_{t ≥ 0} evolveHeis D t X`
 for any centered observable `X` with exponential ball tails, using `Lemma 7.1(a)`. -/
 theorem opNorm_poisson_le_of_exp_tails {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J) (CDL : CitedCKGAndCDL d q r₀ J)
+    (Fam : SystemFamily d q r₀ J) (CDL : SamplerFacts d q r₀ J)
     (C_71 c_71 C_x c_x : ℝ) (hC71 : 0 < C_71) (hc71 : 0 < c_71) (hCx : 0 < C_x) (hcx : 0 < c_x)
     (h71a : ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
       ∀ (y : Site d) (_hy : y ∈ Λ) (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -3544,7 +3544,7 @@ lemma poly_mul_exp_neg_le_const (d : ℕ) {c : ℝ} (hc : 0 < c) :
 
 /-- Stretched-exponential ball localization of `f = -(1/2) • adFunc D sechFn P` from ball approximants of `P`. -/
 theorem f_ball_approx_from_P {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
     (C_p c_p θ_p : ℝ) (hCp : 0 < C_p) (hcp : 0 < c_p) (hθp0 : 0 < θ_p) (hθp1 : θ_p ≤ 1) :
     ∃ C_f c_f : ℝ, 0 < C_f ∧ 0 < c_f ∧
       ∀ (I : Interaction d q r₀ J) (A : Finset (Site d)) (z : Site d) (P : Op d q A),

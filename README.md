@@ -2,9 +2,9 @@
 
 **Author:** Dave Goel ([ORCID: 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
 
-**Release:** `v3` (December 22, 2026, 07:30 UTC). Introduction, figures, summary table, and Discussion added, credits to earlier work extended, long proofs moved to appendices. Theorems and Lean 4 code unchanged from `v2`. First version December 20, 2026, 09:04 UTC.  
-**Preprint (`v3`, 26 pages):** [boundary_insensitivity_quantum_thermalization_v3.pdf](paper/boundary_insensitivity_quantum_thermalization_v3.pdf) · [boundary_insensitivity_quantum_thermalization_v3.tex](paper/boundary_insensitivity_quantum_thermalization_v3.tex)  
-**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25444862 (`v3`: https://doi.org/10.5281/zenodo.25516167 ; `v2`: https://doi.org/10.5281/zenodo.25467573 ; `v1`: https://doi.org/10.5281/zenodo.25444863 )  
+**Release:** `v4` (December 22, 2026, 11:40 UTC). First version December 20, 2026, 09:04 UTC.  
+**Preprint (`v4`, 26 pages):** [boundary_insensitivity_quantum_thermalization_v4.pdf](paper/boundary_insensitivity_quantum_thermalization_v4.pdf) · [boundary_insensitivity_quantum_thermalization_v4.tex](paper/boundary_insensitivity_quantum_thermalization_v4.tex)  
+**Zenodo DOI (latest):** https://doi.org/10.5281/zenodo.25444862 (`v4`: https://doi.org/10.5281/zenodo.25523851 ; `v3`: https://doi.org/10.5281/zenodo.25516167 ; `v2`: https://doi.org/10.5281/zenodo.25467573 ; `v1`: https://doi.org/10.5281/zenodo.25444863 )  
 **MathPreprints:** https://mathpreprints.org/PKDFR.ISLOW · **Hexagon:** https://hexagonmath.org/2612.05196  
 **Timestamp proofs:** [`timestamps/`](https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/main/timestamps)
 
@@ -14,17 +14,17 @@ How fast does a quantum spin system relax to its Gibbs state, and can we tell fr
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v3/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-21-000073 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000073&version=1 registers 3 selected statements, Theorems 1.1, 3.3, and 7.2, on tag https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2.01/lean ). 9 of 23 checked statements are proved unconditionally (Lemma 3.1, seven supporting statements on lattice geometry, sampler algebra, logarithms and entropy, sparse products, and excitation counting, and the existence of an interaction), and 14 (Theorem 1.1, Lemmas 1.2, 2.1, 2.2, 3.2, 4.1, 5.1, 6.1, 6.2, and 7.1, Theorems 3.3 and 7.2, Proposition 4.2 (one exponent p₀ > d + 1, and every p > d + 1 in a separate Lean theorem), and Proposition 6.3) are proved from explicit hypotheses, namely known results (first trace derivatives, two Fourier integrals, inequalities for entropies and matrices, general properties of the sampler of Chen–Kastoryano–Gilyén, and results of Chen–Ding–Lu, Lemmas 2.1 and 3.1, Theorem 3.3, and Appendix C) and steps argued in this paper (propagation bounds of Lemma 1.2(c), contour bound for Lemma 2.1, spectral flow formulas, locality of unitary propagators, splitting of the generator, entropy derivative for insertions and copies, iteration of trace mixing, and short bounds for second trace derivatives, absolute values of matrices, and entropy changes on a region), all passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).
+Lean 4 source: https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v4/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry PALOMAR-2026-12-21-000073 v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-12-21-000073&version=1 registers 3 selected statements, Theorems 1.1, 3.3, and 7.2, in an earlier form with explicit hypotheses, on tag https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization/tree/v2.01/lean ). All 24 checked statements (16 for the 15 numbered results, namely Theorems 1.1, 3.3, and 7.2, Lemmas 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.1, 6.2, and 7.1, and Propositions 4.2 (two statements) and 6.3, and 8 supporting statements) are proved unconditionally using only Lean's three standard axioms. No known result and no step of this paper is assumed. Exponential screening is a hypothesis only where the text uses it.
 
 ## Repository Contents
 
-- `paper/boundary_insensitivity_quantum_thermalization_v3.pdf` — Preprint (`v3`, 26 pages; MD5 `865104a5e8fb61d059848ed1f6fa3c86`)
-- `paper/boundary_insensitivity_quantum_thermalization_v3.tex` — Standalone LaTeX source (`v3`; MD5 `9490b1feb362654fa38a08190ee8fcad`)
-- `lean/` — Lean 4 (`v4.35.0`) formalization (`23` compared statements: `9` unconditional, `14` from explicit theorem inputs); start with [`lean/README.md`](lean/README.md)
+- `paper/boundary_insensitivity_quantum_thermalization_v4.pdf` — Preprint (`v4`, 26 pages; MD5 `b0cad3a10cb333a24f2c1aed932f6d62`)
+- `paper/boundary_insensitivity_quantum_thermalization_v4.tex` — Standalone LaTeX source (`v4`; MD5 `72c6b724e08d97014d9673f17f836be7`)
+- `lean/` — Lean 4 (`v4.35.0`) formalization (`24` checked statements); start with [`lean/README.md`](lean/README.md)
 - `comparator/` — `lake comparator` challenge and configuration (`nanoda` 0.4.32); see [`comparator/README.md`](comparator/README.md)
 - `timestamps/` — Cryptographic timestamp proofs (`RFC 3161` and `OpenTimestamps`)
 - `CITATION.cff` — Citation metadata
-- `SHA256SUMS` — SHA-256 checksums for the `v3` release files
+- `SHA256SUMS` — SHA-256 checksums for the `v4` release files
 
 ## Rights
 

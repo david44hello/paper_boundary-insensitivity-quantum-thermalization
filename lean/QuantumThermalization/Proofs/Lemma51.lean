@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 
 import QuantumThermalization.Core.LocalGradMat
 import QuantumThermalization.Proofs.Lemma21
@@ -36,7 +36,7 @@ private lemma superOpSupportedIn_congr_l51 {d q : ℕ} {Λ S₁ S₂ : Finset (S
   subst h; exact hsupp
 
 /-- Operator-norm estimates for the local/exterior split in `bound_via_ext_l51`. -/
-private lemma bound_via_ext_opnorms_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma bound_via_ext_opnorms_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {Λ B : Finset (Site d)} (hB_sub : B ⊆ Λ)
     {D_loc : Op d q Λ} {D_ext₀ : Op d q (Λ \ B)}
     {Jp C_Bcard ell θ : ℝ} {p_θ : ℕ}
@@ -148,7 +148,7 @@ private lemma bound_via_ext_opnorms_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
 /-- Reusable exterior-commutation bound on `hsNorm (Q_i ((matLog t + D) * Z))`
 for any faithful state `t` with `(θ / (2 dim)) • 1 ≤ t`, `twirlOp B t ≤ (2 θ⁻¹) • t`,
 and any operator `Z` with `Q_i Z = 0`, `hsNorm Z ≤ 1`. -/
-private lemma bound_via_ext_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma bound_via_ext_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {Λ B : Finset (Site d)} (hB_sub : B ⊆ Λ)
     {Q_i Q_B : SuperOp d q Λ} (hQB_supp : SuperOpSupportedIn B hB_sub Q_B)
     {D D_loc : Op d q Λ} {D_ext₀ : Op d q (Λ \ B)}
@@ -240,7 +240,7 @@ private lemma bound_via_ext_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
   linarith only [htri, hloc_hs, hext_hs]
 
 /-- Case 1 (`1/2 ≤ δ`): direct log replacement `p_X → t` and exterior subtraction on `X`. -/
-private lemma case1_large_delta_l51 {d q : ℕ} (_QI : QuantumInfoInputs d q)
+private lemma case1_large_delta_l51 {d q : ℕ} (_QI : MatrixInequalityFacts d q)
     {Λ B : Finset (Site d)} (hB_sub : B ⊆ Λ)
     {Q_i : SuperOp d q Λ} {D X : Op d q Λ} (hX_herm : X.IsHermitian) (hX_hs : hsNorm X = 1)
     (_hQX : Q_i X = 0)
@@ -418,7 +418,7 @@ private lemma case1_large_delta_l51 {d q : ℕ} (_QI : QuantumInfoInputs d q)
 
 /-- Piece 3 of Case 2 (extracted over opaque `n` for fast compilation):
 linear-in-`δ` bound on `hsNorm ((matLog t - matLog ρ) * A)` via Bhatia–Kittaneh + log replacement. -/
-private lemma piece3_log_rho_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma piece3_log_rho_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {n : Type} [Fintype n] [DecidableEq n]
     {X A Ahat ρ t : Matrix n n ℂ}
     (hρ_pd : ρ.PosDef) (hρ_tr : ρ.trace = 1)
@@ -847,7 +847,7 @@ private lemma piece5_twirl_rho_l51 {d q : ℕ}
   exact (h1.trans hstep2).trans hstep3
 
 /-- Case 2 (`δ < 1/2`): common mixture with `A` + Lemma 2.1 + Bhatia–Kittaneh linear-in-`δ` bound. -/
-private lemma case2_small_delta_l51 {d q : ℕ} (QI : QuantumInfoInputs d q)
+private lemma case2_small_delta_l51 {d q : ℕ} (QI : MatrixInequalityFacts d q)
     {Λ B Bplus : Finset (Site d)} (hB_sub : B ⊆ Λ) (hBp_sub : Bplus ⊆ Λ) (hB_Bp : B ⊆ Bplus)
     {Q_i Q_B : SuperOp d q Λ} (hQB_supp : SuperOpSupportedIn B hB_sub Q_B)
     {D X A : Op d q Λ} (hX_herm : X.IsHermitian) (hX_hs : hsNorm X = 1)
@@ -1357,7 +1357,7 @@ private lemma build_QB_l51 {d q : ℕ} {Λ : Finset (Site d)} {D : Op d q Λ}
 exact locked signature from `Paper/Statements.lean`. -/
 theorem proof_lem_5_1_local_entropy_gradient {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (_hScreen : HasExpScreening Fam) :
+    (QI : MatrixInequalityFacts d q) (_hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →

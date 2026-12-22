@@ -1,10 +1,10 @@
-# Lean 4 Formalization: Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One Temperature in Every Dimension
+# Boundary Insensitivity Unlocks Logarithmic-Time Quantum Thermalization at One Temperature in Every Dimension
 
 The paper's link is on the [front page of this repository](https://github.com/david44hello/paper_boundary-insensitivity-quantum-thermalization).
 
-This folder formalizes all 23 mapped declarations in `QuantumThermalization.Paper.Statements` using only Lean's three standard axioms (`propext`, `Classical.choice`, and `Quot.sound`). Nine declarations—seven pure-Mathlib mathematical engines, Lemma 3.1 (ordered sparse products), and the concrete interaction non-vacuity witness—are proved unconditionally from Mathlib. The remaining fourteen numbered paper results (Theorem 1.1, Lemma 1.2, Lemma 2.1, Lemma 2.2, Lemma 3.2, Theorem 3.3, Lemma 4.1, Proposition 4.2, Lemma 5.1, Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 7.1, and Theorem 7.2) are proved given explicit input structures declared in `QuantumThermalization/Defs/ExternalInputs.lean` (Daleckii–Krein Fréchet trace derivatives, classical 1D hyperbolic Fourier transforms, finite-dimensional quantum information inequalities, Lieb–Robinson/ODE propagation, non-lattice spectral flow, and cited Chen–Kastoryano–Gilyén / Chen–Ding–Lu Lemma 2.1, Theorem 3.3, and Appendix C bounds), with exponential screening entering separately as a theorem hypothesis where applicable. Some of these inputs are steps that the paper argues itself. They are assumed here and not formalized; Section 2 of [WHAT_TO_READ.md](WHAT_TO_READ.md) lists them.
+This folder proves all 15 numbered results of the paper in Lean 4: Theorems 1.1, 3.3 and 7.2, Propositions 4.2 and 6.3, and Lemmas 1.2, 2.1, 2.2, 3.1, 3.2, 4.1, 5.1, 6.1, 6.2 and 7.1. Every proof rests on Lean's three standard axioms alone (`propext`, `Classical.choice` and `Quot.sound`). No result from the literature is assumed. The only hypotheses are those of the paper: a finite-range interaction of bounded strength, and exponential screening where the paper assumes it.
 
-For the detailed claim-by-claim map, external input sources, alternate proof routes, and verification record, see [WHAT_TO_READ.md](WHAT_TO_READ.md).
+For the list of claims, the definitions and the places where the Lean proof takes another route than the text, see [WHAT_TO_READ.md](WHAT_TO_READ.md).
 
 ## How to verify
 
@@ -14,10 +14,10 @@ Install [elan](https://github.com/leanprover/elan) (which selects the pinned Lea
 ./scripts/check.sh
 ```
 
-Expected final lines on success (after the source scan and Lake build complete):
+Expected final lines on success:
 
 ```text
-Audited 23 distinct declarations across 23 mapped rows (0 unmapped).
+Audited 24 distinct declarations across 24 mapped rows (0 unmapped).
 PASS AUDIT.md matches the permitted axiom reports.
 PASS Build, source scan and mapped declaration audit.
 ```

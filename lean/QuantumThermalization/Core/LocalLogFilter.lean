@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import QuantumThermalization.Core.GaussianCKGAlgebra
 public import QuantumThermalization.Core.LocalLogMatrix
 public import QuantumThermalization.Core.RankDoublingCore
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 public import QuantumThermalization.Proofs.LatticeCore
 public import QuantumThermalization.Proofs.Lemma62
 
@@ -26,7 +26,7 @@ import Mathlib.Tactic.Ring
 # Proof of Lemma 2.1 (Local logarithm test)
 
 Proves `proof_lem_2_1_local_logarithm_test` against the locked Gate 1 signature
-using only `QuantumInfoInputs` (`complex_strip_csc2_integral`, `klein_trace_exp_mono`,
+using only `MatrixInequalityFacts` (`complex_strip_csc2_integral`, `klein_trace_exp_mono`,
 `quantum_pinsker`), `Core/LocalLogMatrix`, `Core/GaussianCKGAlgebra`,
 `Core/RankDoublingCore`, and `Proofs/LatticeCore`:
 1. Spectral calculus for `alphaConj D w A = e^{w D} A e^{-w D}` and Gaussian filter

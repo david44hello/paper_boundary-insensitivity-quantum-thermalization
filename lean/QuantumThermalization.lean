@@ -5,5 +5,4 @@ public import QuantumThermalization.Defs.Lattice
 public import QuantumThermalization.Defs.CoreTypes
 public import QuantumThermalization.Defs.SpinAlgebra
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
 public import QuantumThermalization.Paper.Statements

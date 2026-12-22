@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Core.LocalLogMatrix
 import QuantumThermalization.Core.LocalLogFilter
 import QuantumThermalization.Core.LocalLogStrip
@@ -820,7 +820,7 @@ section FilteredIntertwine
 /-- Uniform `ckgJump` ball locality from `hamiltonian_lr_cut_proved LR 0` and
 `alphaConj_adFunc_ckgFilter_eq_integral` (independent of `z : ℝ`). -/
 private lemma opNorm_ckgJump_sub_ball_le {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) :
     ∃ C_j c_j : ℝ, 0 < C_j ∧ 0 < c_j ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)) (x : Site d) (hx : x ∈ Λ)
         (r : ℕ) (u : Fin (4 ^ q)) (z : ℝ),
@@ -2385,9 +2385,9 @@ private lemma superOpHSNorm_transportedQ_le_one_41 {d q : ℕ} {Λ : Finset (Sit
 /-- **Lemma 4.1 (Low-energy probe):** proved directly against the exact locked Gate 1 signature! -/
 theorem lem_4_1_low_energy_probe_proved {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (_FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (_CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (_FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (_CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧

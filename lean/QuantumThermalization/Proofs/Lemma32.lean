@@ -2,7 +2,7 @@
 module
 
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -422,7 +422,7 @@ private lemma hwDensity_eq_integral_csch {u : ℝ} (hu : 0 < u) :
 
 /-- Exact Fourier transform of `hwDensity` via Fubini + `FA.tanh_fourier_integral`:
 `∫ u : ℝ, (hwDensity u : ℂ) * cexp (i * (a / 2) * u) = if a = 0 then 1 else tanh(a/4) / (a/4)`. -/
-private lemma hwDensity_fourier (FA : ClassicalFourierInputs) (a : ℝ) :
+private lemma hwDensity_fourier (FA : HyperbolicFourierFacts) (a : ℝ) :
     (∫ u : ℝ, (hwDensity u : ℂ) * Complex.exp (Complex.I * ((a / 2 : ℝ) : ℂ) * (u : ℂ))) =
       if a = 0 then 1 else ((Real.tanh (a / 4) / (a / 4) : ℝ) : ℂ) := by
   have hcos_ne : ∀ b : ℝ, b ≠ 0 →
@@ -789,7 +789,7 @@ private lemma hwDensity_fourier (FA : ClassicalFourierInputs) (a : ℝ) :
     rw [heven_real a, hcos_ne a ha]
     congr 1; field_simp [ha]; ring
 
-private lemma hwDensity_integral_eq_one (FA : ClassicalFourierInputs) :
+private lemma hwDensity_integral_eq_one (FA : HyperbolicFourierFacts) :
     ∫ u : ℝ, hwDensity u = 1 := by
   have h0 := hwDensity_fourier FA 0
   simp only [↓reduceIte, zero_div, Complex.ofReal_zero, mul_zero, zero_mul, Complex.exp_zero,
@@ -957,7 +957,7 @@ private lemma gibbsPurif_eq_invSqrtZ_smul_matExp {n : Type*} [Fintype n] [Decida
   rw [hdiag]
 
 /-- Exact spectral identity linking the Duhamel integral for `e^{-D/2}` with `hwFilter ((1/2) • D) V`. -/
-private lemma hwFilter_half_anticomm_eq_duhamel (FA : ClassicalFourierInputs)
+private lemma hwFilter_half_anticomm_eq_duhamel (FA : HyperbolicFourierFacts)
     {n : Type*} [Fintype n] [DecidableEq n] {D V : Matrix n n ℂ} (hD : D.IsHermitian) :
     (∫ u in (0 : ℝ)..1,
         matExp (((-(u / 2) : ℝ) : ℂ) • D) * V * matExp (((-((1 - u) / 2) : ℝ) : ℂ) • D)) =
@@ -1217,7 +1217,7 @@ private lemma hwFilter_isHermitian {n : Type*} [Fintype n] [DecidableEq n]
     rw [Matrix.conjTranspose_mul, Matrix.conjTranspose_mul, hL, hR, hV.eq, Matrix.mul_assoc]
   exact congr_fun (congr_fun hH i) j
 
-private lemma opNorm_hwFilter_le (FA : ClassicalFourierInputs)
+private lemma opNorm_hwFilter_le (FA : HyperbolicFourierFacts)
     {n : Type*} [Fintype n] [DecidableEq n] {M V : Matrix n n ℂ} (hM : M.IsHermitian) :
     opNorm (hwFilter M V) ≤ opNorm V := by
   have hint1 : ∫ u : ℝ, hwDensity u = 1 := hwDensity_integral_eq_one FA
@@ -1242,7 +1242,7 @@ private lemma opNorm_hwFilter_le (FA : ClassicalFourierInputs)
     _ = (∫ u : ℝ, hwDensity u) * opNorm V := MeasureTheory.integral_mul_const _ _
     _ = opNorm V := by rw [hint1, one_mul]
 
-private lemma derivGenH_props (FA : ClassicalFourierInputs)
+private lemma derivGenH_props (FA : HyperbolicFourierFacts)
     {n : Type*} [Fintype n] [DecidableEq n] [Nonempty n]
     {D₀ V : Matrix n n ℂ} (hD₀ : D₀.IsHermitian) (hV : V.IsHermitian) :
     (∀ s : ℝ, (derivGenH D₀ V s).IsHermitian) ∧
@@ -1618,7 +1618,7 @@ private lemma incidentTerms_supported_ball {d q r₀ : ℕ} {J : ℝ}
   exact ⟨V₀, hV₀_herm, hV₀_norm, hgen Λ Finset.Subset.rfl hS, hgen⟩
 
 private lemma hwFilter_half_ball_cut {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) :
     ∃ C_H c_H : ℝ, 0 < C_H ∧ 0 < c_H ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)) (x : Site d) (hx : x ∈ Λ)
         (r : ℕ) (hr : r₀ ≤ r) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1),
@@ -3417,7 +3417,7 @@ private lemma ballDirOp_embedOp_32 {d q : ℕ} {B R Λ : Finset (Site d)}
 
 /-- Exponential ball-cut bound for `siteDirOp` from Lemma 1.2 + `scaleIncidentInteraction`. -/
 private lemma siteDirOp_ball_cut {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs) (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts) (CDL : SamplerFacts d q r₀ J) :
     ∃ C_d c_d : ℝ, 0 < C_d ∧ 0 < c_d ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)) (x : Site d)
         (r Rj : ℕ) (hRj : Rj ≤ r) (s : ℝ) (hs : s ∈ Set.Icc (0 : ℝ) 1)
@@ -4005,9 +4005,9 @@ set_option maxHeartbeats 1200000 in
 combines Lemma 2.1, Lemma 2.2, `hwFilter_half_ball_cut`, and 4-term polarization. -/
 private lemma superOpHSNorm_Q_M_Q_le {d q r₀ : ℕ} {J : ℝ} (hJ : 0 ≤ J)
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ (a₀ : ℝ) (R_min : ℕ) (C_low c_low : ℝ),
       0 < a₀ ∧ 2 ≤ R_min ∧ r₀ ≤ R_min / 2 ∧ 0 < C_low ∧ 0 < c_low ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -5100,9 +5100,9 @@ set_option maxHeartbeats 1600000 in
 /-- **Proof of Lemma 3.2 (Local infinitesimal lift):** exact Gate 1 signature. -/
 theorem lem_3_2_local_infinitesimal_lift_proved {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →

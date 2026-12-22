@@ -5,7 +5,7 @@ public import QuantumThermalization.Defs.Lattice
 public import QuantumThermalization.Defs.CoreTypes
 public import QuantumThermalization.Defs.SpinAlgebra
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.Lemma12
 public import QuantumThermalization.Proofs.Lemma21
 import QuantumThermalization.Proofs.Lemma22
@@ -29,8 +29,8 @@ namespace QuantumThermalization
 open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
 theorem proof_lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       (∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),
@@ -70,8 +70,8 @@ theorem proof_lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
   lem_1_2_local_estimates_proved LR FA CDL
 
 theorem proof_lem_2_2_one_insertion {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J) (LR : LiebRobinsonInputs d q r₀ J)
-    (SF : SpectralFlowInputs)
+    (Fam : SystemFamily d q r₀ J) (LR : PropagationFacts d q r₀ J)
+    (SF : SpectralFlowFacts)
     (hScreen : HasExpScreening Fam) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C c a : ℝ, 0 < C ∧ 0 < c ∧ 0 ≤ a ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -178,9 +178,9 @@ theorem proof_lem_3_1_ordered_sparse_products {d q : ℕ} :
 
 theorem proof_lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →
@@ -201,9 +201,9 @@ theorem proof_lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_thm_3_3_first_transport_unitary {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -214,9 +214,9 @@ theorem proof_thm_3_3_first_transport_unitary {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧
@@ -233,9 +233,9 @@ theorem proof_lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ (C p₀ : ℝ), 0 < C ∧ ((d + 1 : ℕ) : ℝ) < p₀ ∧
         (∀ (m : ℕ), 1 ≤ m →
@@ -276,9 +276,9 @@ theorem proof_prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
 from `proof_thm_3_3_first_transport_unitary` and `proof_lem_4_1_low_energy_probe`. -/
 theorem proof_prop_4_2_all_large_exponents {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (QI : MatrixInequalityFacts d q) (SF : SpectralFlowFacts)
+    (CDL : SamplerFacts d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (p₀ : ℝ), ((d + 1 : ℕ) : ℝ) < p₀ →
       ∃ C : ℝ, 0 < C ∧
         ∀ (m : ℕ), 1 ≤ m →
@@ -308,7 +308,7 @@ theorem proof_prop_4_2_all_large_exponents {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (hScreen : HasExpScreening Fam) :
+    (QI : MatrixInequalityFacts d q) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -325,9 +325,9 @@ theorem proof_lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
+    (RD : TraceDerivativeFacts) (LR : PropagationFacts d q r₀ J)
+    (FA : HyperbolicFourierFacts) (QI : MatrixInequalityFacts d q)
+    (SF : SpectralFlowFacts) (CDL : SamplerFacts d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
@@ -356,9 +356,9 @@ theorem proof_prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
+    (RD : TraceDerivativeFacts) (LR : PropagationFacts d q r₀ J)
+    (FA : HyperbolicFourierFacts) (QI : MatrixInequalityFacts d q)
+    (SF : SpectralFlowFacts) (CDL : SamplerFacts d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -383,6 +383,7 @@ theorem proof_lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
                   C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
               MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
               let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+              opNorm P ≤ C_p ∧
               ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                 opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                   C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p)) :=
@@ -391,9 +392,9 @@ theorem proof_lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_thm_7_2_uniform_tensor_l2_lsi_and_mlsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
+    (RD : TraceDerivativeFacts) (LR : PropagationFacts d q r₀ J)
+    (FA : HyperbolicFourierFacts) (QI : MatrixInequalityFacts d q)
+    (SF : SpectralFlowFacts) (CDL : SamplerFacts d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam :=
   thm_7_2_uniform_tensor_l2_lsi_and_mlsi_from_sec6 Fam RD FA CDL
@@ -407,9 +408,9 @@ theorem proof_thm_7_2_uniform_tensor_l2_lsi_and_mlsi {d q r₀ : ℕ} {J : ℝ}
 
 theorem proof_thm_1_1_equivalence_and_preparation {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J) :
+    (RD : TraceDerivativeFacts) (LR : PropagationFacts d q r₀ J)
+    (FA : HyperbolicFourierFacts) (QI : MatrixInequalityFacts d q)
+    (SF : SpectralFlowFacts) (CDL : SamplerFacts d q r₀ J) :
     ((HasExpScreening Fam ↔ HasUniformL2LSI Fam) ∧
      (HasUniformL2LSI Fam ↔ HasUniformTensorL2LSI Fam) ∧
      (HasUniformTensorL2LSI Fam ↔ HasUniformMLSI Fam) ∧

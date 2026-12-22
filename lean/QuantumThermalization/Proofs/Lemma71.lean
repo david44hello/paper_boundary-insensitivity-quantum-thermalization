@@ -1,7 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
-public import QuantumThermalization.Defs.ExternalInputs
+public import QuantumThermalization.Core.FactPackages
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.SpinAlgebraProps
 import QuantumThermalization.Proofs.GibbsBounds
@@ -344,8 +344,8 @@ set_option maxHeartbeats 600000 in
 /-- Part (a) of Lemma 7.1 (Regional relaxation) from Proposition 6.3. -/
 theorem lem_7_1_part_a_from_prop63 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hProp63_part2 : ∃ C' k' : ℝ, 0 < C' ∧ 0 ≤ k' ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -716,7 +716,7 @@ theorem lem_7_1_part_a_from_prop63 {d q r₀ : ℕ} {J : ℝ}
 /-- Helper 1 for Lemma 7.1(b): stretched-exponential decay and Bochner integrability on `[0, ∞)`. -/
 private lemma lem_7_1_part_b_decay {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (CDL : SamplerFacts d q r₀ J)
     {C_a c_a C_x c_x θ_x : ℝ} (hCa : 0 < C_a) (hca : 0 < c_a)
     (hCx : 0 < C_x) (hcx : 0 < c_x) (hθx0 : 0 < θ_x) (hθx1 : θ_x ≤ 1)
     (hA : ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -847,7 +847,7 @@ private lemma lem_7_1_part_b_decay {d q r₀ : ℕ} {J : ℝ}
 
 /-- Helper 2 for Lemma 7.1(b): finite-window `[0, T]` ball approximation for `4 ≤ R`. -/
 private lemma lem_7_1_part_b_window_bd {d q r₀ : ℕ} {J : ℝ}
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (CDL : SamplerFacts d q r₀ J)
     {C_cut v_cut c_cut C_x c_x θ_x θ_p c_T c_p K_R1 K_R2 : ℝ}
     (hC_cut : 0 < C_cut) (hv_cut : 0 < v_cut) (hc_cut : 0 < c_cut)
     (hCx : 0 < C_x) (hcx : 0 < c_x) (hθx0 : 0 < θ_x) (hθp0 : 0 < θ_p)
@@ -1206,7 +1206,7 @@ private lemma integral_Ici_split_71 {d q : ℕ} {Λ : Finset (Site d)}
 
 /-- Helper 3 for Lemma 7.1(b): assemble tail `[T, ∞)` and finite window `[0, T]` for `4 ≤ R`. -/
 private lemma lem_7_1_part_b_large_R {d q r₀ : ℕ} {J : ℝ}
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (CDL : SamplerFacts d q r₀ J)
     {C_cut v_cut c_cut C_x c_x θ_x θ_p C_dec c_dec K_int c_T c_p K_R1 K_R2 C_p : ℝ}
     (hC_cut : 0 < C_cut) (hv_cut : 0 < v_cut) (hc_cut : 0 < c_cut)
     (hCx : 0 < C_x) (hcx : 0 < c_x) (hθx0 : 0 < θ_x)
@@ -1279,8 +1279,8 @@ private lemma lem_7_1_part_b_large_R {d q r₀ : ℕ} {J : ℝ}
 /-- Part (b) of Lemma 7.1 (Poisson integral) from Part (a) and `evolveHeis_full_cut`. -/
 theorem lem_7_1_part_b_from_part_a {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hPartA : ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -1304,6 +1304,7 @@ theorem lem_7_1_part_b_from_part_a {d q r₀ : ℕ} {J : ℝ}
                   C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
               MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
               let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+              opNorm P ≤ C_p ∧
               ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                 opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                   C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p) := by
@@ -1362,21 +1363,24 @@ theorem lem_7_1_part_b_from_part_a {d q r₀ : ℕ} {J : ℝ}
     filter_upwards [MeasureTheory.ae_restrict_mem measurableSet_Ici] with t ht
     exact hdom t ht
   refine ⟨hint_X, ?_⟩
-  intro P R
+  intro P
+  have hP_norm : opNorm P ≤ C_dec * K_int := by
+    calc opNorm P = ‖∫ t in Set.Ici (0 : ℝ), evolveHeis D t X‖ := rfl
+      _ ≤ ∫ t in Set.Ici (0 : ℝ), ‖evolveHeis D t X‖ := MeasureTheory.norm_integral_le_integral_norm _
+      _ ≤ ∫ t in Set.Ici (0 : ℝ), (C_dec * K_int) * ((1 + t) ^ 2)⁻¹ :=
+          MeasureTheory.setIntegral_mono_on hint_X.norm (hint_inv.const_mul _) measurableSet_Ici hdom
+      _ = (C_dec * K_int) * ∫ t in Set.Ici (0 : ℝ), ((1 + t) ^ 2)⁻¹ :=
+          MeasureTheory.integral_const_mul _ _
+      _ ≤ (C_dec * K_int) * 1 := mul_le_mul_of_nonneg_left hint_le1 (by positivity)
+      _ = C_dec * K_int := mul_one _
+  refine ⟨(hP_norm.trans ?_).trans hCp1_le, fun R => ?_⟩
+  · rw [hCp1_eq]
+    exact le_mul_of_one_le_right (mul_pos hC_dec hKint_pos).le (Real.one_le_exp (by positivity))
   by_cases hR4 : R < 4
   · refine ⟨0, ?_⟩
     have h0 : embedOp (Finset.filter_subset _ _) (0 : Op d q (ball Λ x R)) = 0 := embedOp_zero _
     change opNorm (P - embedOp (Finset.filter_subset _ _) (0 : Op d q (ball Λ x R))) ≤ _
     rw [h0, sub_zero]
-    have hP_norm : opNorm P ≤ C_dec * K_int := by
-      calc opNorm P = ‖∫ t in Set.Ici (0 : ℝ), evolveHeis D t X‖ := rfl
-        _ ≤ ∫ t in Set.Ici (0 : ℝ), ‖evolveHeis D t X‖ := MeasureTheory.norm_integral_le_integral_norm _
-        _ ≤ ∫ t in Set.Ici (0 : ℝ), (C_dec * K_int) * ((1 + t) ^ 2)⁻¹ :=
-            MeasureTheory.setIntegral_mono_on hint_X.norm (hint_inv.const_mul _) measurableSet_Ici hdom
-        _ = (C_dec * K_int) * ∫ t in Set.Ici (0 : ℝ), ((1 + t) ^ 2)⁻¹ :=
-            MeasureTheory.integral_const_mul _ _
-        _ ≤ (C_dec * K_int) * 1 := mul_le_mul_of_nonneg_left hint_le1 (by positivity)
-        _ = C_dec * K_int := mul_one _
     have hexp_ge : Real.exp (-4 * c_p) ≤ Real.exp (-c_p * (R : ℝ) ^ θ_p) := by
       apply Real.exp_le_exp.mpr
       have hR_le : (R : ℝ) ^ θ_p ≤ 4 := by
@@ -1408,8 +1412,8 @@ theorem lem_7_1_part_b_from_part_a {d q r₀ : ℕ} {J : ℝ}
 /-- **Proof of Lemma 7.1 (Regional relaxation and Poisson integral)** from Proposition 6.3. -/
 theorem lem_7_1_regional_relaxation_and_poisson_from_prop63 {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J)
+    (LR : PropagationFacts d q r₀ J) (FA : HyperbolicFourierFacts)
+    (CDL : SamplerFacts d q r₀ J)
     (hProp63_part2 : ∃ C' k' : ℝ, 0 < C' ∧ 0 ≤ k' ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
@@ -1440,6 +1444,7 @@ theorem lem_7_1_regional_relaxation_and_poisson_from_prop63 {d q r₀ : ℕ} {J 
                   C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
               MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
               let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+              opNorm P ≤ C_p ∧
               ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                 opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                   C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p)) :=

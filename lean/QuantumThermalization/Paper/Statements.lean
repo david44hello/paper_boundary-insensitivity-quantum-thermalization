@@ -5,7 +5,6 @@ public import QuantumThermalization.Defs.Lattice
 public import QuantumThermalization.Defs.CoreTypes
 public import QuantumThermalization.Defs.SpinAlgebra
 public import QuantumThermalization.Defs.GaussianCKG
-public import QuantumThermalization.Defs.ExternalInputs
 import QuantumThermalization.Proofs.LatticeCore
 import QuantumThermalization.Proofs.CoreWiring
 import QuantumThermalization.Proofs.SitewiseWiring
@@ -14,6 +13,7 @@ import QuantumThermalization.Proofs.EntropyTreeCore
 import QuantumThermalization.Proofs.ZeroInteraction
 import QuantumThermalization.Proofs.RankDoubling
 import QuantumThermalization.Proofs.PaperResults
+import QuantumThermalization.Proofs.ProvedFacts
 
 /-!
 # Formal statements of all 15 numbered paper results and pure-Mathlib core engines
@@ -30,7 +30,7 @@ covering:
   Lemma 1.2, Lemma 2.1, Lemma 2.2, Lemma 3.1, Lemma 3.2, Theorem 3.3, Lemma 4.1,
   Proposition 4.2, Lemma 5.1, Lemma 6.1, Lemma 6.2, Proposition 6.3, Lemma 7.1,
   and Theorem 7.2) stated concretely on `SystemFamily d q r₀ J`, `Interaction d q r₀ J`,
-  and `Op d q Λ`, each taking only its minimal external input bundles;
+  and `Op d q Λ`, without any assumed result;
 - concrete non-vacuity witness `concrete_interaction_nonempty`.
 -/
 
@@ -40,7 +40,7 @@ namespace QuantumThermalization
 
 open scoped ComplexOrder Matrix Matrix.Norms.L2Operator MatrixOrder
 
-/-! ### Unconditional Pure-Mathlib Engines (Zero External Hypotheses) -/
+/-! ### General facts used in the proofs -/
 
 /-- Pure-Mathlib Engine 1: Lattice geometry on `ℤ^d`, `l1Dist` metric, `setDist` minimum,
 ball volume `|B_x(r)| ≤ (2r + 1)^d`, neighborhood volume `|S_r| ≤ |S|(2r + 1)^d`,
@@ -99,9 +99,9 @@ theorem core_gaussian_ckg_algebra :
       Real.exp (-a) * (Real.cosh a)⁻¹ = 1 - Real.tanh a) :=
   proof_core_gaussian_ckg_algebra
 
-/-- Pure-Mathlib Engine 3 (§5, §7.1, §7.3): Logarithm replacement (5.1) with positive-support
-weights, Rényi-2 Jensen inequality, full noncommuting matrix Powers–Størmer inequality
-`‖√p - √t‖₂² ≤ ‖p - t‖₁`, and concrete matrix Rényi-2 trace/effect/order inequalities. -/
+/-- Pure-Mathlib Engine 3 (§5, §7.1, §7.3): scalar estimates for the logarithm replacement (5.1),
+also for finite sums with positive weights, a Jensen inequality for the Rényi-2 divergence, and the
+matrix Powers–Størmer inequality `‖√p - √t‖₂² ≤ ‖p - t‖₁` for noncommuting matrices. -/
 theorem core_log_replacement_powers_stormer_and_renyi :
     (∀ (L s : ℝ), 0 ≤ L → |s| ≤ L → |s| ≤ (2 + L) * |1 - Real.exp (-s / 2)|) ∧
     (∀ (L s : ℝ), 2 ≤ L → L ≤ |s| →
@@ -284,9 +284,7 @@ theorem core_sitewise_ckg_stationarity_and_detailed_balance :
     arbitrary exterior Hermitian `K` outside `B_x(r)`;
 (c) finite propagation (Lieb–Robinson) estimate for both `e^{t L}` (`t ≥ 0`) and
     `e^{it D}` (all `t : ℝ`, with `|t|`). -/
-theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) :
+theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ} :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       (∀ (I : Interaction d q r₀ J) (Λ E : Finset (Site d)) (hE : E ⊆ Λ)
         (x : Site d) (hx : x ∈ Λ) (r : ℕ) (K : Op d q E),
@@ -323,17 +321,17 @@ theorem lem_1_2_local_estimates {d q r₀ : ℕ} {J : ℝ}
         opNorm (alphaConj D (Complex.I * (t : ℂ)) (embedOp hX O) * Wy -
           Wy * alphaConj D (Complex.I * (t : ℂ)) (embedOp hX O)) ≤
           C * opNorm O * ∑ z ∈ X, Real.exp (C * |t| - c * (l1Dist z y : ℝ))) :=
-  proof_lem_1_2_local_estimates LR FA CDL
+  proof_lem_1_2_local_estimates (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (samplerFacts d q r₀ J)
 
 /-- **Lemma 2.1** (Local logarithm test): uniformly over all `I : Interaction d q r₀ J`,
 every admissible neighborhood `Bplus` (`IsAdmissibleBPlus I Λ B Bplus`, covering both the
-exact union of incident supports and `interactionClosure Λ B r₀`), and any unit
-Hilbert–Schmidt `Y : Op d q Λ` (including non-Hermitian `Y`) with `E_B(Y) ≤ exp(-L^6)`,
+exact union of incident supports and `interactionClosure Λ B r₀`), every `L ≥ L₀ ≥ 1` with
+`1 ≤ |B| ≤ c₀ L`, and any unit Hilbert–Schmidt `Y : Op d q Λ` (including non-Hermitian `Y`)
+with `E_B(Y) ≤ exp(-L^6)`,
 the regularized state `ρ` satisfies (2.2) `‖(T - T_B(T)) ρ‖₁ ≤ e^{-cL}` and (2.3) there
 exists Hermitian `K` supported on `Λ \ B` with `‖Y Y* - σ(D - K)‖₁ ≤ e^{-cL}`. -/
-theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ}
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (CDL : CitedCKGAndCDL d q r₀ J) :
+theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ} :
     ∃ c c₀ L₀ : ℝ, 0 < c ∧ 0 < c₀ ∧ 1 ≤ L₀ ∧
       ∀ (I : Interaction d q r₀ J) (Λ B Bplus : Finset (Site d)) (hB : B ⊆ Λ)
         (_hBp : IsAdmissibleBPlus I Λ B Bplus) (L : ℝ) (Y : Op d q Λ),
@@ -351,15 +349,15 @@ theorem lem_2_1_local_logarithm_test {d q r₀ : ℕ} {J : ℝ}
         trNorm (W * ρ) ≤ Real.exp (-c * L) ∧
         ∃ K : Op d q (Λ \ B), K.IsHermitian ∧
           trNorm (ν - gibbsState (D - embedOp Finset.sdiff_subset K)) ≤ Real.exp (-c * L) :=
-  proof_lem_2_1_local_logarithm_test LR FA QI CDL
+  proof_lem_2_1_local_logarithm_test (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) (samplerFacts d q r₀ J)
 
 /-- **Lemma 2.2** (One insertion): exponential screening (1.1) on any restriction-closed
 family `Fam` persists with uniform changed constants upon adding `s V` (`|s| ≤ 1`,
 `‖V‖ ≤ J_V`, `V` Hermitian supported on `B_y(r_V)` for any fixed radius `r_V` and norm
 bound `J_V ≥ 0`), covering partial insertion of incident terms. -/
 theorem lem_2_2_one_insertion {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J) (LR : LiebRobinsonInputs d q r₀ J)
-    (SF : SpectralFlowInputs)
+    (Fam : SystemFamily d q r₀ J)
     (hScreen : HasExpScreening Fam) (r_V : ℕ) (J_V : ℝ) (hJV : 0 ≤ J_V) :
     ∃ C c a : ℝ, 0 < C ∧ 0 < c ∧ 0 ≤ a ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -371,7 +369,7 @@ theorem lem_2_2_one_insertion {d q r₀ : ℕ} {J : ℝ}
               let Ds := inducedHam I Λ + ((s : ℂ)) • embedOp (Finset.filter_subset _ _) V
               trNorm (partialTrace (X := X) (gibbsState (Ds + embedOp hE K) - gibbsState Ds)) ≤
                 C * (X.card : ℝ) ^ a * Real.exp (-c * (setDist X E : ℝ)) :=
-  proof_lem_2_2_one_insertion Fam LR SF hScreen r_V J_V hJV
+  proof_lem_2_2_one_insertion Fam (propagationFacts d q r₀ J) spectralFlowFacts hScreen r_V J_V hJV
 
 /-- **Lemma 3.1** (Ordered sparse products): pure-Mathlib locality preservation for
 ordered products of at most `M_cls` `sep`-separated sparse classes (with `sep` chosen
@@ -477,10 +475,7 @@ incident to `x ∈ Λ`, there is a continuous skew-adjoint Hermiticity-preservin
 `G(s)` with `G(s) Ω(s) = ∂_s Ω(s)` approximated by continuous skew-adjoint ball generators
 `Gr(s)` on `B_x(r)` in Hilbert–Schmidt operator norm with exact exponent `1 / (6 * d)`. -/
 theorem lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (x : Site d), x ∈ Λ →
@@ -497,36 +492,33 @@ theorem lem_3_2_local_infinitesimal_lift {d q r₀ : ℕ} {J : ℝ}
                 SuperOpSupportedIn (ball Λ x r) (Finset.filter_subset _ _) (Gr s) ∧
                 superOpHSNorm (G s - Gr s) ≤
                   C * Real.exp (-c * (r : ℝ) ^ (((6 * d : ℕ) : ℝ)⁻¹)))) :=
-  proof_lem_3_2_local_infinitesimal_lift Fam LR FA QI SF CDL hScreen
+  proof_lem_3_2_local_infinitesimal_lift Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
 /-- **Theorem 3.3** (First transport doubled unitary): under exponential screening (1.1)
 on any restriction-closed family `Fam`, for every `(I, Λ)` in `Fam` and any one partial
 insertion `s ∈ [0, 1]` at `y ∈ Λ` (including full induced `s = 1`), there exists a
 first-transport frame `(U, Uinv)` satisfying `IsFirstTransport D C c θ U Uinv`. -/
 theorem thm_3_3_first_transport_unitary {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∃ C c θ : ℝ, 0 < C ∧ 0 < c ∧ 0 < θ ∧ θ ≤ 1 ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
         ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
           ∃ U Uinv : SuperOp d q Λ,
             IsFirstTransport (partialInsertionHam I Λ y s) C c θ U Uinv :=
-  proof_thm_3_3_first_transport_unitary Fam LR FA QI SF CDL hScreen
+  proof_thm_3_3_first_transport_unitary Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
-/-- **Lemma 4.1** (Low-energy probe): for any restriction-closed family `Fam` (with
-`Fam.hd : 1 ≤ d`) and every first-transport locality triple `(C_u, c_u, θ_u)`, there is a
-single constant `C_*` (before all `p > 0`), and for each `p > 0` a uniform radius
+/-- **Lemma 4.1** (Low-energy probe): for any restriction-closed family `Fam`, `d ≥ 1`,
+with screening (`HasExpScreening Fam`) and every first-transport locality triple
+`(C_u, c_u, θ_u)`, there is a single constant `C_*` (before all `p > 0`), and for each `p > 0` a
+uniform radius
 threshold `R₀ ≥ 1` (before `I, Λ, y, s, U, Uinv, R, x, Y`), such that for every frame
-`(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv` and every unit
+`(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv`, every `R ≥ R₀` and every unit
 Hilbert–Schmidt `Y` (not necessarily Hermitian),
 `E_{B_x(R)}(Y) ≤ exp(-C_* R^{6d}) ⇒ ‖transportedQ U Uinv x Y‖₂² ≤ R^{-p}`. -/
 theorem lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C_star : ℝ, 0 < C_star ∧
         ∀ p : ℝ, 0 < p → ∃ R₀ : ℕ, 1 ≤ R₀ ∧
@@ -539,21 +531,22 @@ theorem lem_4_1_low_energy_probe {d q r₀ : ℕ} {J : ℝ}
                   ckgDirichletOn (B := ball Λ x R) (Finset.filter_subset _ _) D Y ≤
                     Real.exp (-C_star * (R : ℝ) ^ (6 * d)) →
                   (hsNorm (transportedQ U Uinv x Y)) ^ 2 ≤ (R : ℝ) ^ (-p) :=
-  proof_lem_4_1_low_energy_probe Fam LR FA QI SF CDL hScreen
+  proof_lem_4_1_low_energy_probe Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
 /-- **Proposition 4.2** (Excitation comparison and CDL Condition 6.3, including independent
-tensor copies and measure-integrated families):
+tensor copies and measure-integrated families), for a family with screening
+(`HasExpScreening Fam`):
 (1) `N ≤ C A` on all `m ≥ 1` independent copies (including entangled `Y : TensorOp m d q Λ`)
     for the exact transported projections `transportedQ U Uinv`;
-(2) for sufficiently large fixed `p₀ > d + 1`, every measure-integrated (and hence every
-    finite) centered family `T_l` killing `Ω` obeys eq. (4.3)
-    `∫ ‖T_l Y‖₂² dμ ≤ C Msq E^{(m)}(Y)` uniformly across all `m ≥ 1` independent copies,
-    all `(I, Λ)` in `Fam`, and arbitrary entangled `Y : TensorOp m d q Λ`. -/
+(2) for one fixed `p₀ > d + 1`, let `T_l` be a family of maps that kill `Ω`, each with a copy
+    and a center in `Λ`. For every copy and center let the set of its indices `l` be measurable,
+    and let the squared quasi-local norm with exponent `p₀` be integrable on it with integral at
+    most `Msq`. Then `∫ ‖T_l Y‖₂² dμ ≤ C Msq E^{(m)}(Y)`, eq. (4.3), for every
+    `Y : TensorOp m d q Λ` for which the left side is integrable, uniformly in `m ≥ 1` and
+    `(I, Λ)`. -/
 theorem prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (LR : LiebRobinsonInputs d q r₀ J) (FA : ClassicalFourierInputs)
-    (QI : QuantumInfoInputs d q) (SF : SpectralFlowInputs)
-    (CDL : CitedCKGAndCDL d q r₀ J) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ (C p₀ : ℝ), 0 < C ∧ ((d + 1 : ℕ) : ℝ) < p₀ ∧
         (∀ (m : ℕ), 1 ≤ m →
@@ -586,7 +579,39 @@ theorem prop_4_2_excitation_comparison {d q r₀ : ℕ} {J : ℝ}
                     (fun l => (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2) μ →
                   ∫ l, (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2 ∂μ ≤
                     C * Msq * tensorDirichlet (m := m) D Y) :=
-  proof_prop_4_2_excitation_comparison Fam LR FA QI SF CDL hScreen
+  proof_prop_4_2_excitation_comparison Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
+
+/-- **Proposition 4.2**, second part, for every exponent `p₀ > d + 1`: a measure-integrated family of
+maps that kill the Gibbs vector, with quasi-local norms of exponent `p₀` bounded in square mean at
+each centre, is bounded by the energy, uniformly in the region and the number of copies. -/
+theorem prop_4_2_every_large_exponent {d q r₀ : ℕ} {J : ℝ}
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
+    ∀ (p₀ : ℝ), ((d + 1 : ℕ) : ℝ) < p₀ →
+      ∃ C : ℝ, 0 < C ∧
+        ∀ (m : ℕ), 1 ≤ m →
+          ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
+            ∀ (y : Site d), y ∈ Λ → ∀ (s : ℝ), s ∈ Set.Icc (0 : ℝ) 1 →
+              let D := partialInsertionHam I Λ y s
+              ∀ (ι : Type) [MeasurableSpace ι] (μ : MeasureTheory.Measure ι)
+                (copy : ι → Fin m) (center : ι → Site d)
+                (T : ι → SuperOp d q Λ) (Msq : ℝ),
+                0 ≤ Msq →
+                (∀ l, center l ∈ Λ ∧ T l (gibbsPurif D) = 0) →
+                (∀ (c : Fin m) (x : Site d), x ∈ Λ →
+                  MeasurableSet { l : ι | copy l = c ∧ center l = x } ∧
+                  MeasureTheory.IntegrableOn
+                    (fun l => (quasilocalNorm p₀ x (T l)) ^ 2)
+                    { l : ι | copy l = c ∧ center l = x } μ ∧
+                  ∫ l in { l : ι | copy l = c ∧ center l = x },
+                    (quasilocalNorm p₀ x (T l)) ^ 2 ∂μ ≤ Msq) →
+                ∀ (Y : TensorOp m d q Λ),
+                  MeasureTheory.Integrable
+                    (fun l => (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2) μ →
+                  ∫ l, (hsNorm (embedCopySuperOp (copy l) (T l) Y)) ^ 2 ∂μ ≤
+                    C * Msq * tensorDirichlet (m := m) D Y :=
+  proof_prop_4_2_all_large_exponents Fam (propagationFacts d q r₀ J) hyperbolicFourierFacts
+    (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J) hScreen
 
 /-- **Lemma 5.1** (Local entropy gradient near a local vacuum): for every first-transport
 frame `(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv` and Hermitian `X` with
@@ -594,8 +619,7 @@ frame `(U, Uinv)` satisfying `IsFirstTransport D C_u c_u θ_u U Uinv` and Hermit
 `‖transportedQ U Uinv i G(X)‖₂ ≤ C(1 + ℓ)^k (∑_{j ∈ B_i(r)} ‖transportedQ U Uinv j X‖₂²)^{1/2} + C n^{-10}`
 for some `r ≤ C(1 + ℓ)^k` (`ℓ = log(2n)`), uniformly on `Fam` and one partial insertion. -/
 theorem lem_5_1_local_entropy_gradient {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -613,14 +637,12 @@ theorem lem_5_1_local_entropy_gradient {d q r₀ : ℕ} {J : ℝ}
                     C * (1 + ell) ^ k *
                       Real.sqrt (∑ j ∈ ball Λ i r, (hsNorm (transportedQ U Uinv j X)) ^ 2) +
                     C * ((Λ.card : ℝ) ^ (-10 : ℤ)) :=
-  proof_lem_5_1_local_entropy_gradient Fam QI hScreen
+  proof_lem_5_1_local_entropy_gradient Fam (matrixInequalityFacts d q) hScreen
 
 /-- **Lemma 6.1** (Rank doubling): for any Hermitian `X, Z₁ : Matrix (Fin m) (Fin m) ℂ`
 and faithful state `σ`,
-`F_σ(X + Z₁) ≤ F_σ(X) + dF_X(Z₁) + F_σ(Z₁) + (2 + log 2) ‖Z₁‖₂²` (with `dF_0 = 0`),
-taking ONLY `RankDoublingInputs` (Daleckii–Krein first/second Fréchet trace derivatives;
-Hermitian Eckart–Young is proved in pure Mathlib). -/
-theorem lem_6_1_rank_doubling (RD : RankDoublingInputs) :
+`F_σ(X + Z₁) ≤ F_σ(X) + dF_X(Z₁) + F_σ(Z₁) + (2 + log 2) ‖Z₁‖₂²` (with `dF_0 = 0`). -/
+theorem lem_6_1_rank_doubling :
     ∀ {m : ℕ} (σ X Z₁ : Matrix (Fin m) (Fin m) ℂ),
       σ.PosDef → σ.trace = 1 → X.IsHermitian → Z₁.IsHermitian →
       let dF := if hsNorm X = 0 then 0 else
@@ -630,15 +652,14 @@ theorem lem_6_1_rank_doubling (RD : RankDoublingInputs) :
         2 * hsNorm X * Complex.re (hsInner Z₁ G)
       homEnt σ (X + Z₁) ≤
         homEnt σ X + dF + homEnt σ Z₁ + (2 + Real.log 2) * (hsNorm Z₁) ^ 2 :=
-  proof_lem_6_1_rank_doubling RD
+  proof_lem_6_1_rank_doubling traceDerivativeFacts
 
 /-- **Lemma 6.2** (Entropy in a terminal sector): for every first-transport frame `(U, Uinv)`
 and unit Hermitian `V` with `transportedQ U Uinv i V = V` on `i ∈ S` and
 `transportedP U Uinv i V = V` on `i ∈ Λ \ S` (allowing arbitrary entanglement on `S`,
 including `S = ∅`), `F_σ(V) ≤ C |S| (1 + log(2n))^k`. -/
 theorem lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (QI : QuantumInfoInputs d q) (hScreen : HasExpScreening Fam) :
+    (Fam : SystemFamily d q r₀ J) (hScreen : HasExpScreening Fam) :
     ∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
         ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -651,7 +672,7 @@ theorem lem_6_2_terminal_sector_entropy {d q r₀ : ℕ} {J : ℝ}
                 (∀ i ∈ Λ \ S, transportedP U Uinv i V = V) →
                 homEnt (gibbsState D) V ≤
                   C * (S.card : ℝ) * (1 + Real.log (2 * (Λ.card : ℝ))) ^ k :=
-  proof_lem_6_2_terminal_sector_entropy Fam QI hScreen
+  proof_lem_6_2_terminal_sector_entropy Fam (matrixInequalityFacts d q) hScreen
 
 /-- **Proposition 6.3** (Preliminary polylogarithmic `L²` LSI): under exponential screening
 (1.1) on any restriction-closed family `Fam`, uniformly on induced systems and with one
@@ -663,9 +684,6 @@ partial insertion, every Hermitian `Y` satisfies BOTH:
     `F_σ(Y) ≤ C' (1 + log(2n))^k' E(Y)`. -/
 theorem prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∀ (C_u c_u θ_u : ℝ), 0 < C_u → 0 < c_u → 0 < θ_u → θ_u ≤ 1 →
       ∃ C k : ℝ, 0 < C ∧ 0 ≤ k ∧
@@ -686,7 +704,9 @@ theorem prop_6_3_preliminary_polylog_lsi {d q r₀ : ℕ} {J : ℝ}
           ∀ (Y : Op d q Λ), Y.IsHermitian →
             homEnt (gibbsState D) Y ≤
               C' * (1 + Real.log (2 * (Λ.card : ℝ))) ^ k' * ckgDirichlet D Y) :=
-  proof_prop_6_3_preliminary_polylog_lsi Fam RD LR FA QI SF CDL hScreen
+  proof_prop_6_3_preliminary_polylog_lsi Fam traceDerivativeFacts (propagationFacts d q r₀ J)
+    hyperbolicFourierFacts (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J)
+    hScreen
 
 /-- **Lemma 7.1** (Regional relaxation and Poisson integral): for any restriction-closed
 family `Fam` with screening, uniformly over induced systems and one partial insertion:
@@ -696,12 +716,9 @@ family `Fam` with screening, uniformly over induced systems and one partial inse
     constants `(C_p, c_p, θ_p)` (BEFORE `I, Λ, y, s, x`) such that for every centered
     observable `X` with `opNorm X ≤ C_x` and stretched-exponential tails `C_x e^{-c_x r^{θ_x}}`,
     `t ↦ e^{t L} X` is integrable on `[0, ∞)` and its Poisson integral `P = ∫_0^∞ e^{t L} X dt`
-    obeys `‖P - P_R‖ ≤ C_p e^{-c_p R^{θ_p}}`. -/
+    obeys `‖P‖ ≤ C_p` and `‖P - P_R‖ ≤ C_p e^{-c_p R^{θ_p}}`. -/
 theorem lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     (∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ (I : Interaction d q r₀ J) (Λ : Finset (Site d)), Fam.mem I Λ →
@@ -726,10 +743,13 @@ theorem lem_7_1_regional_relaxation_and_poisson {d q r₀ : ℕ} {J : ℝ}
                   C_x * Real.exp (-c_x * (r : ℝ) ^ θ_x)) →
               MeasureTheory.IntegrableOn (fun t : ℝ => evolveHeis D t X) (Set.Ici (0 : ℝ)) ∧
               let P : Op d q Λ := ∫ t in Set.Ici (0 : ℝ), evolveHeis D t X
+              opNorm P ≤ C_p ∧
               ∀ R : ℕ, ∃ PR : Op d q (ball Λ x R),
                 opNorm (P - embedOp (Finset.filter_subset _ _) PR) ≤
                   C_p * Real.exp (-c_p * (R : ℝ) ^ θ_p)) :=
-  proof_lem_7_1_regional_relaxation_and_poisson Fam RD LR FA QI SF CDL hScreen
+  proof_lem_7_1_regional_relaxation_and_poisson Fam traceDerivativeFacts (propagationFacts d q r₀ J)
+    hyperbolicFourierFacts (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J)
+    hScreen
 
 /-- **Theorem 7.2** (Removing the volume loss — uniform tensor-power `L²` LSI and MLSI):
 under exponential screening (1.1) on any restriction-closed family `Fam`, the Gaussian CKG
@@ -739,12 +759,11 @@ Hermitian unit amplitudes including entangled copies) AND a uniform modified log
 Sobolev inequality in entropy contraction form. -/
 theorem thm_7_2_uniform_tensor_l2_lsi_and_mlsi {d q r₀ : ℕ} {J : ℝ}
     (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J)
     (hScreen : HasExpScreening Fam) :
     HasUniformTensorL2LSI Fam ∧ HasUniformMLSI Fam :=
-  proof_thm_7_2_uniform_tensor_l2_lsi_and_mlsi Fam RD LR FA QI SF CDL hScreen
+  proof_thm_7_2_uniform_tensor_l2_lsi_and_mlsi Fam traceDerivativeFacts (propagationFacts d q r₀ J)
+    hyperbolicFourierFacts (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J)
+    hScreen
 
 /-- **Theorem 1.1** (Main Equivalence and Canonical Purification Preparation):
 for any restriction-closed family `Fam : SystemFamily d q r₀ J` of finite nonempty spin
@@ -755,16 +774,14 @@ systems (including in particular `singleInteractionFamily I` for any global inte
     from on-site Bell pairs on the doubled lattice using arbitrary ball unitaries of depth
     and gate radii `≤ C log^k(2n/ε)` (no elementary gate synthesis bound asserted). -/
 theorem thm_1_1_equivalence_and_preparation {d q r₀ : ℕ} {J : ℝ}
-    (Fam : SystemFamily d q r₀ J)
-    (RD : RankDoublingInputs) (LR : LiebRobinsonInputs d q r₀ J)
-    (FA : ClassicalFourierInputs) (QI : QuantumInfoInputs d q)
-    (SF : SpectralFlowInputs) (CDL : CitedCKGAndCDL d q r₀ J) :
+    (Fam : SystemFamily d q r₀ J) :
     ((HasExpScreening Fam ↔ HasUniformL2LSI Fam) ∧
      (HasUniformL2LSI Fam ↔ HasUniformTensorL2LSI Fam) ∧
      (HasUniformTensorL2LSI Fam ↔ HasUniformMLSI Fam) ∧
      (HasUniformMLSI Fam ↔ HasLogTraceMixing Fam)) ∧
     (HasExpScreening Fam → HasPolylogPurificationPrep Fam) :=
-  proof_thm_1_1_equivalence_and_preparation Fam RD LR FA QI SF CDL
+  proof_thm_1_1_equivalence_and_preparation Fam traceDerivativeFacts (propagationFacts d q r₀ J)
+    hyperbolicFourierFacts (matrixInequalityFacts d q) spectralFlowFacts (samplerFacts d q r₀ J)
 
 /-- Concrete non-vacuity witness: `Interaction d q r₀ J` is concretely inhabited by
 `zeroInteraction` for every `d`, `q ≥ 1`, `r₀`, and `J ≥ 0`. -/
