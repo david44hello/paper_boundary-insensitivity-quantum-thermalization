@@ -1,0 +1,52 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+import QuantumThermalization
+
+#check @QuantumThermalization.lem_1_2_local_estimates
+#print axioms QuantumThermalization.lem_1_2_local_estimates
+
+#check @QuantumThermalization.lem_2_1_local_logarithm_test
+#print axioms QuantumThermalization.lem_2_1_local_logarithm_test
+
+#check @QuantumThermalization.lem_2_2_one_insertion
+#print axioms QuantumThermalization.lem_2_2_one_insertion
+
+#check @QuantumThermalization.lem_3_1_ordered_sparse_products
+#print axioms QuantumThermalization.lem_3_1_ordered_sparse_products
+
+#check @QuantumThermalization.lem_3_2_local_infinitesimal_lift
+#print axioms QuantumThermalization.lem_3_2_local_infinitesimal_lift
+
+#check @QuantumThermalization.thm_3_3_first_transport_unitary
+#print axioms QuantumThermalization.thm_3_3_first_transport_unitary
+
+#check @QuantumThermalization.lem_4_1_low_energy_probe
+#print axioms QuantumThermalization.lem_4_1_low_energy_probe
+
+#check @QuantumThermalization.prop_4_2_excitation_comparison
+#print axioms QuantumThermalization.prop_4_2_excitation_comparison
+
+#check @QuantumThermalization.prop_4_2_every_large_exponent
+#print axioms QuantumThermalization.prop_4_2_every_large_exponent
+
+#check @QuantumThermalization.lem_5_1_local_entropy_gradient
+#print axioms QuantumThermalization.lem_5_1_local_entropy_gradient
+
+#check @QuantumThermalization.lem_6_1_rank_doubling
+#print axioms QuantumThermalization.lem_6_1_rank_doubling
+
+#check @QuantumThermalization.lem_6_2_terminal_sector_entropy
+#print axioms QuantumThermalization.lem_6_2_terminal_sector_entropy
+
+#check @QuantumThermalization.prop_6_3_preliminary_polylog_lsi
+#print axioms QuantumThermalization.prop_6_3_preliminary_polylog_lsi
+
+#check @QuantumThermalization.lem_7_1_regional_relaxation_and_poisson
+#print axioms QuantumThermalization.lem_7_1_regional_relaxation_and_poisson
+
+#check @QuantumThermalization.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+#print axioms QuantumThermalization.thm_7_2_uniform_tensor_l2_lsi_and_mlsi
+
+#check @QuantumThermalization.thm_1_1_equivalence_and_preparation
+#print axioms QuantumThermalization.thm_1_1_equivalence_and_preparation
